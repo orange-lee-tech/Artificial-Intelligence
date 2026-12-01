@@ -6,9 +6,9 @@
 |---|---|---|---|---|
 | AI-00 | P0 | DONE | 35B 当前组合生产验收失败，保留权重/runtime；P0 API通过、DSH wire通过 | G6.4报告；不重试35B |
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
-| AI-02 | P0 | TODO | 原T1加载取消及恢复证据齐全；用户授权MiMo运行红线15%，v2仅改门槛，隔离模拟7/7+边界7/7通过 | 启动30%、Swap delta<128MiB、throttled0等不变；新版Mac自测/实际停止待验收 |
+| AI-02 | P0 | DONE | 指定监督器验收：Mac模拟7/7、原25%加载取消清理PASS、15%单次文本T1清理PASS | 仅该范围；15%实验策略、启动30%、Swap delta<128MiB、throttled0等保留；其余真实异常路径未全面验证 |
 | AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过 |
-| AI-04 | P0 | TODO | 原T1加载中止（23%低于旧25%，Swap0、清理4/4）；按用户授权15%单变量复测 | 新脚本先SHA、自测、dry-run再单次run；保持2K/128及其他参数，未证明推理可用 |
+| AI-04 | P0 | TODO | MiMo单次T1 PASS（20.01tok/s、最低23%、Swap0、清理4/4）；追加两次独立T1，再开展中文判断/JSON/工具/视觉验收 | 不自动重试；同一脚本及门禁；3次独立PASS后才推进；生产/热驻留未验收 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | DSH-01 | P0 | TODO | 选中模型接DSH独立profile、capture及真实文本 | AI-04；复用已验证沙箱，不改生产profile |
@@ -23,7 +23,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 当前决策（2026-12-02，用户授权）
+## 最新实测（2026-12-02）
+
+MiMo 9B Q4_K_M 在15%实验门槛下单次文本T1 PASS：首内容7.353s、23输入/9输出tokens、20.007tok/s、加载6.848s、总耗时7.799s、最低23%、Swap采样增量0、RSS峰值5222.28MiB、清理4/4。见 [T1通过报告](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t1-text-pass-2026-12-02.md)。当前追加两次独立重复试验，未执行；之后有界中文/JSON/工具/视觉及DSH验收。其他待办保留。
+
+## 历史决策（2026-12-02，用户授权）
 
 MiMo T1原失败确认为加载阶段取消，HTTP499、stream 0字节；07:13快照68%、Swap0、无驻留。用户将本轮MiMo运行红线从25%调整为15%，启动及其他安全门禁不变。新版脚本模拟7/7、边界7/7通过，Mac自测及单次真实复测待执行；原结果保留。见 [T1报告补充取证](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t1-pressure-stop-2026-12-02.md)。
 
