@@ -6,9 +6,9 @@
 |---|---|---|---|---|
 | AI-00 | P0 | DONE | 35B 当前组合生产验收失败，保留权重/runtime；P0 API通过、DSH wire通过 | G6.4报告；不重试35B |
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
-| AI-02 | P0 | TODO | Manifest兼容性实机PASS；MiMo首次推理监督器模拟7/7 PASS，Mac自测/预检和真实停止清理待验证 | 固定128MiB等门槛；不宣称真实取消已验证 |
-| AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过，无推理 |
-| AI-04 | P0 | TODO | 首次受控MiMo文本推理，后续JSON/工具参数/视觉ROI、冷/热及质量验收 | 先Mac监督器自测/dry-run，再单请求2K/128、think off，验证停止与卸载；有界迭代 |
+| AI-02 | P0 | TODO | Mac监督器自测7/7及dry-run PASS；真实低压力停止与四项清理PASS；尚需分析采样时间线 | 不扩大为全部故障路径实机通过；原安全门槛不变 |
+| AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过 |
+| AI-04 | P0 | BLOCKED | MiMo T1 NOT_PASSED：pressure最低23%触发25%门槛，Swap增量0、清理4/4通过；指标null | 只读分析本轮时间线与实际Runtime内存配置；不自动重试或放宽门槛；模型能力未验收 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | DSH-01 | P0 | TODO | 选中模型接DSH独立profile、capture及真实文本 | AI-04；复用已验证沙箱，不改生产profile |
@@ -23,7 +23,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新实测（2026-12-02）
+## 当前实测与阻断（2026-12-02）
+
+MiMo T1 NOT_PASSED（内存压力门禁）；最低23%、Swap增量0、后代RSS峰值5524.171875MiB、fast/slow 286/73、清理4/4含60秒观察。无完整生成指标。先读取本轮证据并确认当前恢复状态，再决定有依据的单变量调整；保持候选，不认定模型能力失败。见 [T1失败与清理实测](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t1-pressure-stop-2026-12-02.md)。
+
+## 历史实测（2026-12-02，下载）
 
 MiMo下载PASS，Manifest校验实机9/9，固定完整摘要/格式/量化/后端、4B基准保留、Swap前后0；尚未推理。首次推理监督器Linux模拟7/7通过，Mac自测及受控首测待执行。见 [实测与监督器报告](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-download-and-t1-guard-2026-12-02.md)。
 
