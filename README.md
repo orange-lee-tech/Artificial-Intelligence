@@ -134,6 +134,9 @@ The exporter generates Claude ZIP packages, project-level Skill directories for 
 
 ## 快速入口｜Key Resources
 
+- [CI/CD Runner 与多节点资源规划｜CI Runner VM Plan](docs/deployments/ci-runners/runner-vm-resource-plan-2026-12-01.md)：GitHub/Gitee 本地构建、虚拟机隔离及 AI/CI 资源规划（研究阶段，未部署）。  
+  Research plan for local CI, VM isolation and AI/CI resource allocation; not deployed.
+
 - [系统总览｜System Overview](docs/00-PACS-OVERVIEW.md)：了解 PACS 的目标、概念和使用方式。  
   Learn about PACS goals, concepts, and usage.
 - [宪章｜Constitution](docs/01-CONSTITUTION.md)：了解人机权责、风险边界和治理原则。  
