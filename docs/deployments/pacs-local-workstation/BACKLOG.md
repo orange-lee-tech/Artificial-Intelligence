@@ -8,7 +8,7 @@
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
 | AI-02 | P0 | DONE | 指定监督器验收：Mac模拟7/7、原25%加载取消清理PASS、15%单次文本T1清理PASS | 仅该范围；15%实验策略、启动30%、Swap delta<128MiB、throttled0等保留；其余真实异常路径未全面验证 |
 | AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过 |
-| AI-04 | P0 | TODO | MiMo单次T1 PASS（20.01tok/s、最低23%、Swap0、清理4/4）；追加两次独立T1，再开展中文判断/JSON/工具/视觉验收 | 不自动重试；同一脚本及门禁；3次独立PASS后才推进；生产/热驻留未验收 |
+| AI-04 | P0 | TODO | MiMo T1-R 3/3 PASS（平均20.17tok/s、最低23%、Swap采样0、清理12/12）；T2中文判断/拆分/基础JSON脚本已准备 | T2隔离评分10/10及监督7/7；Mac真实T2待执行；15%实验门槛不变；后续工具/视觉/热驻留未验收 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | DSH-01 | P0 | TODO | 选中模型接DSH独立profile、capture及真实文本 | AI-04；复用已验证沙箱，不改生产profile |
@@ -23,7 +23,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新实测（2026-12-02）
+## 最新实测与下一步（2026-12-02）
+
+T1-R 三次独立PASS，累计795次快速及202次常规采样，Swap增量0、最低23%、清理12/12。RSS峰值第三次较首次约高21.2%，后续观察，不判定泄漏。T2中文判断及基础JSON评分器已准备，隔离回归通过；真实T2未执行。见 [重复验收与T2方案](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t1-repeat-pass-t2-plan-2026-12-02.md)。
+
+## 历史实测（2026-12-02，首次通过）
 
 MiMo 9B Q4_K_M 在15%实验门槛下单次文本T1 PASS：首内容7.353s、23输入/9输出tokens、20.007tok/s、加载6.848s、总耗时7.799s、最低23%、Swap采样增量0、RSS峰值5222.28MiB、清理4/4。见 [T1通过报告](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t1-text-pass-2026-12-02.md)。当前追加两次独立重复试验，未执行；之后有界中文/JSON/工具/视觉及DSH验收。其他待办保留。
 
