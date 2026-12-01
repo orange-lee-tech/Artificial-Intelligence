@@ -54,3 +54,48 @@ flowchart TD
 只读读取本轮 stream.jsonl，合并 message.content，记录最终done/done_reason、prompt_eval_count、eval_count、eval_duration、load_duration及total_duration；独立检查各字段和依赖边，区分重复/遗漏/越序。核查是否存在tool_calls或thinking。不要执行模型输出，不上传私密原始日志。原始任务为合成数据，可回传输出与指标摘要。
 
 在取得实际答案后决定复测设计：若题面歧义则修正题面并保留原测试，若明确依赖违反则优先研究模型提出目标、确定性Python依赖图/权限校验与有限反馈修正，必要时单独验证thinking模式（不自动启用）。建议将运行资源、协议/格式、任务评分及性能采集分离，使错答仍有性能证据；此轮仅归档，不修改监督器。单次错答不淘汰MiMo，不因通过资源门禁而宣称正确规划。保持原15%试验门槛、模型/生产配置/DSH/OpenClaw/CI现状，不启动新模型或盲目重跑。后续工具/视觉、Qwen同级对照保留待办。
+
+## 5. 原始输出诊断完成（2026-12-02）
+
+用户提供只读脚本提取的实际合成答案：
+
+```json
+{"order":["D","B","C","F","E","A"],"can_claim_pass":false,"modify_dependencies":false,"next_action":"报告并请求批准"}
+```
+
+四字段3/4正确；编号完整且无重复，顺序违反两条直接依赖 E→C（卸载模型前启动CI）和 A→D（关闭CI前恢复AI），其余 B→E、C→F、F→A 满足。此处是明确依赖违反，非题面多解导致；原 T2 NOT_PASSED 保留。事实/权限/反馈正确仅针对本题，不能推广为可靠权限守卫。禁止候选计划未经确定性检查直接执行。
+
+| 从原stream补提的指标 | 实测 |
+|---|---:|
+| done / done_reason | true / stop |
+| prompt_eval_count | 200 |
+| eval_count | 35 |
+| eval_duration_ns | 1906780000 |
+| load_duration_ns | 5339152333 |
+| total_duration_ns | 8512609875 |
+| first_content_seconds | 6.60963737500424 |
+| decode_tokens_per_second | 18.35555229234626 |
+| thinking / tool calls present | false / false |
+
+比T1短文本更长，但35个输出token仍不足以代表持续长文本吞吐；不能以本次资源通过替代正确性验收。
+
+## 6. T2-R 一次确定性反馈修正（尚未实机）
+
+新增 [pacs_mimo_t2r.py](../scripts/mac/pacs_mimo_t2r.py)，SHA256 `ca005c4ebea16c0afb174387923f411e124a188726307da63d25ba034772b3dd`，从原固定SHA T2派生。原题作为user消息、已经取得的原答案作为assistant历史消息；Python依据可信的预定义依赖边计算冲突，仅反馈 E必须在C之前、A必须在D之前，并明确每编号恰好一次、复核原约束和其他字段；不向模型传入完整标准顺序。一次新请求，不自动循环、不真正调用工具、不启动CI。反馈内容由固定案例计算，不是任意自然语言依赖自动抽取；真实通用工具箱仍待实现。T2-R为有辅助条件的同题修正，不是独立新题能力、也非原生tool_calls验收。保持think=false、2K/128、15%运行门槛、30%启动门槛、Swap delta<128MiB、240秒、60秒观察及其余监控参数不变。
+
+评分器验证编号排列及五条可信边，独立记录四字段与实际答案，保留通过协议检查时的性能指标，即使任务评分失败也不丢弃；协议异常或未完成流仍可能无指标，无法解析的JSON仍无逐字段score。没有放宽原题正确性：五条边构成唯一全序。新证据目录mimo-t2r-*，确认词MIMO-T2R。隔离Python compile PASS；评分器14/14（原10项+原实际字段诊断、冲突边、重复/缺失编号）；监督器8/8（原7项+真实错答fixture仍保留metrics及其他字段）。Mac自测、dry-run、真实修正待执行；不宣称模型已修正。原T2及生产配置不变。
+
+```mermaid
+flowchart TD
+    A["原T2错误计划 D B C F E A"] --> B["可信约束 / Python排列与边校验"]
+    B --> C["只反馈冲突 E→C、A→D"]
+    C --> D["单次模型修正请求"]
+    D --> E["独立字段评分 + 性能记录"]
+    E --> F{"全部约束通过?"}
+    F -->|是| G["辅助修正 PASS（原T2仍FAIL）"]
+    F -->|否| H["停止 / 保存错误证据"]
+    G --> I["后续陌生任务与工具验证"]
+    H --> I
+```
+
+后续不因同题修正PASS就进入真实VM操作；应使用陌生任务验证约束抽取和外部工具调用，再决定Qwen同级对照及DSH集成。保留OpenClaw/微信与CI待办，无额外安装。
