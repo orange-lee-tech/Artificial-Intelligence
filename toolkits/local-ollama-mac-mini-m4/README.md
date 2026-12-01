@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新进展（2026-12-02）：** API digest 对应实际4B Manifest Blob（732/732直接引用大小正确），原校验误用旧式 Manifest。新版 [下载脚本](scripts/mac/pacs_mimo_download_v2.py) 合成回归9/9通过，Mac dry-run及指定MiMo pull待执行，不运行推理。详见 [预检与补充取证](reports/mimo-download-preflight-manifest-block-2026-12-01.md)。
+**最新实测（2026-12-02）：** MiMo 9B Q4_K_M 下载PASS（6.55GB、llamacpp/GGUF、完整digest cc58eacf0e3e…、5/5引用大小通过），4B基准保留，Manifest自测Mac 9/9，Swap前后0，未执行推理。新增 [首次推理监督器](scripts/mac/pacs_mimo_first_inference.py) Linux模拟7/7通过；Mac自测/预检及受控首次推理待执行。详见 [实测报告](reports/mimo-download-and-t1-guard-2026-12-02.md)。
+
+**历史进展（2026-12-02）：** API digest 对应实际4B Manifest Blob（732/732直接引用大小正确），原校验误用旧式 Manifest。新版 [下载脚本](scripts/mac/pacs_mimo_download_v2.py) 合成回归9/9通过，Mac dry-run及指定MiMo pull待执行，不运行推理。详见 [预检与补充取证](reports/mimo-download-preflight-manifest-block-2026-12-01.md)。
 
 **历史下载阻断（2026-12-01）：** MiMo下载预检存储、禁云、单模型与资源通过（Swap 0、pressure free 77%、外置928.56GiB）；旧4B manifest SHA-256与API digest不一致，MiMo未下载。只读定位，不删除/重拉4B、不绕过校验。用户确认OpenClaw已部署且微信ClawBot由此介入，复用既有配置；见 [下载预检报告](reports/mimo-download-preflight-manifest-block-2026-12-01.md)、[工作站待办](../../docs/deployments/pacs-local-workstation/BACKLOG.md)。
 

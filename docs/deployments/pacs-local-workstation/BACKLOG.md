@@ -6,9 +6,9 @@
 |---|---|---|---|---|
 | AI-00 | P0 | DONE | 35B 当前组合生产验收失败，保留权重/runtime；P0 API通过、DSH wire通过 | G6.4报告；不重试35B |
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
-| AI-02 | P0 | TODO | Manifest兼容性根因定位；v2校验器合成9/9 PASS；Mac dry-run与快速Swap watchdog、卸载回归待执行 | API摘要匹配实际blob、732/732大小通过；必须验证named index关联；128MiB delta等门槛不变 |
-| AI-03 | P0 | TODO | MiMo-V2.6-Distill-Qwen-9B Q4_K_M尚未下载 | 新版脚本先dry-run；通过才--pull，后验摘要/量化/格式；首次推理前完整监督回归 |
-| AI-04 | P0 | TODO | MiMo独立文本/JSON/工具参数/视觉ROI、冷/热、资源与卸载实测 | AI-03及AI-02完整监督回归；初始2K/128、thinking off验证、同级任务集；有界迭代，质量优先 |
+| AI-02 | P0 | TODO | Manifest兼容性实机PASS；MiMo首次推理监督器模拟7/7 PASS，Mac自测/预检和真实停止清理待验证 | 固定128MiB等门槛；不宣称真实取消已验证 |
+| AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过，无推理 |
+| AI-04 | P0 | TODO | 首次受控MiMo文本推理，后续JSON/工具参数/视觉ROI、冷/热及质量验收 | 先Mac监督器自测/dry-run，再单请求2K/128、think off，验证停止与卸载；有界迭代 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | DSH-01 | P0 | TODO | 选中模型接DSH独立profile、capture及真实文本 | AI-04；复用已验证沙箱，不改生产profile |
@@ -23,7 +23,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新进展（2026-12-02）
+## 最新实测（2026-12-02）
+
+MiMo下载PASS，Manifest校验实机9/9，固定完整摘要/格式/量化/后端、4B基准保留、Swap前后0；尚未推理。首次推理监督器Linux模拟7/7通过，Mac自测及受控首测待执行。见 [实测与监督器报告](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-download-and-t1-guard-2026-12-02.md)。
+
+## 历史进展（2026-12-02）
 
 实际4B API digest 匹配内容寻址 Manifest Blob，732/732直接引用大小正确，旧式 Manifest 非当前选中摘要。新版下载脚本支持v2索引及legacy，合成回归9/9通过，Mac dry-run/pull待执行；不跳过标签索引关联或重拉4B。详见 [补充取证与校验器修订](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-download-preflight-manifest-block-2026-12-01.md#补充取证与校验器修订2026-12-02)。OpenClaw与微信既有部署保持不动，CI/工具箱待办保留。
 
