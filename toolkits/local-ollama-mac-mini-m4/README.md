@@ -7,6 +7,8 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
+**当前主线与待办（2026-12-01）：** 用户明确本地模型为决策核心，Python工具箱、DSH执行扩展、微信ClawBot双向反馈；Mac必须保留完整按需CI VM托管接口。见 [目标拓扑](../../docs/deployments/pacs-local-workstation/ARCHITECTURE.md) 与 [待办](../../docs/deployments/pacs-local-workstation/BACKLOG.md)。Ollama 15:28 实际日志 cloud disabled: false，禁云 gate FAIL，当前优先修复并复核；MiMo/Qwen均未下载。目录脚本仅创建空目录，未执行。
+
 **CI/CD 扩展研究（2026-12-01）：** 新增 GitHub/Gitee Runner VM 研究，F117 拟作 x64 CI 主节点，Mac 按需 ARM64，外置盘暂提议预留250GiB CI空间（逻辑预算，未划分）；AI 与 Mac CI 默认互斥。Ollama 实际进程 OLLAMA_MODELS 指向外置盘，NO_CLOUD=0，日志关键词不足以证明禁云，下载 gate 仍 BLOCKED。详见 [Runner VM 与资源规划](../../docs/deployments/ci-runners/runner-vm-resource-plan-2026-12-01.md)。
 
 **最新选型更新（2026-12-01，优先于下文原排序）：** MiMo-V2.6-Distill-Qwen-9B Q4_K_M 提升为首测 P0-A；Qwen3.5-9B Q4_K_M 为 P0-B 同级对照。依据小米官方 SFT 同表评测及相同 Dense 基础架构；Ollama 0.40.18 名义支持，工具参数解析公开缺陷需实测。11-29 23:25 本机无旧 MLX listener/PID、Ollama 无驻留，launchctl 存储/禁云变量为空，下载 gate BLOCKED 待实际 server 取证。见 [9B 同级选型补充审查](research/dense-9b-mimo-qwen-comparison-2026-12-01.md)。两者未下载、未实测，不修改生产环境。

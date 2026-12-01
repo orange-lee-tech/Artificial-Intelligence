@@ -2,6 +2,8 @@
 
 **状态：RESEARCH / PROPOSED；未安装、未注册 Runner、未创建 VM、未分配磁盘。** 用户新增 GitHub 与 Gitee Runner 虚拟机部署研究和 CI 空间预留需求。AI 模型验证与 CI 基础设施并行规划，运行资源按节点隔离。本文配置为初始工程建议，不是厂商最低要求或实测容量承诺。
 
+**用户补充要求（2026-12-01，优先于下文初版分工）：** Mac 本机必须具备完整按需 VM 托管与 CI 服务接口，而非仅把任务委托给 F117；F117 为 x64 补充。Mac 保留 ARM64 VM、生命周期/任务/日志/制品接口，AI/CI 默认互斥。见 [工作站拓扑](../pacs-local-workstation/ARCHITECTURE.md) 和 [待办](../pacs-local-workstation/BACKLOG.md)。目录树可由脚本创建，250GiB 仍为逻辑预算；未创建 VM、未注册 runner。Ollama 最新15:28日志确认 cloud disabled:false，禁云 FAIL。
+
 ## 1. 主机角色与实物核验
 
 | 节点 | 已提供的硬件资料 | 建议职责 |
