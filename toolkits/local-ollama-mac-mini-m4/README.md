@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**当前实测与阻断（2026-12-02）：** MiMo 首次T1 NOT_PASSED（最低pressure free 23%低于25%，Swap采样增量0，后代RSS峰值5524.17MiB）；监督器Mac自测7/7、dry-run PASS、实际停止后清理4/4通过、60秒观察完成；metrics=null。保留候选，先只读定位，不自动重试或降低门槛。见 [T1压力停止报告](reports/mimo-t1-pressure-stop-2026-12-02.md)。
+**当前决策（2026-12-02，用户授权）：** MiMo T1确认加载阶段取消（HTTP499、无流式输出）；最新快照68%、Swap0、无驻留。运行红线调整为15%，仅MiMo试验脚本单变量变更；启动30%、Swap<128MiB等不变。新增 [v2监督器](scripts/mac/pacs_mimo_first_inference_v2.py)，隔离模拟7/7及边界7/7通过；Mac复测待执行，旧T1结果不变。见 [补充取证](reports/mimo-t1-pressure-stop-2026-12-02.md)。
+
+**历史实测与阻断（2026-12-02）：** MiMo 首次T1 NOT_PASSED（最低pressure free 23%低于25%，Swap采样增量0，后代RSS峰值5524.17MiB）；监督器Mac自测7/7、dry-run PASS、实际停止后清理4/4通过、60秒观察完成；metrics=null。保留候选，先只读定位，不自动重试或降低门槛。见 [T1压力停止报告](reports/mimo-t1-pressure-stop-2026-12-02.md)。
 
 **历史实测（2026-12-02，下载）：** MiMo 9B Q4_K_M 下载PASS（6.55GB、llamacpp/GGUF、完整digest cc58eacf0e3e…、5/5引用大小通过），4B基准保留，Manifest自测Mac 9/9，Swap前后0，未执行推理。新增 [首次推理监督器](scripts/mac/pacs_mimo_first_inference.py) Linux模拟7/7通过；Mac自测/预检及受控首次推理待执行。详见 [实测报告](reports/mimo-download-and-t1-guard-2026-12-02.md)。
 
