@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新实测（2026-12-01 23:49 UTC+8，优先于历史记录）：** CI-00 目录树初始化 PASS（21项DIR_OK，SSD余929GiB，未创建VM/Runner）；AI-01 持久化禁云配置创建、正常重启，日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留且无驻留。下一步复核当前存储/资源并仅下载 MiMo Q4_K_M，首次推理前仍须完成快速Swap watchdog和卸载回归。见 [本轮实测报告](reports/workstation-layout-cloud-policy-2026-12-01.md)。
+**当前下载阻断（2026-12-01）：** MiMo下载预检存储、禁云、单模型与资源通过（Swap 0、pressure free 77%、外置928.56GiB）；旧4B manifest SHA-256与API digest不一致，MiMo未下载。只读定位，不删除/重拉4B、不绕过校验。用户确认OpenClaw已部署且微信ClawBot由此介入，复用既有配置；见 [下载预检报告](reports/mimo-download-preflight-manifest-block-2026-12-01.md)、[工作站待办](../../docs/deployments/pacs-local-workstation/BACKLOG.md)。
+
+**历史实测（2026-12-01 23:49 UTC+8）：** CI-00 目录树初始化 PASS（21项DIR_OK，SSD余929GiB，未创建VM/Runner）；AI-01 持久化禁云配置创建、正常重启，日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留且无驻留。下一步复核当前存储/资源并仅下载 MiMo Q4_K_M，首次推理前仍须完成快速Swap watchdog和卸载回归。见 [本轮实测报告](reports/workstation-layout-cloud-policy-2026-12-01.md)。
 
 **当前主线与待办（2026-12-01）：** 用户明确本地模型为决策核心，Python工具箱、DSH执行扩展、微信ClawBot双向反馈；Mac必须保留完整按需CI VM托管接口。见 [目标拓扑](../../docs/deployments/pacs-local-workstation/ARCHITECTURE.md) 与 [待办](../../docs/deployments/pacs-local-workstation/BACKLOG.md)。Ollama 15:28 实际日志 cloud disabled: false，禁云 gate FAIL，当前优先修复并复核；MiMo/Qwen均未下载。目录脚本仅创建空目录，未执行。
 
