@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新实测（2026-12-02）：** MiMo 9B T1-R 3/3 PASS，平均20.17tok/s、最低23%、Swap采样增量0、清理12/12；T2中文判断/拆分/基础JSON脚本隔离评分10/10、监督7/7通过，Mac实测待执行。15%实验门槛不变。见 [重复验收与T2方案](reports/mimo-t1-repeat-pass-t2-plan-2026-12-02.md) 与 [T2脚本](scripts/mac/pacs_mimo_t2.py)。
+**当前实测与阻断（2026-12-02）：** MiMo T2 NOT_PASSED（任务顺序不匹配）；JSON/字段集合已通过，其他评分及性能采集尚未执行；最低26%、Swap采样增量0、清理4/4。先只读核实实际输出，不自动重试、改门槛或淘汰模型。见 [T2失败报告](reports/mimo-t2-order-failure-2026-12-02.md)。T1-R 3/3保留。
+
+**历史实测（2026-12-02，T1-R）：** MiMo 9B T1-R 3/3 PASS，平均20.17tok/s、最低23%、Swap采样增量0、清理12/12；T2中文判断/拆分/基础JSON脚本隔离评分10/10、监督7/7通过，Mac实测待执行。15%实验门槛不变。见 [重复验收与T2方案](reports/mimo-t1-repeat-pass-t2-plan-2026-12-02.md) 与 [T2脚本](scripts/mac/pacs_mimo_t2.py)。
 
 **历史实测（2026-12-02，首次通过）：** MiMo 9B Q4_K_M 首次真实文本T1 PASS（15%实验门槛，首内容7.353s、20.007tok/s、23输入/9输出tokens、最低23%、Swap采样增量0、清理4/4）；仍非生产验收。下一步同一脚本追加两次独立重复试验，再做中文/JSON/工具/视觉；详见 [T1通过报告](reports/mimo-t1-text-pass-2026-12-02.md)。原25%失败保留。
 
