@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新项目决策（2026-11-29，优先于下文历史记录）：** G6.4 35B 实机研究 PARTIAL / 当前配置生产验收 FAIL。Swap 零分配门禁本机回归15/15通过，P0 独立 API 空闲60秒通过；P1 DSH 沙箱、独立配置、真实单请求转发通过，但负载 Swap 增量786.44 MiB触发128 MiB停止线，T1 NOT_PASSED，服务正常清理未证实。保留所有模型及 Runtime，暂停35B重试。用户选择优先验证国产 Dense 7B–9B，首测 Qwen3.5-9B Q4_K_M，4B仅保留基准/回退；9B尚未下载或实测。详见 [G6.4 实机复盘](reports/g6.4-qwen36-35b-pilot-2026-11-29.md) 与 [7B–9B 选型及验收计划](research/dense-7b-9b-pilot-plan-2026-11-29.md)。生产配置不改，TRAE CN / WorkBuddy 延后，PR 保持 Draft。
+**最新选型更新（2026-12-01，优先于下文原排序）：** MiMo-V2.6-Distill-Qwen-9B Q4_K_M 提升为首测 P0-A；Qwen3.5-9B Q4_K_M 为 P0-B 同级对照。依据小米官方 SFT 同表评测及相同 Dense 基础架构；Ollama 0.40.18 名义支持，工具参数解析公开缺陷需实测。11-29 23:25 本机无旧 MLX listener/PID、Ollama 无驻留，launchctl 存储/禁云变量为空，下载 gate BLOCKED 待实际 server 取证。见 [9B 同级选型补充审查](research/dense-9b-mimo-qwen-comparison-2026-12-01.md)。两者未下载、未实测，不修改生产环境。
+
+**历史项目决策（2026-11-29）：** G6.4 35B 实机研究 PARTIAL / 当前配置生产验收 FAIL。Swap 零分配门禁本机回归15/15通过，P0 独立 API 空闲60秒通过；P1 DSH 沙箱、独立配置、真实单请求转发通过，但负载 Swap 增量786.44 MiB触发128 MiB停止线，T1 NOT_PASSED，服务正常清理未证实。保留所有模型及 Runtime，暂停35B重试。用户选择优先验证国产 Dense 7B–9B，首测 Qwen3.5-9B Q4_K_M，4B仅保留基准/回退；9B尚未下载或实测。详见 [G6.4 实机复盘](reports/g6.4-qwen36-35b-pilot-2026-11-29.md) 与 [7B–9B 选型及验收计划](research/dense-7b-9b-pilot-plan-2026-11-29.md)。生产配置不改，TRAE CN / WorkBuddy 延后，PR 保持 Draft。
 
 **最新验收更新（2026-11-17）：** G3 已按功能验收 PASS：Ollama 子进程使用 `/Volumes/SSD/AI-Workspace/models`，`OLLAMA_NO_CLOUD=1`，Qwen3.5-4B 已完成实际推理。内置模型副本保留。G4 已采集冷加载、真正驻留热推理及 Runner VM Map：热推理 `load_duration=0.0049s`、`eval_count=946`、`eval_duration=34.0299s`、约 `27.80 tokens/s`；Runner `Physical footprint (peak)=4.3 GiB`，其中 IOAccelerator graphics resident 3.8 GiB。热推理后系统 free 37%、Swap 1490.62 MB（未增加）。这些数据是本配置的实测基线，不能按参数量线性外推 MoE；DSH 与模型共驻留的资源安全对照尚未测试。下一步转 G5：TS900 非破坏性顺序读写测试。完整记录见 [4B Runtime Baseline](reports/4b-runtime-baseline-2026-11-17.md)。
 
