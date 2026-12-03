@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新实测（2026-12-03）：** T2-R反馈修正FAIL；T4-A指定原生工具调用与纯函数排序PASS（156/24tokens，18.864tok/s，清理4/4），Swap峰值122.38MiB、最低19%，接近红线。先只读核实恢复再做T4-B结果理解；原门槛不变。见 [实测报告](reports/mimo-t2r-t4a-tool-pass-2026-12-03.md) 与 [T4-A脚本](scripts/mac/pacs_mimo_t4a.py)。
+**最新原则与预实验（2026-12-03）：** 用户明确质量与整体效率优先、串行优先但必要时并行、预实验先行，见[工作站架构](../../docs/deployments/pacs-local-workstation/ARCHITECTURE.md)。T4-A恢复核实70%、无驻留、Swap残留122.38MiB；新增[T4-B回放预实验脚本](scripts/mac/pacs_mimo_t4b.py)，隔离13/13与8/8通过，Mac待执行；绝对Swap首/峰/末统计新增，现有安全门槛不变。见[恢复与预实验报告](reports/mimo-t4a-recovery-t4b-preexperiment-2026-12-03.md)。
+
+**历史实测（2026-12-03，T4-A）：** T2-R反馈修正FAIL；T4-A指定原生工具调用与纯函数排序PASS（156/24tokens，18.864tok/s，清理4/4），Swap峰值122.38MiB、最低19%，接近红线。先只读核实恢复再做T4-B结果理解；原门槛不变。见 [实测报告](reports/mimo-t2r-t4a-tool-pass-2026-12-03.md) 与 [T4-A脚本](scripts/mac/pacs_mimo_t4a.py)。
 
 **历史诊断（2026-12-02）：** 原T2独立判断3/4，违反E→C及A→D，正常stop、200/35tokens、18.36tok/s；原FAIL保留。新增 [T2-R反馈修正脚本](scripts/mac/pacs_mimo_t2r.py)，一次修正、独立字段评分、保留性能，隔离14/14及8/8通过，Mac待执行。见 [T2补充诊断](reports/mimo-t2-order-failure-2026-12-02.md)。15%实验门槛及其他资源参数不变。
 
