@@ -8,10 +8,10 @@
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
 | AI-02 | P0 | DONE | 指定监督器验收：Mac模拟7/7、原25%加载取消清理PASS、15%单次文本T1清理PASS | 仅该范围；15%实验策略、启动30%、Swap delta<128MiB、throttled0等保留；其余真实异常路径未全面验证 |
 | AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过 |
-| AI-04 | P0 | TODO | T4-B严格裸JSON FAIL，围栏内四字段正确；样本离线兼容评分7/7；绝对Swap维持122.38MiB，清理4/4 | 原NOT_PASSED保留；先宿主只读盘点及设计兼容解析；无需重跑同题；真实多轮/视觉/生产待验收 |
+| AI-04 | P0 | TODO | T4-B语义正确、裸JSON契约FAIL保留；主线进入T5-A小尺寸合成视觉预实验 | 固定模型vision能力预检、单次图像请求；隔离测试PASS，Mac待执行；兼容解析/真实闭环/视觉/生产待验收 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
-| TOOLS-02 | P0 | TODO | 宿主资源盘点、进程分类与动态控制链路保护 | 先只读inventory；未知默认保护；身份/依赖/授权复核，禁止自身关闭；退出及恢复单独验收 |
+| TOOLS-02 | P0 | TODO | 宿主初步只读盘点完成：Chrome已列出RSS约1.32GiB，DSH及控制链保护，未知node保留 | 不自动关闭应用、不阻断模型主线；后续按资源需求核实服务映射、退出收益、身份授权及恢复 |
 | DSH-01 | P0 | TODO | 选中模型接DSH独立profile、capture及真实文本 | AI-04；复用已验证沙箱，不改生产profile |
 | DSH-02 | P0 | TODO | DSH最小只读工具、截图视觉、拆分/验证/恢复 | TOOLS-01、DSH-01；TCC核实，非空工具参数 |
 | WX-01 | P1 | TODO | 盘点已部署OpenClaw与现有微信ClawBot接入、核实版本/绑定/主动通知限制 | 用户确认已部署且ClawBot由此接入；不重复安装、不重绑、不更改配置；仅只读盘点/本地模拟 |
@@ -24,7 +24,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新实测与进程管理（2026-12-03）
+## 最新主线（2026-12-03，23:22 UTC+8用户快照）
+
+用户重申辅助工作不耽误模型主线。宿主只读盘点69%、Swap残留122.38MiB、无驻留；不退出应用。进入T5-A单张合成视觉预实验，固定模型vision能力预检、隔离像素及评分检查/监督8/8通过，Mac待执行；原安全门槛不变。见 [盘点与T5-A方案](../../../toolkits/local-ollama-mac-mini-m4/reports/host-inventory-t5a-vision-preexperiment-2026-12-03.md)。
+
+## 历史实测与进程管理（2026-12-03）
 
 T4-B严格格式失败，围栏内四字段正确；样本离线原评分兼容7/7（非Mac原始日志回读），Swap绝对首/峰/末122.38MiB、增量0、最低20%、清理4/4。用户提出进程识别、保留与自保护；ARCHITECTURE新增3.1、TOOLS-02新增。先只读盘点，不自动关闭或重跑同题。见 [实测及进程管理报告](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t4b-format-and-host-process-policy-2026-12-03.md)。
 
