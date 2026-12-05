@@ -8,7 +8,7 @@
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
 | AI-02 | P0 | DONE | 指定监督器验收：Mac模拟7/7、原25%加载取消清理PASS、15%单次文本T1清理PASS | 仅该范围；15%实验策略、启动30%、Swap delta<128MiB、throttled0等保留；其余真实异常路径未全面验证 |
 | AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过 |
-| AI-04 | P0 | TODO | T5-A基础视觉PASS；T5-B资源门禁停止（Swap增量149.06MiB、末值271.44MiB、清理4/4），界面理解未评分 | T5-B阶段暂阻断：先只读恢复及时间线诊断，再选择单变量预实验；保留工具闭环/DSH准备与全部待办，门槛不变 |
+| AI-04 | P0 | TODO | T5-A基础视觉PASS；T5-B Swap停止，stream空；恢复68%、无驻留、Swap残留271.44MiB | 阈值原理复核完成；候选256MiB单次/512MiB绝对校准待用户授权，现行门禁不变；保留DSH及工具准备 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | TOOLS-02 | P0 | TODO | 宿主初步只读盘点完成：Chrome已列出RSS约1.32GiB，DSH及控制链保护，未知node保留 | 不自动关闭应用、不阻断模型主线；后续按资源需求核实服务映射、退出收益、身份授权及恢复 |
@@ -24,7 +24,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新阻断（2026-12-05归档，T5-B）
+## 最新取证与阈值复核（2026-12-05）
+
+T5-B首个越线+8.611s、峰值+8.867s，stream 0字节，观察末值/当前271.44MiB，当前68%、无驻留、throttled0。128MiB是保守试验净增量门禁而非硬件极限。候选256MiB单次及512MiB绝对上限校准待用户授权，不改现行阈值或自动重试。见 [T5-B补充取证及阈值复核](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t5b-swap-stop-2026-12-05.md)。
+
+## 历史阻断（2026-12-05归档，T5-B）
 
 T5-B真实推理因Swap增量147.37/149.06MiB触发128MiB红线停止，绝对末值271.44MiB、最低30%、清理4/4，metrics/score=null。视觉能力未判定；先只读核实恢复、资源时间线及中止阶段，不盲目重试或改变门槛。主线其他低风险准备保持。见 [T5-B资源停止报告](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t5b-swap-stop-2026-12-05.md)。
 

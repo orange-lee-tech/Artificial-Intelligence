@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新阻断（2026-12-05归档）：** T5-B真实视觉请求因Swap增量149.06MiB超过128MiB门禁停止，绝对末值271.44MiB、最低30%、清理4/4；无可评分答案。先只读核实恢复与阶段证据，原门槛及T5-A PASS保持。见 [T5-B停止报告](reports/mimo-t5b-swap-stop-2026-12-05.md)。
+**最新取证（2026-12-05）：** T5-B首个Swap越线+8.611s、stream 0字节，观察末值/当前271.44MiB，当前68%、无驻留。128MiB为保守实验门禁；候选256MiB单次/512MiB绝对校准待授权，原门禁不变。见 [补充取证与阈值复核](reports/mimo-t5b-swap-stop-2026-12-05.md)。
+
+**历史阻断（2026-12-05归档）：** T5-B真实视觉请求因Swap增量149.06MiB超过128MiB门禁停止，绝对末值271.44MiB、最低30%、清理4/4；无可评分答案。先只读核实恢复与阶段证据，原门槛及T5-A PASS保持。见 [T5-B停止报告](reports/mimo-t5b-swap-stop-2026-12-05.md)。
 
 **历史实测（2026-12-03）：** MiMo T5-A基础视觉实机PASS（BLUE RED，最低24%、Swap绝对122.38MiB/增量0、清理4/4），本机声明completion/vision/tools/thinking，Thinking待测。新增[T5-B合成界面预实验](scripts/mac/pacs_mimo_t5b.py)，隔离测试通过、Mac待执行。见 [T5-A与T5-B报告](reports/mimo-t5a-vision-pass-t5b-ui-plan-2026-12-03.md)。
 
