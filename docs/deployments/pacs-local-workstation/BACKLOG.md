@@ -13,7 +13,7 @@
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | TOOLS-02 | P0 | TODO | 宿主初步只读盘点完成：Chrome已列出RSS约1.32GiB，DSH及控制链保护，未知node保留 | 不自动关闭应用、不阻断模型主线；后续按资源需求核实服务映射、退出收益、身份授权及恢复 |
 | TOOLS-03 | P0 | TODO | T6-A工具选择及T6-B实际证据续接PASS；T5-R纠错FAIL保留 | 动态决策负反馈、真实状态/授权与恢复待验收；红线不变 |
-| DSH-01 | P0 | TODO | 当前主线：MiMo候选接入，先核实CLI、历史overlay及P1 v3保护脚本；再独立profile零转发capture | T6-A/B基础协作通过；复用历史隔离，不跑35B、不改生产；真实受控文本待验收 |
+| DSH-01 | P0 | TODO | CLI/历史overlay/保护脚本指纹核实；MiMo独立零转发capture脚本准备 | 隔离wire7/7、HTTP单次/重复测试PASS；Mac沙箱/配置/capture待执行，真实文本未开始 |
 | DSH-02 | P0 | TODO | DSH最小只读工具、截图视觉、拆分/验证/恢复 | TOOLS-01、DSH-01；TCC核实，非空工具参数 |
 | WX-01 | P1 | TODO | 盘点已部署OpenClaw与现有微信ClawBot接入、核实版本/绑定/主动通知限制 | 用户确认已部署且ClawBot由此接入；不重复安装、不重绑、不更改配置；仅只读盘点/本地模拟 |
 | WX-02 | P1 | TODO | 复用既有微信绑定（实际状态待核验）、接入本地模型、双向消息/主动报告/反馈恢复 | WX-01、DSH-02；明确授权、身份校验、去重、限频；微信不是离线通道 |
@@ -25,7 +25,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新实测及DSH入口（2026-12-05）
+## 最新DSH预检（2026-12-05）
+
+DSH 0.2.2-rc.3、sandbox-exec/PyYAML、四个保护文件及历史v3指纹核实，Ollama无驻留。新增独立capture-only入口，隔离wire/HTTP测试通过，Mac待执行；不重跑35B、不改生产。见[DSH指纹与capture方案](../../../toolkits/local-ollama-mac-mini-m4/reports/dsh-mimo-capture-preflight-2026-12-05.md)。
+
+## 历史实测及DSH入口（2026-12-05）
 
 T6-B 9/9 PASS，原始证据复核通过，裸JSON六字段正确，Swap绝对271.44MiB/增量0、最低24%、清理4/4。进入DSH-01只读接入预检及独立profile capture，不重复合成题、不跑35B、不改生产配置。见[实测及接入入口](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t6b-continuation-pass-dsh-entry-2026-12-05.md)。
 
