@@ -8,10 +8,11 @@
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
 | AI-02 | P0 | DONE | 指定监督器验收：Mac模拟7/7、原25%加载取消清理PASS、15%单次文本T1清理PASS | 仅该范围；15%实验策略、启动30%、Swap delta<128MiB、throttled0等保留；其余真实异常路径未全面验证 |
 | AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过 |
-| AI-04 | P0 | TODO | T5-A基础视觉PASS；T5-B Swap停止，stream空；恢复68%、无驻留、Swap残留271.44MiB | 阈值原理复核完成；候选256MiB单次/512MiB绝对校准待用户授权，现行门禁不变；保留DSH及工具准备 |
+| AI-04 | P0 | TODO | T5-B原资源停止保留；用户批准T5-B-CAL同请求校准，双重Swap上限及新遥测已准备 | 隔离边界10/10、I/O4/4、监督9/9；Mac单次待执行；保留工具闭环、视觉、DSH及生产待办 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | TOOLS-02 | P0 | TODO | 宿主初步只读盘点完成：Chrome已列出RSS约1.32GiB，DSH及控制链保护，未知node保留 | 不自动关闭应用、不阻断模型主线；后续按资源需求核实服务映射、退出收益、身份授权及恢复 |
+| TOOLS-03 | P0 | TODO | 双层负反馈：校准脚本result.json反馈分类已实现 | 真实模型消费反馈、有界修正/检查点恢复/重复失败停止待测；不能自行放宽门禁 |
 | DSH-01 | P0 | TODO | 选中模型接DSH独立profile、capture及真实文本 | AI-04；复用已验证沙箱，不改生产profile |
 | DSH-02 | P0 | TODO | DSH最小只读工具、截图视觉、拆分/验证/恢复 | TOOLS-01、DSH-01；TCC核实，非空工具参数 |
 | WX-01 | P1 | TODO | 盘点已部署OpenClaw与现有微信ClawBot接入、核实版本/绑定/主动通知限制 | 用户确认已部署且ClawBot由此接入；不重复安装、不重绑、不更改配置；仅只读盘点/本地模拟 |
@@ -24,7 +25,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新取证与阈值复核（2026-12-05）
+## 最新授权与校准（2026-12-05）
+
+用户批准一次256MiB单次/512MiB绝对Swap校准；新增换页速率、探针延迟观测及确定性feedback接口。原请求完全一致，隔离边界10/10、I/O4/4、监督9/9，Mac待执行；不自动重试，不改生产配置。见[校准报告](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t5b-calibration-feedback-2026-12-05.md)。
+
+## 历史取证与阈值复核（2026-12-05）
 
 T5-B首个越线+8.611s、峰值+8.867s，stream 0字节，观察末值/当前271.44MiB，当前68%、无驻留、throttled0。128MiB是保守试验净增量门禁而非硬件极限。候选256MiB单次及512MiB绝对上限校准待用户授权，不改现行阈值或自动重试。见 [T5-B补充取证及阈值复核](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t5b-swap-stop-2026-12-05.md)。
 
