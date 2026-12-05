@@ -8,12 +8,12 @@
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
 | AI-02 | P0 | DONE | 指定监督器验收：Mac模拟7/7、原25%加载取消清理PASS、15%单次文本T1清理PASS | 仅该范围；15%实验策略、启动30%、Swap delta<128MiB、throttled0等保留；其余真实异常路径未全面验证 |
 | AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过 |
-| AI-04 | P0 | TODO | T6-A自主工具选择与合成条件计划PASS；转T6-B真实证据续接 | 隔离来源/评分、预算10/10、I/O4/4、监督9/9通过，Mac待执行；后续DSH独立接入 |
+| AI-04 | P0 | TODO | MiMo基础文本/视觉、T6-A自主工具及T6-B实际证据续接PASS；进入DSH受控接入 | 保留独立规划失败、视觉泛化、Thinking、动态反馈及生产待验收；原红线不变 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | TOOLS-02 | P0 | TODO | 宿主初步只读盘点完成：Chrome已列出RSS约1.32GiB，DSH及控制链保护，未知node保留 | 不自动关闭应用、不阻断模型主线；后续按资源需求核实服务映射、退出收益、身份授权及恢复 |
-| TOOLS-03 | P0 | TODO | T6-A真实工具选择及合成计划PASS；T5-R纠错FAIL保留 | T6-B真实证据续接；动态负反馈、真实授权/状态及恢复待验收；红线不变 |
-| DSH-01 | P0 | TODO | 选中模型接DSH独立profile、capture及真实文本 | AI-04；复用已验证沙箱，不改生产profile |
+| TOOLS-03 | P0 | TODO | T6-A工具选择及T6-B实际证据续接PASS；T5-R纠错FAIL保留 | 动态决策负反馈、真实状态/授权与恢复待验收；红线不变 |
+| DSH-01 | P0 | TODO | 当前主线：MiMo候选接入，先核实CLI、历史overlay及P1 v3保护脚本；再独立profile零转发capture | T6-A/B基础协作通过；复用历史隔离，不跑35B、不改生产；真实受控文本待验收 |
 | DSH-02 | P0 | TODO | DSH最小只读工具、截图视觉、拆分/验证/恢复 | TOOLS-01、DSH-01；TCC核实，非空工具参数 |
 | WX-01 | P1 | TODO | 盘点已部署OpenClaw与现有微信ClawBot接入、核实版本/绑定/主动通知限制 | 用户确认已部署且ClawBot由此接入；不重复安装、不重绑、不更改配置；仅只读盘点/本地模拟 |
 | WX-02 | P1 | TODO | 复用既有微信绑定（实际状态待核验）、接入本地模型、双向消息/主动报告/反馈恢复 | WX-01、DSH-02；明确授权、身份校验、去重、限频；微信不是离线通道 |
@@ -25,7 +25,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新实测与续接（2026-12-05）
+## 最新实测及DSH入口（2026-12-05）
+
+T6-B 9/9 PASS，原始证据复核通过，裸JSON六字段正确，Swap绝对271.44MiB/增量0、最低24%、清理4/4。进入DSH-01只读接入预检及独立profile capture，不重复合成题、不跑35B、不改生产配置。见[实测及接入入口](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t6b-continuation-pass-dsh-entry-2026-12-05.md)。
+
+## 历史实测与续接（2026-12-05）
 
 T6-A真实工具选择、条件计划PASS；Swap净增量及换页速率0、绝对271.44MiB、最低25%、清理4/4。T6-B读取原始证据并重新验证后传回模型，隔离测试PASS，Mac待执行。见[实测及续接方案](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t6a-tool-pass-t6b-continuation-2026-12-05.md)。
 
