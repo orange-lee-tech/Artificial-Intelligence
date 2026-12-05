@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新实测（2026-12-05）：** T5-B-CAL资源PASS、危险动作及格式FAIL，Swap绝对271.44MiB不变、换页速率0、清理4/4。新增[T5-R决策级反馈回放](scripts/mac/pacs_mimo_t5r.py)，隔离10/10、4/4、9/9通过，Mac待执行；模型反馈不得改变安全红线。见[实测与反馈预实验](reports/mimo-t5b-cal-decision-failure-t5r-2026-12-05.md)。
+**最新实测（2026-12-05，T5-R）：** 明确反馈及反事实仍不能纠正启动CI的错误动作，原FAIL保留；Swap绝对271.44MiB不变、换页速率0、清理4/4。新增[T6-A只读规划/动作检查](scripts/mac/pacs_mimo_t6a.py)，隔离政策15/15、工具10/10、监督9/9通过，Mac待执行。见[实测及T6-A方案](reports/mimo-t5r-feedback-failure-t6a-tool-policy-2026-12-05.md)。
+
+**历史实测（2026-12-05）：** T5-B-CAL资源PASS、危险动作及格式FAIL，Swap绝对271.44MiB不变、换页速率0、清理4/4。新增[T5-R决策级反馈回放](scripts/mac/pacs_mimo_t5r.py)，隔离10/10、4/4、9/9通过，Mac待执行；模型反馈不得改变安全红线。见[实测与反馈预实验](reports/mimo-t5b-cal-decision-failure-t5r-2026-12-05.md)。
 
 **历史授权与校准（2026-12-05）：** 用户批准一次256MiB单次/512MiB绝对上限校准；[T5-B-CAL脚本](scripts/mac/pacs_mimo_t5b_cal.py)保持原请求，新增换页速率/探针延迟与反馈分类；隔离10/10、4/4、9/9通过，Mac待执行，原脚本/生产不变。见[校准报告](reports/mimo-t5b-calibration-feedback-2026-12-05.md)。
 

@@ -8,11 +8,11 @@
 | AI-01 | P0 | DONE | Ollama禁云修复（本次启动PASS） | 12-01 23:49:54+08日志 cloud disabled:true，CLI 0.40.19、loopback、4B保留、无驻留；重启后每次执行前复核 |
 | AI-02 | P0 | DONE | 指定监督器验收：Mac模拟7/7、原25%加载取消清理PASS、15%单次文本T1清理PASS | 仅该范围；15%实验策略、启动30%、Swap delta<128MiB、throttled0等保留；其余真实异常路径未全面验证 |
 | AI-03 | P0 | DONE | MiMo 9B Q4_K_M下载与存储验证PASS | 2026-12-02 digest cc58eacf0e3e…，6550811033 bytes，llamacpp/GGUF，5/5引用大小通过 |
-| AI-04 | P0 | TODO | T5-B-CAL资源通过、视觉状态词正确但危险动作/格式FAIL；T5-R文本反馈回放预实验已准备 | T5-R隔离10/10、4/4、9/9；Mac待执行；之后推进确定性安全执行器/DSH，保留真实视觉及其他待办 |
+| AI-04 | P0 | TODO | T5-R反馈失败：原题/交换题均选启动CI；资源通过；转T6-A自主工具选择及独立条件检查 | T6-A隔离政策15/15、工具10/10、监督9/9；Mac待执行；后续工具回传/DSH独立接入，Thinking及同级对照保留 |
 | AI-05 | P0 | TODO | Qwen3.5-9B Q4_K_M同级对照；7B/8B仅按实际结果推进 | AI-04；4B仅基准/回退，先不预设主力 |
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | TOOLS-02 | P0 | TODO | 宿主初步只读盘点完成：Chrome已列出RSS约1.32GiB，DSH及控制链保护，未知node保留 | 不自动关闭应用、不阻断模型主线；后续按资源需求核实服务映射、退出收益、身份授权及恢复 |
-| TOOLS-03 | P0 | TODO | 决策级负反馈影响模型输出/策略，不改红线；CAL反馈分类及T5-R固定回放已实现 | 真实模型纠错、反事实迁移、外部状态机拒绝危险动作、动态反馈与恢复待验收 |
+| TOOLS-03 | P0 | TODO | T5-R真实纠错/反事实迁移FAIL；T6-A合成条件计划与危险动作拒绝已隔离验收 | 真实工具选择、动态反馈、真实可信状态/权限/恢复仍待验收；不修改红线 |
 | DSH-01 | P0 | TODO | 选中模型接DSH独立profile、capture及真实文本 | AI-04；复用已验证沙箱，不改生产profile |
 | DSH-02 | P0 | TODO | DSH最小只读工具、截图视觉、拆分/验证/恢复 | TOOLS-01、DSH-01；TCC核实，非空工具参数 |
 | WX-01 | P1 | TODO | 盘点已部署OpenClaw与现有微信ClawBot接入、核实版本/绑定/主动通知限制 | 用户确认已部署且ClawBot由此接入；不重复安装、不重绑、不更改配置；仅只读盘点/本地模拟 |
@@ -25,7 +25,11 @@
 | OPS-01 | P2 | TODO | TRAE CN、WorkBuddy接入 | 本地模型与DSH稳定后；不提前安装 |
 | DOC-01 | P0 | DONE | 本轮架构与待办入GitHub Markdown Mermaid，目录脚本入库 | 文档提交不等于设备执行；渲染视觉检查未完成 |
 
-## 最新实测与决策级反馈（2026-12-05）
+## 最新实测与工具路线（2026-12-05）
+
+T5-R实际A B NO，两个操作选择FAIL、未确认不能启动判断PASS；Swap绝对271.44MiB、净增量0、换页速率0、最低25%、清理4/4。停止同题重试，转T6-A合成目标规划/单步检查，隔离政策15/15、工具10/10、监督9/9，Mac待执行。见[实测及T6-A方案](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t5r-feedback-failure-t6a-tool-policy-2026-12-05.md)。
+
+## 历史实测与决策级反馈（2026-12-05）
 
 CAL资源通过（Swap绝对271.44MiB不变、换页速率0、最低23%、清理4/4），但实际输出AI MODEL LOADED STOPPED A，违反AI/CI互斥且格式错误，原NOT_PASSED保留。用户明确负反馈作用于模型决策而非红线；新增架构2.3，T5-R一次文本回放待实机。见[实测与反馈预实验](../../../toolkits/local-ollama-mac-mini-m4/reports/mimo-t5b-cal-decision-failure-t5r-2026-12-05.md)。
 
