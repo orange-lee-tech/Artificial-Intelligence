@@ -1,4 +1,4 @@
-# DSH-01-A版本门禁阻断（2026-12-09）
+# DSH-01-A版本门禁阻断与恢复（2026-12-09）
 
 用户21:02 UTC+8提供Mac终端：CAPTURE_SELF_TEST=PASS (wire 7/7, HTTP single/repeat PASS)，确认DSH-MIMO-CAPTURE后 BLOCKED: server version changed。未展示实际新版API版本、PID及启动时间，不能认定自动更新、服务替换或其他原因。助手未直接操作Mac。
 
@@ -30,13 +30,21 @@
 不降级、不重启、不下载、不推理、不修改资源红线。下一步执行只读兼容性探针：核对 0.40.21 API、完整模型摘要及本地 manifest、模型目录、禁云配置、runner/backend、端口、磁盘与资源。仅当所有检查通过，才更新下载预检脚本的精确版本允许列表和依赖 SHA256（保留旧版本记录），重跑自测与 dry-run，再进入 DSH 零转发捕获。未知版本仍 fail-closed。
 
 
-## 兼容性探针已生成（尚未在 Mac 执行）
+## 兼容性探针实测 PASS（2026-12-09）
 
-对照实际 0.40.21 状态，生成只读探针附件 `pacs_ollama_021_compat_probe.py`，SHA256 `300f4906ee873e1e377ef01282fe09170cea6bef665490428a289c47724c57bf`。本地 Python 语法编译通过；额外验证外置卷挂载、模型目录实体路径和可写性；该文件作为本次对话附件交付，尚未写入仓库。它核验现有下载脚本/T6B/Capture/资源守卫四个历史指纹、CLI/API 0.40.21、11434 loopback 和 OLLAMA_MODELS、server.json 与最新禁云日志、两模型 API 完整摘要及本地 manifest/blob/layer、/api/show completion capability、MiMo GGUF/Q4_K_M/llamacpp、空闲驻留、18861、DSH CLI、磁盘和既有资源门禁。仅 GET 元数据与 POST /api/show；无 /api/generate、/api/chat、pull、重启、配置写入。
+用户已在 Mac 实机执行该探针，终端完整返回 `COMPAT_021_PROBE=PASS; READ_ONLY=TRUE; INFERENCE=NOT_ATTEMPTED; DOWNLOAD=NOT_ATTEMPTED`。探针 SHA256 为 `300f4906ee873e1e377ef01282fe09170cea6bef665490428a289c47724c57bf`，且 `SCRIPT_SHA256=PASS`、四项依赖指纹通过。实测：CLI/API 均为 0.40.21；Ollama PID 1540、父 PID 1538，监听仅 127.0.0.1:11434，模型目录匹配；server.json 与最新日志均确认禁云；MiMo 完整 digest `cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86`，GGUF/Q4_K_M/llamacpp，capabilities 为 completion/vision/tools/thinking；Qwen 4B 完整 digest `7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13`；模型均未驻留，MLX 18861 空闲；DSH CLI 0.2.2-rc.3；Swap 0/0/0 MiB，pressure free 82%，throttled 0，内置可用 114.98 GiB、外置 922.49 GiB。
 
-运行成功标志：`COMPAT_021_PROBE=PASS`。任何依赖指纹、配置、身份、manifest、资源或接口检查失败均 BLOCKED；不自动修复。通过后再派生版本化 preflight 和更新下游指纹，不能直接重跑旧 capture 脚本。
+**结论边界：** 已验证 0.40.21 的部署身份、模型存储/Manifest、API 元数据与能力声明、禁云、资源及 DSH CLI 前置条件；没有执行真实 completion，因此尚未证明 llama.cpp 推理回归或 DSH 端到端兼容。
 
 
 ## 0.40.21 的模型回归顺序
 
-官方 0.40.21 发布说明包含 llama.cpp 更新至 b12973。MiMo 9B 在本机 API 元数据中历史标注 runner=llamacpp，因此这项变更与 MiMo 执行后端相关；发布说明本身不证明兼容或不兼容。只读探针通过后，先完成 DSH 零转发 capture；随后在同一多因子监督器下做一次短文本 direct API smoke（串行、单模型、无工具、无图像、无并行），核对正确输出、完成状态、卸载确认、runner 消失、Swap/pressure/磁盘与观察窗口。通过后再进行 DSH 单轮真实推理。不得重跑整套 T1-T6 回归，也不得改变 128/512 MiB Swap 门禁或 15% pressure 红线。
+官方 0.40.21 发布说明包含 llama.cpp 更新至 b12973。MiMo 9B 在本机 API 元数据中标注 runner=llamacpp，因此这项变更与 MiMo 执行后端相关；发布说明和只读元数据均不能证明真实推理兼容。下一步按顺序：
+
+1. 将下载预检的 API 版本门禁改为显式 allowlist，仅接受已验证的 `0.40.19` 与本次只读预检通过的 `0.40.21`；未知版本继续 fail-closed。
+2. 更新下载脚本 SHA256 → T6-B 的下载脚本 pin → DSH Capture 的 T6-B pin；不改其他保护文件、资源阈值或执行策略。
+3. 在 Mac 运行下载预检 `--self-test`、T6-B `--self-test`、Capture `--self-test` 和完整 `--dry-run`，全部通过后才执行零转发 capture。
+4. Capture 通过后，使用同一多因子监督器执行一次短文本 direct API smoke（串行、单模型、无工具、无图像、无并行），核对正确输出、完成状态、卸载确认、runner 消失、Swap/pressure/磁盘与观察窗口。
+5. Direct API smoke 通过后，再进行 DSH 单轮真实推理。
+
+不得重跑整套 T1-T6 回归，也不得改变 128/512 MiB Swap 门禁或 15% pressure 红线。当前尚未执行真实推理、DSH Capture 或模型卸载。

@@ -7,7 +7,7 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新状态（2026-12-09）：** Ollama 0.40.21 已确认；只读兼容探针 SHA256 `300f4906ee873e1e377ef01282fe09170cea6bef665490428a289c47724c57bf`，Mac 待运行。通过后顺序为零转发 capture、一次监督式 MiMo direct API 短推理（0.40.21 包含 llama.cpp 更新）、DSH 单轮真实推理；不重跑整套 T1-T6。详见[版本阻断报告](reports/dsh-mimo-capture-version-block-2026-12-09.md)。 Ollama 0.40.21 已确认；只读兼容探针已生成，SHA256 `300f4906ee873e1e377ef01282fe09170cea6bef665490428a289c47724c57bf`，Mac 尚未执行。先验证模型完整 manifest、模型目录、server.json、API/backend 与资源，再版本化更新依赖指纹。详见[版本阻断报告](reports/dsh-mimo-capture-version-block-2026-12-09.md)。 Ollama 0.40.21 已确认，loopback、模型存在且空闲、禁云日志 true、Swap 0、free 83%；旧门禁固定 0.40.19 是唯一已知阻断。模型完整 manifest、外置模型目录、server.json 和 API/backend 兼容性仍待只读验证，未解除门禁。详见[版本阻断报告](reports/dsh-mimo-capture-version-block-2026-12-09.md)。
+**最新状态（2026-12-09）：** Ollama 0.40.21 只读兼容探针已在 Mac 实机 PASS。CLI/API、loopback、外置模型目录、禁云 config+log、MiMo/Qwen 完整 Manifest、MiMo completion/vision/tools/thinking 能力声明、模型空闲、MLX 18861、DSH CLI、磁盘/Swap/pressure 均通过。尚未执行真实推理。旧下载预检仍固定 0.40.19；下一步更新明确 allowlist（仅 0.40.19/0.40.21）及下游 SHA256 依赖链，重跑自测/dry-run 后进行零转发 capture。详见[版本阻断与恢复报告](reports/dsh-mimo-capture-version-block-2026-12-09.md)。
 
 **历史阻断（2026-12-09）：** DSH capture自测PASS，Ollama固定API 0.40.19门禁失败；实际版本待核，未进入沙箱/capture。见[版本阻断报告](reports/dsh-mimo-capture-version-block-2026-12-09.md)。不跳过校验、不改配置。
 

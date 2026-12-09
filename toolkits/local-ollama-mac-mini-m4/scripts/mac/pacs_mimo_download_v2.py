@@ -21,11 +21,18 @@ TAG = 'mimo-v2.6:9b-q4_K_M'
 PREFIX = 'cc58eacf0e3e'
 LIST_TYPE = 'application/vnd.ollama.manifest.list.v2+json'
 MANIFEST_TYPE = 'application/vnd.docker.distribution.manifest.v2+json'
+SUPPORTED_SERVER_VERSIONS = frozenset(('0.40.19', '0.40.21'))
 
 
 def require(ok, reason):
     if not ok:
         raise RuntimeError(reason)
+
+
+def validate_server_version(version):
+    require(isinstance(version, str) and version in SUPPORTED_SERVER_VERSIONS,
+            f'unsupported Ollama server version: {version!r}')
+    return version
 
 
 def digest_hex(value):
@@ -127,7 +134,7 @@ def preflight():
     require({x[1:] for x in listener.splitlines() if x.startswith('n')} == {'127.0.0.1:11434'}, 'not loopback-only')
     env = cmd('ps', 'eww', '-p', pid, '-o', 'command=')
     require(re.search(r'(?:^|\s)OLLAMA_MODELS=' + re.escape(str(STORE)) + r'(?:\s|$)', env), 'model store mismatch')
-    require(api('/api/version').get('version') == '0.40.19', 'server version changed')
+    server_version = validate_server_version(api('/api/version').get('version'))
     cfg = Path.home() / '.ollama/server.json'
     require(json.loads(cfg.read_text()).get('disable_ollama_cloud') is True, 'cloud configuration not disabled')
     log = Path.home() / '.ollama/logs/server.log'
@@ -148,12 +155,22 @@ def preflight():
     print('RESOURCE_PREFLIGHT=PASS', 'swap=', state, 'pressure=', pct, 'throttled=', throttled)
     old = model_by_name(BASELINE)
     require(old is not None and verify_manifest(STORE, old) == BASELINE_DIGEST, '4B baseline identity changed')
-    print('PREFLIGHT=PASS', 'PID=', pid, 'API=0.40.19', 'CLOUD_POLICY=PASS')
+    print('PREFLIGHT=PASS', 'PID=', pid, 'API=' + server_version, 'CLOUD_POLICY=PASS')
     return pid
 
 
 def self_test():
-    with tempfile.TemporaryDirectory() as tmp:
+    for version in ('0.40.19', '0.40.21'):
+        require(validate_server_version(version) == version, 'supported version rejected')
+    for version in ('0.40.20', None):
+        try:
+            validate_server_version(version)
+        except RuntimeError:
+            pass
+        else:
+            raise RuntimeError('unreviewed version accepted: ' + repr(version))
+    print('VERSION_POLICY_SELF_TEST=4/4 PASS')
+    with tempfile.TemporaryDirectory() as tmp
         store = Path(tmp)
         (store / 'blobs').mkdir()
         def put(raw):

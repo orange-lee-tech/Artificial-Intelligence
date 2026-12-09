@@ -10,7 +10,7 @@ HIST = ROOT/'pacs-g6.4/logs/dsh-local-integration-20261121-134903'
 CLI = '/usr/local/bin/dsh'
 TAG = 'mimo-v2.6:9b-q4_K_M'
 TASK = 'Reply with exactly PACS-DSH-MIMO-OK and nothing else.'
-GUARD_SHA = '1fa3c2ff006eebcc482e815ed67d08faabf2181f925675bc1f94fc18f64fa921'
+GUARD_SHA = '7c6d92c047b5e7189d586073478a2781b580fef68e9ca7ac195e8f6e8334179a'
 DISABLE = ('session-title-llm','tool-working-directory','llm-deepseek','llm-deepseek-account','deepseek-account','credentials','otel','session-telemetry-otel','web-search-deepseek','web-deepseek-api','web-fetch-http','remote-access')
 MINIMAL = ('bash','pwsh','jobs','fs','fs-search','skill','agent-team','subagent-control','subagent','subagent-fork','workflow','todo','goal','web','mcp-resources')
 
