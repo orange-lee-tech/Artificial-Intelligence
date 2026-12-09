@@ -9,3 +9,22 @@
 ## 下一步
 
 仅只读核实当前服务端/api/version（loopback、禁代理）、CLI版本及路径、监听PID/绑定/启动身份、两模型摘要及后端、驻留、禁云配置及最新日志布尔值、Swap/pressure。输出最少字段，不输出完整进程命令行/环境变量、凭据、原始配置或日志。实际服务端版本未知，先不改固定版本值、不接受任意新版、不降级、不重启、不重复执行capture。若确认为合法更新且其他检查通过，再依据实际版本重新验证manifest/API/禁云等契约，派生版本化预检和依赖链（保留历史脚本及其哈希），优先恢复零转发capture；避免将历史版本门禁误当DSH能力失败。运行时迁移属于独立工程校准，不改变128/512MiB及其他资源/权限红线。所有未完成事项保留，不重跑35B或基础模型题。当前无脚本、生产配置或设备变更。
+
+
+## 2026-12-09 21:02+08:00：实际版本已确认，兼容性待验收
+
+用户提供的只读终端证据：CLI 与 `/api/version` 均为 `0.40.21`；监听 PID 1540，绑定 `127.0.0.1:11434`；`ollama ps` 为空；MiMo `mimo-v2.6:9b-q4_K_M` ID 前缀 `cc58eacf0e3e`、Qwen 4B 前缀 `7f3251fa6878` 均与此前记录的身份前缀一致；最新云策略日志为 `Ollama cloud disabled: true`；Swap total/used/free 均为 0 MiB；memory_pressure free 83%，pages throttled 0。
+
+这确认先前的 `server version changed` 是旧门禁固定要求 0.40.19 与实际 0.40.21 不一致所致，不是模型部署失败。官方 Ollama v0.40.21 发布日期 2026-12-04；官方说明列出 Qwen4-35B-A3B 支持、llama.cpp 更新至 b12973、show API licenses 文档更新。发布说明不能单独证明本项目 MiMo/MLX/DSH 全链路兼容。
+
+### 尚未验证
+
+- 进程环境中的 `OLLAMA_MODELS` 是否仍指向外置 SSD 模型库；
+- `~/.ollama/server.json` 的 `disable_ollama_cloud` 是否为 true（日志为 true，但配置文件本身尚未提供）；
+- 两个模型 API 完整 digest 与本地 manifest/blob/layer 校验；
+- MiMo `/api/show` capability 与 `llamacpp` runner 元数据；
+- MLX 18861 端口、磁盘余量及新鲜资源预检。
+
+### 决策
+
+不降级、不重启、不下载、不推理、不修改资源红线。下一步执行只读兼容性探针：核对 0.40.21 API、完整模型摘要及本地 manifest、模型目录、禁云配置、runner/backend、端口、磁盘与资源。仅当所有检查通过，才更新下载预检脚本的精确版本允许列表和依赖 SHA256（保留旧版本记录），重跑自测与 dry-run，再进入 DSH 零转发捕获。未知版本仍 fail-closed。
