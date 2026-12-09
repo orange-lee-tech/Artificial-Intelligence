@@ -170,7 +170,7 @@ def self_test():
         else:
             raise RuntimeError('unreviewed version accepted: ' + repr(version))
     print('VERSION_POLICY_SELF_TEST=4/4 PASS')
-    with tempfile.TemporaryDirectory() as tmp
+    with tempfile.TemporaryDirectory() as tmp:
         store = Path(tmp)
         (store / 'blobs').mkdir()
         def put(raw):

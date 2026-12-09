@@ -19,7 +19,7 @@ from pathlib import Path
 
 TAG = 'mimo-v2.6:9b-q4_K_M'
 DIGEST = 'cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86'
-DOWNLOAD_SHA = '0d8107e484a79a55fc35646f631bd3593b2ff25649d86fbcfd86ef5c1b020366'
+DOWNLOAD_SHA = '8f4267ef713d804e7e04b0120b9edcd75c5116c9ab0d580f17a13a386219fb3d'
 ROOT = Path('/Volumes/SSD/AI-Workspace')
 FIXTURE = 'ci-switch-01'
 # Trusted synthetic state, not a real host snapshot or authorization.
