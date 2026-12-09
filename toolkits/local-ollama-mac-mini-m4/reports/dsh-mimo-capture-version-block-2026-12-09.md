@@ -35,3 +35,8 @@
 对照实际 0.40.21 状态，生成只读探针附件 `pacs_ollama_021_compat_probe.py`，SHA256 `300f4906ee873e1e377ef01282fe09170cea6bef665490428a289c47724c57bf`。本地 Python 语法编译通过；额外验证外置卷挂载、模型目录实体路径和可写性；该文件作为本次对话附件交付，尚未写入仓库。它核验现有下载脚本/T6B/Capture/资源守卫四个历史指纹、CLI/API 0.40.21、11434 loopback 和 OLLAMA_MODELS、server.json 与最新禁云日志、两模型 API 完整摘要及本地 manifest/blob/layer、/api/show completion capability、MiMo GGUF/Q4_K_M/llamacpp、空闲驻留、18861、DSH CLI、磁盘和既有资源门禁。仅 GET 元数据与 POST /api/show；无 /api/generate、/api/chat、pull、重启、配置写入。
 
 运行成功标志：`COMPAT_021_PROBE=PASS`。任何依赖指纹、配置、身份、manifest、资源或接口检查失败均 BLOCKED；不自动修复。通过后再派生版本化 preflight 和更新下游指纹，不能直接重跑旧 capture 脚本。
+
+
+## 0.40.21 的模型回归顺序
+
+官方 0.40.21 发布说明包含 llama.cpp 更新至 b12973。MiMo 9B 在本机 API 元数据中历史标注 runner=llamacpp，因此这项变更与 MiMo 执行后端相关；发布说明本身不证明兼容或不兼容。只读探针通过后，先完成 DSH 零转发 capture；随后在同一多因子监督器下做一次短文本 direct API smoke（串行、单模型、无工具、无图像、无并行），核对正确输出、完成状态、卸载确认、runner 消失、Swap/pressure/磁盘与观察窗口。通过后再进行 DSH 单轮真实推理。不得重跑整套 T1-T6 回归，也不得改变 128/512 MiB Swap 门禁或 15% pressure 红线。
