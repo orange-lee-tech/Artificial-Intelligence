@@ -13,7 +13,7 @@
 | TOOLS-01 | P0 | TODO | 盘点已有Python工具；定义最小契约，优先资源、只读文件、截图ROI、测试、任务状态 | 不复制已有功能；Schema/权限/超时/失败测试 |
 | TOOLS-02 | P0 | TODO | 宿主初步只读盘点完成：Chrome已列出RSS约1.32GiB，DSH及控制链保护，未知node保留 | 不自动关闭应用、不阻断模型主线；后续按资源需求核实服务映射、退出收益、身份授权及恢复 |
 | TOOLS-03 | P0 | TODO | T6-A工具选择及T6-B实际证据续接PASS；T5-R纠错FAIL保留 | 动态决策负反馈、真实状态/授权与恢复待验收；红线不变 |
-| DSH-01 | P0 | BLOCKED | 0.40.21 已确认；CLI/API 一致、loopback、模型均在库且空闲、禁云日志 true、Swap 0、free 83%；完整 manifest/模型目录/config/backend/磁盘检查待做 | 不降级不重启；只读验证 API 完整摘要、manifest、OLLAMA_MODELS、server.json、MLX端口及资源，之后版本化更新依赖指纹 |
+| DSH-01 | P0 | BLOCKED | 0.40.21 已确认；只读兼容探针已生成（SHA256 f07858b9e9e4a222cd90682141daa0ee8af136a795bc84ffd46f9770a8cab5ba），Mac 执行待测 | 先运行探针验证 API/manifest/config/runner/资源；通过后版本化更新预检链，再跑零转发 capture |
 | DSH-02 | P0 | TODO | DSH最小只读工具、截图视觉、拆分/验证/恢复 | TOOLS-01、DSH-01；TCC核实，非空工具参数 |
 | WX-01 | P1 | TODO | 盘点已部署OpenClaw与现有微信ClawBot接入、核实版本/绑定/主动通知限制 | 用户确认已部署且ClawBot由此接入；不重复安装、不重绑、不更改配置；仅只读盘点/本地模拟 |
 | WX-02 | P1 | TODO | 复用既有微信绑定（实际状态待核验）、接入本地模型、双向消息/主动报告/反馈恢复 | WX-01、DSH-02；明确授权、身份校验、去重、限频；微信不是离线通道 |

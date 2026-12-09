@@ -28,3 +28,10 @@
 ### 决策
 
 不降级、不重启、不下载、不推理、不修改资源红线。下一步执行只读兼容性探针：核对 0.40.21 API、完整模型摘要及本地 manifest、模型目录、禁云配置、runner/backend、端口、磁盘与资源。仅当所有检查通过，才更新下载预检脚本的精确版本允许列表和依赖 SHA256（保留旧版本记录），重跑自测与 dry-run，再进入 DSH 零转发捕获。未知版本仍 fail-closed。
+
+
+## 兼容性探针已生成（尚未在 Mac 执行）
+
+对照实际 0.40.21 状态，生成只读探针附件 `pacs_ollama_021_compat_probe.py`，SHA256 `f07858b9e9e4a222cd90682141daa0ee8af136a795bc84ffd46f9770a8cab5ba`。本地 Python 语法编译通过；该文件作为本次对话附件交付，尚未写入仓库。它核验现有下载脚本/T6B/Capture/资源守卫四个历史指纹、CLI/API 0.40.21、11434 loopback 和 OLLAMA_MODELS、server.json 与最新禁云日志、两模型 API 完整摘要及本地 manifest/blob/layer、/api/show completion capability、MiMo GGUF/Q4_K_M/llamacpp、空闲驻留、18861、DSH CLI、磁盘和既有资源门禁。仅 GET 元数据与 POST /api/show；无 /api/generate、/api/chat、pull、重启、配置写入。
+
+运行成功标志：`COMPAT_021_PROBE=PASS`。任何依赖指纹、配置、身份、manifest、资源或接口检查失败均 BLOCKED；不自动修复。通过后再派生版本化 preflight 和更新下游指纹，不能直接重跑旧 capture 脚本。
