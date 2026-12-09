@@ -43,7 +43,7 @@
 
 1. 将下载预检的 API 版本门禁改为显式 allowlist，仅接受已验证的 `0.40.19` 与本次只读预检通过的 `0.40.21`；未知版本继续 fail-closed。
 2. 更新下载脚本 SHA256 → T6-B 的下载脚本 pin → DSH Capture 的 T6-B pin；不改其他保护文件、资源阈值或执行策略。
-3. **已完成代码门禁更新：** 下载预检只允许 `0.40.19` 与 `0.40.21`；当前新指纹为 download `8f4267ef713d804e7e04b0120b9edcd75c5116c9ab0d580f17a13a386219fb3d`、T6-B `02e1f117ca057c624a0d838724606aa911e47e98ceda0e1e938912defb3813b2`、Capture `3101aef2252e36f0cfd9e98ab435bda570c3884fdf38a3eb8e8c84e08f51c948`。未知版本仍拒绝。
+3. **已完成代码门禁更新：** 下载预检只允许 `0.40.19` 与 `0.40.21`；当前新指纹为 download `39e67b2a11bd994288bdb7be4147f11fe65ff8587fd639644ed329810ebf2160`、T6-B `83c69886b7720547003de9fd52133005cdfe9a8d8a6cf1477fc012960a398cf8`、Capture `576be47e7b4168331c1679a52a1285d22fea45e0e6fe418955f51b5b449d4458`。未知版本仍拒绝。
 4. Mac 同步这三个新脚本后，运行下载预检 `--self-test`、T6-B `--self-test`、Capture `--self-test` 和完整 `--dry-run`；全部通过后才执行零转发 capture。
 5. Capture 通过后，使用同一多因子监督器执行一次短文本 direct API smoke（串行、单模型、无工具、无图像、无并行），核对正确输出、完成状态、卸载确认、runner 消失、Swap/pressure/磁盘与观察窗口。
 6. Direct API smoke 通过后，再进行 DSH 单轮真实推理。
