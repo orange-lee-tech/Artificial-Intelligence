@@ -7,7 +7,9 @@
 **已部署基线模型：** qwen3.5:4b（本机 API 元数据报告 NVFP4 / MLX）  
 **后续接入：** DeepSeek Harness MCP stdio bridge（本工具包不启用）
 
-**最新DSH预检（2026-12-05）：** DSH 0.2.2-rc.3、保护指纹、沙箱/PyYAML核实；[MiMo零转发capture](scripts/mac/pacs_dsh_capture_mimo.py)隔离wire/HTTP测试通过、Mac待执行。见[指纹与capture方案](reports/dsh-mimo-capture-preflight-2026-12-05.md)。
+**最新阻断（2026-12-09）：** DSH capture自测PASS，Ollama固定API 0.40.19门禁失败；实际版本待核，未进入沙箱/capture。见[版本阻断报告](reports/dsh-mimo-capture-version-block-2026-12-09.md)。不跳过校验、不改配置。
+
+**历史DSH预检（2026-12-05）：** DSH 0.2.2-rc.3、保护指纹、沙箱/PyYAML核实；[MiMo零转发capture](scripts/mac/pacs_dsh_capture_mimo.py)隔离wire/HTTP测试通过、Mac待执行。见[指纹与capture方案](reports/dsh-mimo-capture-preflight-2026-12-05.md)。
 
 **历史实测（2026-12-05，T6-B）：** 实际工具证据续接9/9 PASS，裸JSON，Swap绝对271.44MiB/净增量及换页速率0、清理4/4；进入DSH-01独立接入预检及零转发capture，不重跑35B。见[实测及接入入口](reports/mimo-t6b-continuation-pass-dsh-entry-2026-12-05.md)。
 
