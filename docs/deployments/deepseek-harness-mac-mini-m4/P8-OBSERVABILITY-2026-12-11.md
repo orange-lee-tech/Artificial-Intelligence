@@ -1,0 +1,95 @@
+# P8-O：本地推理稳定性与可观测性｜Local Inference Stability and Observability
+
+**事件日期 / Incident date:** 2026-12-11 (UTC+08:00)  
+**状态 / Status:** PARTIAL — local inference functional; Desktop reliability FAIL in T1; root cause not yet isolated.  
+**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; evidence review only.
+
+## 1. 当前部署与历史边界｜Deployment and historical boundaries
+
+用户报告 P6/P7 已部署本地 MiMo，恢复 Desktop 新建会话、模型选择与权限选择。早期云端优先、Qwen3.5 4B 的选型文档是历史方案，不代表当前生产默认。DSH 使用本地 Provider `pacs-local-direct`、模型 `mimo-v2.6:9b-q4_K_M`；Ollama 原生与 OpenAI 兼容协议均有成功响应证据。生产默认本地推理，付费 DeepSeek 仅允许人工选择，不允许自动云端回退（项目决策；回退负向测试未完成）。OpenClaw/微信生产验收、完整 GUI 控制及重启持久性仍未完成。  
+User reports P6/P7 local MiMo deployment and recovery of Desktop session creation, model selection and permission selection. Earlier cloud-first and Qwen3.5 4B selection records are historical, not the current production default. DSH uses provider `pacs-local-direct` and model `mimo-v2.6:9b-q4_K_M`; both native and OpenAI-compatible Ollama protocols have successful response evidence. Project policy is local-first, with paid DeepSeek only by explicit selection and no automatic cloud fallback (negative test pending). Production OpenClaw/WeChat, broad GUI control and reboot persistence remain unverified.
+
+模型摘要 / Model digest: `cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86`. 运行器 / Runner: llama-server (llamacpp). 观测上下文 / Observed context: 65536. Reported model size/size_vram: 7918709636 bytes (~7.37 GiB); not an isolated KV-cache or weights-only measurement.
+
+## 2. 已审阅证据｜Reviewed evidence
+
+P8-O 监听运行：2026-12-11 22:07:19–22:22:19 UTC+08:00，90 个资源样本、6 个推理 POST 记录、1 个变化会话文件。用户上传的原始文件在本轮逐一读取并计算 SHA-256。以下仅保存脱敏汇总及完整性指纹；原始文件留在本机，不提交公开仓库。  
+P8-O observation: 22:07:19–22:22:19 UTC+08:00, 90 resource samples, six inference POST records and one changed session file. All three supplied files were read and SHA-256 hashed during this review. Only redacted aggregates and integrity fingerprints are published; raw files stay local.
+
+| Evidence file | SHA-256 |
+|---|---|
+| sessions-summary.json | `7662501f4dee46077cbbdd9e9cf5a18054500b842caf6884ef573565d8a8aab8` |
+| timeline.jsonl | `aaeb5147c890fc13b83260eb6d8ebe480466baa7cb97e7b0672eb737bc889ee7` |
+| P8-ollama-errors.txt | `22258d9540170a41c021a38f2bd72f23ea5fef5ec0e965cae977fd63f3eb13dc` |
+
+## 3. FACT：上下文与工具｜Context and tools
+
+同一会话摘要包含历史 turn 1–3 和本次 T1 turn 4，非四个独立新会话。四条 request/header 均记录本地 Provider 与上述模型、maxTokens=32768；工具 JSON 字节数不是精确模型 Token 数，也不等于完整网络请求。  
+The same session summary contains historical turns 1–3 and T1 turn 4, not four independent fresh sessions. All four request/header events record the local provider/model and maxTokens=32768. Tool JSON bytes are neither exact model tokens nor the complete wire request.
+
+| Header time (UTC+08:00) | Tool count | Tool schema JSON bytes |
+|---|---:|---:|
+| 16:19:21 | 69 | 59101 |
+| 16:27:31 | 73 | 61995 |
+| 16:40:38 | 76 | 62875 |
+| 22:07:43 (T1) | 72 | 59981 |
+
+前两个简单问答完成：输入/输出分别为 20770/44 与 21925/11 Token；思考字符 124/0，约 127/133 秒。用户确认前者团队模式关闭、后者开启，单次对照不能证明团队模式开销。第三轮复杂任务记录 14 个 bash 调用及 14 个匹配结果，均 isError=false（不代表 shell 退出码或业务成功），13 个 llm/retry，最终 turn/end=error。已完成步骤 totalTokens 最高 56498（包含 cacheReadTokens）；输入计数在有缓存时不可直接视为全部上下文。T1 为第四轮，摘要仅捕获其首次 retry，未包含最终 turn/end；用户 UI 报告最终 300000ms idle timeout 失败。  
+The first two simple turns completed with input/output counts of 20770/44 and 21925/11, reasoning characters 124/0, and approximately 127/133 s. User confirms team mode off/on respectively; a single comparison cannot establish its overhead. The complex third turn recorded 14 bash calls and 14 matching results, all isError=false (not proof of command exit status or task success), 13 llm/retry events, and turn/end=error. Maximum completed-step totalTokens was 56498 including cacheReadTokens; uncached input counts are not full context counts. T1 is turn 4: the summary captured its first retry but not its final turn/end; the UI report states final 300000ms idle timeout failure.
+
+## 4. FACT：Ollama 请求与内存｜Ollama requests and memory
+
+原始服务日志的时间为请求结束时间，精度约一秒。  
+Raw server log timestamps are request end times, at approximately one-second precision.
+
+| End time | HTTP | Duration | Route | Explicit client disconnect logged immediately before |
+|---|---:|---:|---|---|
+| 22:10:56 | 500 | 29.84 s | /v1/chat/completions | yes |
+| 22:12:43 | 500 | 290 s | /v1/chat/completions | not established |
+| 22:15:56 | 500 | 29.77 s | /v1/chat/completions | yes |
+| 22:19:18 | 500 | 360 s | /api/chat | yes |
+| 22:20:38 | 200 | 470 s | /v1/chat/completions | no evidence |
+| 22:20:54 | 200 | 27.11 s | /v1/chat/completions | no evidence |
+
+至少三次 500 前有 `aborting completion request due to client closing the connection`；不能将四次 500 全部定性为 Runner 崩溃。区间有重叠，支持存在并发/排队的可能，但无请求 ID 到客户端的映射，无法归因 DSH、OpenClaw 或其他客户端。HTTP 200 也不证明 Agent 任务完成。  
+At least three 500s immediately follow an explicit client disconnect message; the four 500s cannot all be classified as runner crashes. Request intervals overlap, consistent with concurrency/queuing, but request-to-client correlation is absent. HTTP 200 is not proof of Agent task completion.
+
+| Resource measurement | Value |
+|---|---:|
+| Swap used first / minimum / maximum / last (MiB) | 9249.88 / 9040.69 / 10192.00 / 10087.25 |
+| Swapins delta (16 KiB pages) | 151134 (~2.31 GiB) |
+| Swapouts delta (16 KiB pages) | 204640 (~3.12 GiB) |
+| Later user terminal swap used | 11568.50 MiB (~11.30 GiB) |
+| Later system-wide memory free percentage | 13% |
+| Later llama-server RSS (KiB) | 8044576 (~7.67 GiB) |
+
+INFERENCE：内存换页在监听期间持续发生，而非仅历史 Swap 残留。长上下文、工具负担、资源压力及竞争请求均为优先调查对象；尚未进行单变量隔离，不能宣称确定唯一根因。  
+INFERENCE: Paging occurred during observation, not merely as historical swap residue. Long context, tool overhead, resource pressure and competing requests are priorities; controlled isolation is still missing, so no unique root cause is established.
+
+## 5. FACT：直接协议基准｜Direct protocol baseline
+
+以下为用户提供的 Terminal 测试，并非远程维护者直接执行。各次为单样本，不代表性能分布。  
+These are user-supplied Terminal tests, not remotely executed by the maintainer. Each condition has only one sample.
+
+| API / mode | Total seconds | Input tokens | Output tokens | Reasoning chars |
+|---|---:|---:|---:|---:|
+| /api/chat default | 5.90 | 19 | 97 | 392 |
+| /api/chat think=false | 0.51 | 19 | 7 | 0 |
+| /v1/chat/completions default | 6.70 | 19 | 97 | 392 |
+| /v1/chat/completions reasoning_effort=none | 21.20 | 19 | 7 | 0 |
+| /v1/chat/completions reasoning_effort=high | 5.49 | 19 | 97 | 392 |
+| /v1/chat/completions SSE none (later) | 13.120790 | not reported | not reported | not reported |
+
+所有固定文本测试返回预期内容；最后 SSE 测试 HTTP 200、TTFB=13.055417s、finish_reason=stop、[DONE]。Thinking 关闭功能得到协议级验证，但尚未证明 DSH 档位确实发送 none，也未解释 none 模式异常延迟。  
+All fixed-text tests returned the expected content; the final SSE test returned HTTP 200, TTFB=13.055417s, finish_reason=stop and [DONE]. Thinking-off is verified at the protocol level, not yet at the DSH setting level; its anomalous latency is unexplained.
+
+## 6. 下一步与验收｜Next steps and acceptance
+
+1. 停止未完成 Agent 任务，测试时只允许一个推理请求；保留日志与配置备份。通过新会话复现 T1，不复用 P8 长会话。 / Stop unfinished Agent tasks, allow one inference request at a time during tests, preserve logs/config backups; repeat T1 in a fresh session, not the long P8 session.
+2. 在不修改生产配置的条件下，比较 Minimal 与 Standard 新会话，以及相同短请求的 SSE 直连；每种至少三次，记录首字节时间、输入/输出/缓存、工具数量、Swap 增量。 / Compare fresh Minimal and Standard sessions and equivalent direct SSE requests without production edits; at least three repeats per condition, measuring TTFB, input/output/cache, tools and paging deltas.
+3. 先减少上下文注入与工具集合，保留按需执行能力。若仍高压，再做 32K/64K 的隔离候选对照；同时协调 DSH 声明与 Ollama 实际容量，勿回退 4K。一次只变一个变量。 / Reduce context injection and tool set first, retaining on-demand capabilities. If pressure remains, compare isolated 32K/64K candidates with aligned DSH and Ollama context settings; do not revert to 4K. Change one variable at a time.
+4. T1 连续成功、无超时后，进行明确指定 bash、自主选择工具及短多工具测试，比较成功率；再决定是否加入精简工具手册。 / Once T1 succeeds repeatedly without timeout, compare explicit bash, autonomous selection and short multi-tool tasks before adding a compact tool guide.
+5. 维持现有权限授权、远程所有者鉴权和无自动付费回退；OpenClaw/WeChat 后续单独验收。 / Preserve authorized host access, remote owner authentication and no automatic paid fallback; independently validate OpenClaw/WeChat later.
+
+未执行：本次仅分析证据及维护 GitHub 文档，未更改 Mac 配置、未运行本机新测试、未提高超时、未安装新模型。观察器缺少端到端请求 ID、原始 SSE 分片时间与精确 prompt 分项，因此工具熟悉度和唯一根因均未确证。  
+Not executed: this review only analyzes evidence and maintains GitHub documentation; no Mac configuration changes, new host tests, timeout increases or model installations. The observer lacks end-to-end request IDs, raw SSE chunk timing and exact prompt component accounting; tool familiarity and unique root cause remain unproven.

@@ -3,8 +3,17 @@
 
 **记录日期｜Recorded:** 2026-11-14  
 **平台｜Platform:** macOS / Apple Silicon (M4)  
-**架构｜Architecture:** DeepSeek Harness Desktop (native) + official DeepSeek API (cloud-first)  
-**总体状态｜Overall status:** PARTIAL — installation, conversation, file/shell and a bounded Finder Computer Use test evidenced; system automation coverage and recovery remain pending
+**最新更新｜Last updated:** 2026-12-11  
+**当前架构｜Current architecture:** DeepSeek Harness Desktop + Ollama local MiMo (local-first); paid DeepSeek manual selection only (policy; fallback negative test pending).  
+**总体状态｜Overall status:** PARTIAL — local responses evidenced; Desktop T1 reliability FAIL; OpenClaw/WeChat, broad GUI automation and recovery pending.
+
+## 当前状态（2026-12-11）｜Current Status
+
+本地 MiMo 9B Q4_K_M 已接入 Desktop，会话事件确认 Provider/Model；用户报告权限选择恢复，实际全权限仍需验收。Ollama 65536 上下文已观测，原生与 OpenAI 兼容 Thinking 开关有实测证据。P8-O 发现工具/上下文膨胀、活跃换页及请求重叠，根因尚未隔离。直接 SSE 成功不代表 Desktop 稳定性通过。  
+Local MiMo 9B Q4_K_M is integrated into Desktop with provider/model evidenced by session events; permission selection is reported restored, but full host authorization requires execution tests. Ollama context 65536 and native/OpenAI-compatible Thinking controls are evidenced. P8-O found tool/context overhead, active paging and overlapping requests; causality remains unisolated. Direct SSE success is not Desktop reliability acceptance.
+
+最新事实、失败记录、原始证据指纹与下一步以 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md) 为准；以下 11 月基线与云端优先方案保留为历史记录。  
+Use the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for current facts, failures, evidence fingerprints and next steps. The November baseline and cloud-first design below are retained as historical records.
 
 ## 目标与范围｜Purpose and Scope
 

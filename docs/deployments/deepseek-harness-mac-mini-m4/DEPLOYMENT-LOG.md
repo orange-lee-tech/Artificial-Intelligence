@@ -147,6 +147,14 @@ No Mac mini terminal was accessed; Ollama was not installed, no model was downlo
 详细研究、比较、来源及后续验收顺序见 [本地模型选型记录](LOCAL-MODEL-SELECTION-2026-11-15.md)。  
 See [Local Model Selection Record](LOCAL-MODEL-SELECTION-2026-11-15.md) for detailed research, comparisons, sources, and acceptance steps.
 
+## 2026-12-11：P6/P7 本地接入及 P8-O 稳定性故障｜Local Integration and Stability Incident
+
+**PARTIAL / FAIL (T1 reliability)** — 用户提供的 Desktop 会话摘要确认本地 Provider `pacs-local-direct` 与 `mimo-v2.6:9b-q4_K_M`，两次简单问答完成但耗时约 127/133 秒，后续复杂任务及 T1 失败。90 个资源样本显示约 2.31 GiB Swap-in、3.12 GiB Swap-out；6 条推理请求中 4 条 HTTP 500，其中至少 3 条紧邻客户端断连日志。T1 记录 72 个工具、59981 字节 Schema；后续直接 SSE 测试 HTTP 200、13.12 秒。不能将故障归因于模型智力或 Runner 崩溃。  
+**PARTIAL / FAIL (T1 reliability)** — Supplied Desktop session summary confirms the local provider/model; two simple turns completed in approximately 127/133 seconds, while the complex task and T1 failed. Across 90 resource samples, approximately 2.31 GiB swap-in and 3.12 GiB swap-out occurred. Four of six inference requests logged HTTP 500; at least three immediately followed client disconnects. T1 recorded 72 tools and 59981 schema bytes; later direct SSE returned HTTP 200 in 13.12 seconds. Neither model intelligence nor runner crashes are established as the cause.
+
+现行本地优先政策、证据指纹、详细数据与下一步参见 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md)。先做单请求、新会话、Minimal/Standard 对照，再评估上下文容量；保持历史记录不变。未执行新本机测试或配置修改。  
+See the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for the current local-first policy, evidence fingerprints, detailed data and next steps. Test one request at a time in fresh Minimal/Standard sessions before evaluating context capacity. Historical records remain unchanged; no new host tests or configuration changes were performed.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)
