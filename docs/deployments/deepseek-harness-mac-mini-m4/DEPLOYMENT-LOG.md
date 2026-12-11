@@ -160,6 +160,11 @@ See the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for the current l
 **PARTIAL** — 后续固定字符串任务已恢复正确回复，但仍耗时约 210–223 秒。会话导出揭示 300 行、31476 字节的第三方全局指令块，包含不适用的移动端环境及权限治理冲突。建议先私有备份并隔离该块，再新建会话对照测试；尚未执行本机隔离或验证 Thinking 档位。详见 [P8-O 报告第 7 节](P8-OBSERVABILITY-2026-12-11.md)（报告末尾）。  
 **PARTIAL** — Later fixed-string tasks returned correctly but still took approximately 210–223 s. The export revealed a 300-line, 31476-byte third-party global instruction block with irrelevant mobile environment assumptions and authorization-governance conflicts. Back up privately and quarantine before fresh-session controlled testing. Host quarantine and reasoning-level verification have not been performed. See section 7 of the [P8-O report](P8-OBSERVABILITY-2026-12-11.md).
 
+## 2026-12-12：全局指令再生与轻量基线｜Instruction Regeneration and Lightweight Baseline
+
+**PARTIAL / BLOCKED** — 用户执行隔离后文件为空，但 Desktop 重启后 31477 字节标记块再次出现；随后固定字符串正确回复但耗时 215 秒、29.7K tok。确认存在再生机制，尚未定位实际写入进程及引擎修改范围。已按用户授权设计 [MiMo 轻量指令候选](MIMO-AGENTS.zh-CN.md)，未部署；先审计第三方插件注册和引擎完整性，再按受支持方式禁用/恢复，保留已授权主机能力。详见 [P8-O 报告第 8 节](P8-OBSERVABILITY-2026-12-11.md)。  
+**PARTIAL / BLOCKED** — Quarantine emptied the file, but the 31477-byte marked block returned after Desktop relaunch. The next correct fixed-string reply took 215 s and displayed 29.7K tokens. Regeneration is confirmed; actual writer and engine modification scope remain unknown. The user approved the [lightweight MiMo instruction candidate](MIMO-AGENTS.zh-CN.md), not yet deployed. Audit registration and runtime integrity before supported disablement/recovery while preserving authorized host capabilities. See section 8 of the [P8-O report](P8-OBSERVABILITY-2026-12-11.md).
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

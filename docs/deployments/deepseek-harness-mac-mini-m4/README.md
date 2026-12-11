@@ -12,7 +12,7 @@
 本地 MiMo 9B Q4_K_M 已接入 Desktop，会话事件确认 Provider/Model；用户报告权限选择恢复，实际全权限仍需验收。Ollama 65536 上下文已观测，原生与 OpenAI 兼容 Thinking 开关有实测证据。P8-O 发现工具/上下文膨胀、活跃换页及请求重叠，根因尚未隔离。直接 SSE 成功不代表 Desktop 稳定性通过。  
 Local MiMo 9B Q4_K_M is integrated into Desktop with provider/model evidenced by session events; permission selection is reported restored, but full host authorization requires execution tests. Ollama context 65536 and native/OpenAI-compatible Thinking controls are evidenced. P8-O found tool/context overhead, active paging and overlapping requests; causality remains unisolated. Direct SSE success is not Desktop reliability acceptance.
 
-12 月 12 日复测已正确回复固定字符串，但延迟仍达 210–223 秒；发现全局指令异常注入，隔离与验收待执行。 / December 12 retests returned the expected marker but still took 210–223 s; anomalous global instruction injection was identified, with quarantine and acceptance pending.
+12 月 12 日隔离全局指令后，Desktop 重启又重新生成同大小标记块；下一次回复仍需 215 秒。实际写入者与运行时完整性待审计。[MiMo 轻量指令候选](MIMO-AGENTS.zh-CN.md) 已设计、未部署。 / December 12 quarantine emptied the global instruction file, but a same-size marked block reappeared after Desktop relaunch; the next response took 215 s. Writer attribution and runtime integrity remain pending. The [MiMo lightweight instruction candidate](MIMO-AGENTS.zh-CN.md) is designed, not deployed.
 
 最新事实、失败记录、原始证据指纹与下一步以 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md) 为准；以下 11 月基线与云端优先方案保留为历史记录。  
 Use the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for current facts, failures, evidence fingerprints and next steps. The November baseline and cloud-first design below are retained as historical records.
