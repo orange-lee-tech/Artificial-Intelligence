@@ -155,6 +155,11 @@ See [Local Model Selection Record](LOCAL-MODEL-SELECTION-2026-11-15.md) for deta
 现行本地优先政策、证据指纹、详细数据与下一步参见 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md)。先做单请求、新会话、Minimal/Standard 对照，再评估上下文容量；保持历史记录不变。未执行新本机测试或配置修改。  
 See the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for the current local-first policy, evidence fingerprints, detailed data and next steps. Test one request at a time in fresh Minimal/Standard sessions before evaluating context capacity. Historical records remain unchanged; no new host tests or configuration changes were performed.
 
+## 2026-12-12：全局提示词异常与复测｜Global Prompt Contamination and Retests
+
+**PARTIAL** — 后续固定字符串任务已恢复正确回复，但仍耗时约 210–223 秒。会话导出揭示 300 行、31476 字节的第三方全局指令块，包含不适用的移动端环境及权限治理冲突。建议先私有备份并隔离该块，再新建会话对照测试；尚未执行本机隔离或验证 Thinking 档位。详见 [P8-O 报告第 7 节](P8-OBSERVABILITY-2026-12-11.md)（报告末尾）。  
+**PARTIAL** — Later fixed-string tasks returned correctly but still took approximately 210–223 s. The export revealed a 300-line, 31476-byte third-party global instruction block with irrelevant mobile environment assumptions and authorization-governance conflicts. Back up privately and quarantine before fresh-session controlled testing. Host quarantine and reasoning-level verification have not been performed. See section 7 of the [P8-O report](P8-OBSERVABILITY-2026-12-11.md).
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)
