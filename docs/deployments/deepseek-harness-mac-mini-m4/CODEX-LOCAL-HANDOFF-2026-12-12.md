@@ -2,9 +2,15 @@
 
 **日期 / Date:** 2026-12-12 (UTC+08:00)  
 **阶段 / Phase:** M0 (SSD migration), P8-I (integrity), P8-R (reliability), P9 (production acceptance)  
-**状态 / Status:** M0 PUBLIC VERIFIED / I0 PARTIAL / I1 PARTIAL. [第三轮取证与本地实测 / Round 3 evidence and local trials](P8-OBSERVABILITY-2026-12-11.md#local-round3).  
+**状态 / Status:** M0 PUBLIC VERIFIED / I0 PARTIAL / I1 PARTIAL / R3 PARTIAL / PRODUCTION HOLD.  
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
+
+**第四轮 / Round 4 · PARTIAL**　独立标准账户的真实 Headless T1–T5 最终各连续通过三次。测试器 17 项回归通过。GUI、T6 与生产切换尚未通过，禁止启动原修改包。查看[第四轮结果](P8-OBSERVABILITY-2026-12-11.md#local-round4)与[生产切换集中审批清单](PRODUCTION-CUTOVER-2026-12-12.md)。  
+Live Headless T1–T5 each passed three consecutive final trials under a separate standard account. All 17 validator tests passed. GUI, T6 and production remain pending. Keep the modified build out of service. See [round 4](P8-OBSERVABILITY-2026-12-11.md#local-round4) and the [cutover checklist](PRODUCTION-CUTOVER-2026-12-12.md).
+
+**Desktop · BLOCKED**　已创建独立非管理员测试账户，验证启动器在原账户拒绝执行。尚无测试账户前台图形登录证据。完整窗口、创建会话、模型选择、Off / High 的显示与报文、Standard 和权限、正常退出及两次重启、系统重新打开、启动后指令与应用完整性、T6 Computer Use 与 TCC 均未验收。第三轮 Host 结果不替代 GUI。  
+**Desktop · BLOCKED**　A separate standard account was created and the launcher rejected the production user. A foreground test login has yet to be observed. The full window, session creation, model selection, Off / High display and wire values, Standard and permissions, normal quit and two restarts, system reopening, post-launch instruction and application integrity, T6 Computer Use and TCC are unverified. Prior Host results cover only the Host.
 
 ## 1. 任务目标与授权｜Mission and authorization
 
@@ -42,8 +48,8 @@ PRIVATE_EVIDENCE_ROOT="$HOME/AIWorkspace/PACS-M0-20261212"
 HISTORICAL_SOURCE_ROOT="$HOME/AIWorkspace/pacs-mimo-integration"
 ```
 
-历史 P0–P8 的 `runs/` 均相对 `HISTORICAL_SOURCE_ROOT`。新私有证据位于 `${PRIVATE_EVIDENCE_ROOT}/round3/`，原始 Observer 输出使用 `${PRIVATE_EVIDENCE_ROOT}/private-observer/`。`${WORKSPACE_ROOT}/runs/` 仅存放脱敏交付。  
-Resolve historical P0–P8 `runs/` against `HISTORICAL_SOURCE_ROOT`. New private evidence belongs in `${PRIVATE_EVIDENCE_ROOT}/round3/`, raw Observer output in `${PRIVATE_EVIDENCE_ROOT}/private-observer/`, and only redacted deliverables in `${WORKSPACE_ROOT}/runs/`.
+历史 P0–P8 的 `runs/` 均相对 `HISTORICAL_SOURCE_ROOT`。第三轮私有证据位于 `${PRIVATE_EVIDENCE_ROOT}/round3/`，原始 Observer 输出使用 `${PRIVATE_EVIDENCE_ROOT}/private-observer/`。`${WORKSPACE_ROOT}/runs/` 仅存放脱敏交付。  
+Resolve historical P0–P8 `runs/` against `HISTORICAL_SOURCE_ROOT`. Round 3 private evidence resides in `${PRIVATE_EVIDENCE_ROOT}/round3/`, raw Observer output in `${PRIVATE_EVIDENCE_ROOT}/private-observer/`, and only redacted deliverables in `${WORKSPACE_ROOT}/runs/`.
 
 应用、Keychain、运行配置、系统权限、LaunchAgents、Swap 与模型均保留原位。禁止向外置卷写原始证据。新会话先在内置私有目录运行 `/usr/bin/python3 -B workspace_guard.py`，按返回路径选择工程目录和日志目录。SSD 未挂载或校验失败时停止写入，禁止回退到同名空目录。  
 Keep applications, Keychain, runtime configuration, OS permissions, LaunchAgents, swap and models in place. Raw evidence stays internal. Run `/usr/bin/python3 -B workspace_guard.py` in the private internal directory first and use the returned work and log paths. Stop writes if mount or integrity checks fail. Never use a placeholder directory.
@@ -124,7 +130,7 @@ Keep the P5C log and manifest internal. Bind the sole exception to the exact pat
 
 ### I1 — 可信运行时恢复 / Trusted runtime recovery
 
-**第三轮现状 / Round 3.** 第二轮异常候选已退出，仍禁止重开。插件自身审计的应用动作与系统启动进程及旧副本路径吻合。只允许使用来自已验证 ZIP 的全新只读映像。先核对映像和应用哈希、签名、公证、只读状态及进程实际 profile。Desktop Host 三次启动通过，GUI 验收待独立标准账户授权。禁止把 Host 结果扩展到图形界面或生产。  
+**第三轮历史 / Round 3.** 第二轮异常候选已退出，仍禁止重开。插件自身审计的应用动作与系统启动进程及旧副本路径吻合。只允许使用来自已验证 ZIP 的全新只读映像。先核对映像和应用哈希、签名、公证、只读状态及进程实际 profile。Desktop Host 三次启动通过，GUI 验收待独立标准账户授权。禁止把 Host 结果扩展到图形界面或生产。  
 The round 2 instances exited. Do not reopen that copy. Plugin audit records match the observed Host process and old bundle path. Use the fresh read-only image built from the verified ZIP. Check image and application hashes, signing, notarization, read-only status and observed process profiles. The Desktop Host passed three starts. GUI validation awaits approval for a separate standard account. Host results do not cover GUI or production.
 
 **第二轮失败 / Round 2 failure.** rc.5 初检通过，另行启动的实例引用生产配置，随后候选包完整性复验失败。停止使用该解包副本。保留原始 ZIP，隔离系统级重新打开路径、应用写入和生产配置后另建候选，重启前后均复核签名。不得靠改名还原备份。  
@@ -182,5 +188,5 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先运行路径保护脚本，查看第三轮私有报告和脱敏测试结果。未确认隔离前不要从 Finder 或崩溃对话框重开候选。生产替换、停机、账户新增和高影响系统更改待集中授权。  
-Run the path guard and review the round 3 private report and redacted trials. Do not reopen a candidate from Finder or crash recovery before verifying isolation. Obtain approval before replacement, downtime, account creation or high-impact system changes.
+先运行路径保护脚本。第四轮使用 `${PRIVATE_EVIDENCE_ROOT}/round4/` 保存测试器与核对结果，标准账户的私有日志保留在该账户 Home 的 `PACS-QA-R4/isolated/`。外置 `${WORKSPACE_ROOT}/runs/CODEX-20261212-R4/` 仅放脱敏交付。先核实前台为已授权的标准测试账户，再从本机受控入口验收图形界面。禁止手动重开旧程序。仅在 GUI 和恢复门槛均满足后集中申请生产窗口。  
+Run the workspace guard first. Round 4 keeps validators and checks under the private evidence root in `round4/`. Raw trial data stays inside the test user's Home under `PACS-QA-R4/isolated/`. The external workspace holds only redacted results under `runs/CODEX-20261212-R4/`. Verify the standard test user owns the foreground desktop before launching the controlled GUI test. Do not reopen old copies. Request production approval only after GUI and recovery gates pass.

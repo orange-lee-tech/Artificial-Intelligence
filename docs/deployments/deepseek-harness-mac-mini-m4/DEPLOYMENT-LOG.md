@@ -190,6 +190,14 @@ Public M0 passed. The precise P5C exception, ACL regression and private recovery
 旧候选正常退出，100.7 秒监测未再生。将系统重新打开链路与插件应用审计相关联。新建只读 rc.5 候选，Desktop Host 初启和两次重启均保持完整。真实 Headless 对照中 11/15 轮完整结束。原始证据与公开工作区已分开标注。生产未切换。详见 [第 12 节](P8-OBSERVABILITY-2026-12-11.md#local-round3)。  
 The prior candidate exited normally with no recurrence observed over 100.7 seconds. OS relaunch and plugin application evidence were correlated. A new read-only rc.5 candidate remained intact over the initial Desktop Host start and two restarts. Live Headless trials completed 11/15 end to end. Private evidence and public workspace roots are distinguished. Production is unchanged. See [section 12](P8-OBSERVABILITY-2026-12-11.md#local-round3).
 
+## 2026-12-12 第四轮协议与工具回归｜Round 4 protocol and tool regression
+
+**第四轮 / Round 4 · PARTIAL**　独立标准账户的真实 Headless T1–T5 最终各连续通过三次。测试器 17 项回归通过。GUI、T6 与生产切换尚未通过，禁止启动原修改包。查看[第四轮结果](P8-OBSERVABILITY-2026-12-11.md#local-round4)与[生产切换集中审批清单](PRODUCTION-CUTOVER-2026-12-12.md)。  
+Live Headless T1–T5 each passed three consecutive final trials under a separate standard account. All 17 validator tests passed. GUI, T6 and production remain pending. Keep the modified build out of service. See [round 4](P8-OBSERVABILITY-2026-12-11.md#local-round4) and the [cutover checklist](PRODUCTION-CUTOVER-2026-12-12.md).
+
+原始失败记录和历史统计均保留。V2b 为测试候选。仅用临时目录演练隔离与回退，未停机或修改生产。  
+Original failures and historical metrics remain intact. V2b is a test candidate. Only temporary fixtures were used for quarantine and rollback. No production shutdown or changes occurred.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

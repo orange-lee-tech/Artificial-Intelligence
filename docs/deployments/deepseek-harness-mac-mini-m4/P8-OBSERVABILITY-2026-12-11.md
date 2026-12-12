@@ -2,7 +2,7 @@
 
 **事件日期 / Incident date:** 2026-12-11 (UTC+08:00)  
 **状态 / Status:** PARTIAL — local inference functional; Desktop reliability FAIL in T1; root cause not yet isolated.  
-**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; sections 1–9 review earlier evidence. Sections 10–12 record local checks.
+**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; sections 1–9 review earlier evidence. Sections 10–13 record local checks.
 
 ## 1. 当前部署与历史边界｜Deployment and historical boundaries
 
@@ -195,3 +195,35 @@ There were 18 proxy attempts and 17 upstream HTTP 200 responses. Thirteen main a
 
 工具从 24 个减至 8 个，输入从 5,869 降到 2,123 token。两组首轮均无缓存命中，总耗时分别 33.114 与 16.110 秒。后续命中缓存，三轮结果不足以推断长期速度。High 的首分片多为推理内容。建议普通任务继续评估 Off、关闭自动标题和精简工具，复杂任务保留完整工具。轻量指令尚未达到连续三次成功。禁止据此切换生产。  
 Reducing tools from 24 to 8 lowered input from 5,869 to 2,123 tokens. Initial uncached trials took 33.114 and 16.110 seconds respectively. Later cache hits and small samples limit latency conclusions. High streamed reasoning before visible text. Continue evaluating Off, disabled title generation and fewer tools for routine tasks, retaining the full toolset on demand. The lightweight instructions did not meet the three-success gate. No production cutover is authorized.
+
+<a id="local-round4"></a>
+## 13. 第四轮测试器与真实工具｜Round 4 validator and live tools
+
+**历史审查**　第三轮汇总校验了正文、进程退出、请求数、HTTP 状态及已记录错误。它没有独立要求 SSE 完整结束及工具合法性。保留第三轮原始文件与当时的 11/15 计数，该数字不能证明通过第四轮门槛。  
+**Historical review**　The prior summary checked the answer, exit status, request count, HTTP status and recorded errors. It lacked independent SSE terminal and tool checks. Preserve the original 11/15 result under its original definition. It cannot establish compliance with round 4.
+
+**测试器**　先在旧版运行 11 个用例，8 个失败。修复后扩展至 17 个，全部通过。每个 SSE 流必须收到完整的 `[DONE]` 事件与匹配的结束原因。中间步只放行参数、路径和顺序均获准的 `tool_calls`，最后一步要求 `stop`。拒绝截断、非法调用、缺失终止和错误正文。分别记录协议、任务、工具、进程、传输和指令稳定性。响应头发出后不二次发 HTTP 错误，异常时关闭连接。先缓存验证再交付，首片时间是上游测量。  
+**Validator**　Eight of 11 initial tests failed on the previous code. All 17 expanded tests passed after repair. Each SSE stream requires a complete `[DONE]` event and matching finish reason. Only authorized intermediate `tool_calls` with checked arguments, paths and order can precede the final `stop`. Truncation, illegal calls, missing termination and wrong replies fail. Protocol, task, tools, process, transport and instruction stability are distinct. The proxy closes connections without a second error response after headers. It buffers before delivery, so first-event timing is upstream.
+
+**复现与纠正**　初次固定回复第二次误选 bash，已拦截。T2/T4 工具遇到 `sandbox_apply` 拒绝，在相同外层策略下对照单层与嵌套执行复现。T3 首条参数不在许可范围。T5 两次文件和随机值吻合，正文多余，均保留失败。V2b 明确固定回复和原文规则。T2–T4 只在独立标准账户的受限进程中选用官方 `danger-full-access` 会话预设。外层 macOS 沙箱仍限制文件、网络及服务，代理按任务核准命令。没有修改生产权限。T3 明确查询 kernel release，T5 收紧单行输出格式，判定保持不变。  
+**Diagnosis and correction**　An unintended bash request in the second marker trial was blocked. T2/T4 hit a reproducible nested sandbox denial. T3 initially proposed an out-of-scope command. Two T5 attempts matched on disk but included extra prose and remain failures. V2b clarifies literal replies. Only T2–T4 selected the vendor `danger-full-access` session preset under an outer macOS sandbox in a separate standard account. File, network, service and per-task command restrictions remained in place. Production permissions were untouched. T3 clarified kernel release and T5 specified a single line. Acceptance criteria stayed fixed.
+
+**Headless · rc.5**　共 22 个真实会话，代理记录 53 次推理请求，16 次会话通过、6 次未通过。下表为改正后的连续组，15 个新会话共 36 次请求、21 次实际工具调用。每组首请求缓存均为 1,790 token，首片及总耗时均取三个会话中位数。表中 token 为三次会话合计。每个会话只提交一次任务，工具结果回传另计模型请求。  
+**Headless · rc.5**　Across 22 live sessions, the proxy recorded 53 inference requests, with 16 sessions passing and six failing. The final consecutive sets below comprise 15 fresh sessions, 36 requests and 21 tool calls. The first request in each session had 1,790 cached tokens. Times are session medians and tokens are totals over three sessions. Every session received one task. Returning tool results required further inference requests.
+
+| 任务 / Task | 通过 / Pass | 请求 / Requests | 输入 / In | 输出 / Out | 缓存 / Cached | 首片 / First SSE (s) | 总时长 / Total (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| T1 固定回复 / Literal | 3/3 | 3 | 6681 | 15 | 5370 | 2.464 | 5.835 |
+| T2 bash uname -s | 3/3 | 6 | 13310 | 101 | 12050 | 3.872 | 5.888 |
+| T3 自选内核查询 / Kernel release | 3/3 | 6 | 13433 | 116 | 12107 | 4.065 | 6.992 |
+| T4 主机与模型 / Host and model | 3/3 | 6 | 13950 | 326 | 12384 | 6.391 | 11.488 |
+| T5 随机值 / Sentinel | 3/3 | 15 | 36757 | 375 | 34361 | 3.815 | 14.634 |
+
+T4 的只读代理实时核对 Ollama 已载模型名、摘要及上下文并返回模型名。T5 校验 glob → read → write → read 的调用 ID、参数、结果、原文件、新文件与独立随机值。八个工具中，bash、glob、read、write 实际执行。edit（局部替换）、grep（内容搜索）、read_image（图像读取）、working_directory（工作目录）只核对注册，未实测。保留按需完整工具。  
+T4 used a read-only bridge to verify the loaded Ollama name, digest and context before returning the observed model name. T5 checked call IDs, arguments, results, source, copy and independent random value. Four of eight tools ran live. Registration alone was confirmed for edit, grep, read_image and working_directory. The full toolset remains available on demand.
+
+独立账户使用 257 字节 V2b，Off 实发 none，模型保持 MiMo 9B Q4_K_M 和 64K，团队及自动标题关闭。30 条 Headless 完整性记录符合基线。单独让本地端点返回 503，记录到 6 次请求、退出码 1，无成功答复。网络策略限制外连，未证明生产无回退。  
+The standard account used the 257-byte V2b candidate. Off sent none. MiMo 9B Q4_K_M retained 64K with team mode and model titles disabled. All 30 Headless integrity records matched. A separate local 503 test recorded six requests, exit 1 and no successful response. Outbound traffic was restricted. Production fallback remains unverified.
+
+**Desktop · BLOCKED**　已创建独立非管理员测试账户，验证启动器在原账户拒绝执行。尚无测试账户前台图形登录证据。完整窗口、创建会话、模型选择、Off / High 的显示与报文、Standard 和权限、正常退出及两次重启、系统重新打开、启动后指令与应用完整性、T6 Computer Use 与 TCC 均未验收。第三轮 Host 结果不替代 GUI。  
+**Desktop · BLOCKED**　A separate standard account was created and the launcher rejected the production user. A foreground test login has yet to be observed. The full window, session creation, model selection, Off / High display and wire values, Standard and permissions, normal quit and two restarts, system reopening, post-launch instruction and application integrity, T6 Computer Use and TCC are unverified. Prior Host results cover only the Host.
