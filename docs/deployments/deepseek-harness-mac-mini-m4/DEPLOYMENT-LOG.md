@@ -185,6 +185,11 @@ Host checks established the external device and source inventory. Target protect
 M0 普通工程通过。P5C 仅放行精确差异，ACL 归属回归及私有恢复演练已记录。rc.5 官方包初验通过，Headless 模拟端点实测档位。出现另行启动的候选进程及包内容变化，签名和 Gatekeeper 复验失败。未替换生产应用。见 [第 11 节](P8-OBSERVABILITY-2026-12-11.md#local-round2)。  
 Public M0 passed. The precise P5C exception, ACL regression and private recovery drill are recorded. Official rc.5 intake passed and Headless wire values were tested against a mock. A separate candidate launch and bundle changes were observed. Signature and Gatekeeper rechecks failed. Production was not replaced. See [section 11](P8-OBSERVABILITY-2026-12-11.md#local-round2).
 
+## 2026-12-12：第三轮隔离候选及真实推理｜Round 3 Isolated Candidate and Live Inference
+
+旧候选正常退出，100.7 秒监测未再生。将系统重新打开链路与插件应用审计相关联。新建只读 rc.5 候选，Desktop Host 初启和两次重启均保持完整。真实 Headless 对照中 11/15 轮完整结束。原始证据与公开工作区已分开标注。生产未切换。详见 [第 12 节](P8-OBSERVABILITY-2026-12-11.md#local-round3)。  
+The prior candidate exited normally with no recurrence observed over 100.7 seconds. OS relaunch and plugin application evidence were correlated. A new read-only rc.5 candidate remained intact over the initial Desktop Host start and two restarts. Live Headless trials completed 11/15 end to end. Private evidence and public workspace roots are distinguished. Production is unchanged. See [section 12](P8-OBSERVABILITY-2026-12-11.md#local-round3).
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

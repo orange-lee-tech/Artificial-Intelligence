@@ -5,15 +5,15 @@
 **平台｜Platform:** macOS / Apple Silicon (M4)  
 **最新更新｜Last updated:** 2026-12-12  
 **当前架构｜Current architecture:** DeepSeek Harness Desktop + Ollama local MiMo (local-first); paid DeepSeek manual selection only (policy; fallback negative test pending).  
-**总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; M0 public scope verified, I0 partial, I1 failed; production acceptance pending.
+**总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; public workspace verified, read-only candidate partially validated; production acceptance pending.
 
 ## 当前状态（2026-12-12）｜Current Status
 
 本地 MiMo 9B Q4_K_M 已接入 Desktop，会话事件确认 Provider/Model；用户报告权限选择恢复，实际全权限仍需验收。Ollama 65536 上下文已观测，原生与 OpenAI 兼容 Thinking 开关有实测证据。P8-O 发现工具/上下文膨胀、活跃换页及请求重叠，根因尚未隔离。直接 SSE 成功不代表 Desktop 稳定性通过。  
 Local MiMo 9B Q4_K_M is integrated into Desktop with provider/model evidenced by session events; permission selection is reported restored, but full host authorization requires execution tests. Ollama context 65536 and native/OpenAI-compatible Thinking controls are evidenced. P8-O found tool/context overhead, active paging and overlapping requests; causality remains unisolated. Direct SSE success is not Desktop reliability acceptance.
 
-**第二轮 / Round 2** — 普通工程已迁至外置 SSD，公开仓库和已审代码通过校验。原始日志、私人材料及未分类项留在内置 FileVault 范围。rc.5 初验通过，测试期间出现另行启动且引用生产 profile 的实例，候选完整性复验失败。禁止继续使用该解包副本。Headless 模拟端点确认两档报文，GUI 和真实生产链路待验收。见 [正式交接](CODEX-LOCAL-HANDOFF-2026-12-12.md) 和 [第二轮证据](P8-OBSERVABILITY-2026-12-11.md#local-round2)。  
-Public engineering files and reviewed code passed migration checks on the external SSD. Raw logs, private materials and unclassified items remain on internal FileVault storage. The rc.5 intake passed, but a separate instance referenced the production profile during testing and the candidate failed subsequent verification. Do not reuse that extracted copy. Headless wire mappings were measured against a mock. GUI and production acceptance remain open. See the [handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md) and [round 2 evidence](P8-OBSERVABILITY-2026-12-11.md#local-round2).
+**第三轮 / Round 3** — 第二轮候选已退出，禁止重开。插件审计与系统启动链已关联。新只读 rc.5 的 Desktop Host 三次启动通过，Headless 已完成 15 个真实本地会话测试。主回答 13 次正确，11 次完整结束。候选 GUI、生产切换、OpenClaw 与微信尚未验收。见 [正式交接与路径定义](CODEX-LOCAL-HANDOFF-2026-12-12.md) 和 [第三轮证据](P8-OBSERVABILITY-2026-12-11.md#local-round3)。  
+The round 2 candidate exited and must remain closed. Plugin audit records correlate with the OS launch sequence. The fresh read-only rc.5 candidate passed three Desktop Host starts. Of 15 real local Headless trials, 13 returned the correct marker and 11 completed all requests. Candidate GUI, production cutover, OpenClaw and WeChat remain open. See the [handoff and roots](CODEX-LOCAL-HANDOFF-2026-12-12.md) and [round 3 evidence](P8-OBSERVABILITY-2026-12-11.md#local-round3).
 
 最新事实、失败记录、原始证据指纹与下一步以 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md) 为准；以下 11 月基线与云端优先方案保留为历史记录。  
 Use the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for current facts, failures, evidence fingerprints and next steps. The November baseline and cloud-first design below are retained as historical records.

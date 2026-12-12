@@ -2,7 +2,7 @@
 
 **日期 / Date:** 2026-12-12 (UTC+08:00)  
 **阶段 / Phase:** M0 (SSD migration), P8-I (integrity), P8-R (reliability), P9 (production acceptance)  
-**状态 / Status:** M0 PUBLIC VERIFIED / I0 PARTIAL / I1 FAIL. See [round 2 evidence](P8-OBSERVABILITY-2026-12-11.md#local-round2).  
+**状态 / Status:** M0 PUBLIC VERIFIED / I0 PARTIAL / I1 PARTIAL. [第三轮取证与本地实测 / Round 3 evidence and local trials](P8-OBSERVABILITY-2026-12-11.md#local-round3).  
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
 
@@ -36,6 +36,15 @@ Ordinary engineering work now uses the external SSD. Allow only the public check
 ~/Library/Application Support/PACS/private-backups/
 ```
 
+```sh
+WORKSPACE_ROOT=/Volumes/SSD/AI-Workspace/pacs-mimo-integration
+PRIVATE_EVIDENCE_ROOT="$HOME/AIWorkspace/PACS-M0-20261212"
+HISTORICAL_SOURCE_ROOT="$HOME/AIWorkspace/pacs-mimo-integration"
+```
+
+历史 P0–P8 的 `runs/` 均相对 `HISTORICAL_SOURCE_ROOT`。新私有证据位于 `${PRIVATE_EVIDENCE_ROOT}/round3/`，原始 Observer 输出使用 `${PRIVATE_EVIDENCE_ROOT}/private-observer/`。`${WORKSPACE_ROOT}/runs/` 仅存放脱敏交付。  
+Resolve historical P0–P8 `runs/` against `HISTORICAL_SOURCE_ROOT`. New private evidence belongs in `${PRIVATE_EVIDENCE_ROOT}/round3/`, raw Observer output in `${PRIVATE_EVIDENCE_ROOT}/private-observer/`, and only redacted deliverables in `${WORKSPACE_ROOT}/runs/`.
+
 应用、Keychain、运行配置、系统权限、LaunchAgents、Swap 与模型均保留原位。禁止向外置卷写原始证据。新会话先在内置私有目录运行 `/usr/bin/python3 -B workspace_guard.py`，按返回路径选择工程目录和日志目录。SSD 未挂载或校验失败时停止写入，禁止回退到同名空目录。  
 Keep applications, Keychain, runtime configuration, OS permissions, LaunchAgents, swap and models in place. Raw evidence stays internal. Run `/usr/bin/python3 -B workspace_guard.py` in the private internal directory first and use the returned work and log paths. Stop writes if mount or integrity checks fail. Never use a placeholder directory.
 
@@ -48,10 +57,10 @@ Never initialize Git or stage wholesale at the project root; use only the separa
 - DSH configs: `~/.dsh/profiles/{desktop,headless}/cordis.patch.yml`; global `~/.dsh/AGENTS.md`; custom presets `~/.dsh/.agent-presets/`.
 - Ollama: `http://127.0.0.1:11434`; log `~/Library/Logs/pacs-ollama64.log`; LaunchAgent `ai.pacs.ollama64`; model store `/Volumes/SSD/AI-Workspace/models`.
 - OpenClaw: `~/.openclaw/openclaw.json` (secret-bearing; inspect selected fields only).
-- Historical P6 report: `runs/P6-20261211T015837/P6-final-report.md` relative to project root; previous temporary backups may be gone; verify rather than assume.
-- P8 observations: `runs/P8-O-20261211T220719-080199`, `runs/P8-O-20261212T000728-695041`, `runs/P8-O-20261212T004343-635036`, `runs/P8-O-20261212T010514-475028`. Check `timeline.jsonl`, `sessions-summary.json` and available local raw logs; missing evidence must be reported.
+- P6 报告 / Historical P6 report: `${HISTORICAL_SOURCE_ROOT}/runs/P6-20261211T015837/P6-final-report.md`.
+- P8 原始观测 / Historical P8 observations: `${HISTORICAL_SOURCE_ROOT}/runs/P8-O-20261211T220719-080199`, `${HISTORICAL_SOURCE_ROOT}/runs/P8-O-20261212T000728-695041`, `${HISTORICAL_SOURCE_ROOT}/runs/P8-O-20261212T004343-635036`, `${HISTORICAL_SOURCE_ROOT}/runs/P8-O-20261212T010514-475028`. Check `timeline.jsonl`, `sessions-summary.json` and available local raw logs; missing evidence must be reported.
 - Prior observer and patch candidates may exist in `~/Downloads/pacs_p8_observe.py` and `~/Downloads/pacs_p8_reasoning_patch.rb`; inspect provenance and code before running. Do not assume the reasoning patch was applied.
-- Preserve original AGENTS backup under private-backups; locate by hash below, not by assuming a particular temporary path.
+- 原始备份位于内置私有备份目录，按哈希查找。 / Locate original AGENTS recovery by hash under `~/Library/Application Support/PACS/private-backups/`.
 
 先读以下文档，不把整个仓库或全部历史材料注入每轮 MiMo 请求。 / Read these first; do not inject the entire repository or history into each MiMo turn:
 - [Repository working agreement](../../REPOSITORY-WORKING-AGREEMENT.md)
@@ -115,6 +124,9 @@ Keep the P5C log and manifest internal. Bind the sole exception to the exact pat
 
 ### I1 — 可信运行时恢复 / Trusted runtime recovery
 
+**第三轮现状 / Round 3.** 第二轮异常候选已退出，仍禁止重开。插件自身审计的应用动作与系统启动进程及旧副本路径吻合。只允许使用来自已验证 ZIP 的全新只读映像。先核对映像和应用哈希、签名、公证、只读状态及进程实际 profile。Desktop Host 三次启动通过，GUI 验收待独立标准账户授权。禁止把 Host 结果扩展到图形界面或生产。  
+The round 2 instances exited. Do not reopen that copy. Plugin audit records match the observed Host process and old bundle path. Use the fresh read-only image built from the verified ZIP. Check image and application hashes, signing, notarization, read-only status and observed process profiles. The Desktop Host passed three starts. GUI validation awaits approval for a separate standard account. Host results do not cover GUI or production.
+
 **第二轮失败 / Round 2 failure.** rc.5 初检通过，另行启动的实例引用生产配置，随后候选包完整性复验失败。停止使用该解包副本。保留原始 ZIP，隔离系统级重新打开路径、应用写入和生产配置后另建候选，重启前后均复核签名。不得靠改名还原备份。  
 The rc.5 package passed intake. A separate instance referenced the production profile. Subsequent bundle checks failed. Stop using this extracted copy. Preserve the ZIP, isolate OS relaunch paths, application writes and production profiles, then rebuild and verify before and after relaunches. Do not restore by renaming backups.
 
@@ -170,5 +182,5 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先用路径保护脚本核验已切换的普通工作区，保全第二轮完整性事件，处理 I1 隔离问题。未获得停机和替换授权前保持生产不变。  
-Check the active public workspace with the path guard, preserve round 2 incident evidence and address I1 isolation. Keep production unchanged pending explicit downtime and replacement approval.
+先运行路径保护脚本，查看第三轮私有报告和脱敏测试结果。未确认隔离前不要从 Finder 或崩溃对话框重开候选。生产替换、停机、账户新增和高影响系统更改待集中授权。  
+Run the path guard and review the round 3 private report and redacted trials. Do not reopen a candidate from Finder or crash recovery before verifying isolation. Obtain approval before replacement, downtime, account creation or high-impact system changes.

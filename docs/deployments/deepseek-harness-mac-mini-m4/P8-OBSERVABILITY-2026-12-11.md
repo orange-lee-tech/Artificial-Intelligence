@@ -2,7 +2,7 @@
 
 **事件日期 / Incident date:** 2026-12-11 (UTC+08:00)  
 **状态 / Status:** PARTIAL — local inference functional; Desktop reliability FAIL in T1; root cause not yet isolated.  
-**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; sections 1–9 review earlier evidence. Section 10 records local checks.
+**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; sections 1–9 review earlier evidence. Sections 10–12 record local checks.
 
 ## 1. 当前部署与历史边界｜Deployment and historical boundaries
 
@@ -163,3 +163,35 @@ The isolated GUI launch failed during OS registration. Two Desktop Host trials r
 
 **装配与后续 / Composition and next steps.** 基础层启用 Native Executor 与 PTC Runtime，PTC Executor 默认关闭。Desktop Standard 预设装配 Workflow，须保留运行时依赖。官方权限预设要求 sandbox 与 approval 匹配。包内存在 macOS Computer Use 组件，未验证 GUI 实操。下一轮先隔离系统重启路径和生产配置，并保护候选包免受写入。R1–R3、P9 仍未验收。  
 The base layer enables Native Executor and PTC Runtime, with PTC Executor disabled by default. Desktop Standard assembles Workflow and requires the runtime. Official permission presets require matching sandbox and approval settings. The package contains macOS Computer Use components. GUI execution remains unverified. Isolate OS relaunches and production profiles and protect the candidate against writes before retrying. R1–R3 and P9 remain pending.
+
+<a id="local-round3"></a>
+## 12. 第三轮进程退出、归因与真实推理｜Round 3 Exit, Attribution and Real Inference
+
+**现场处理 / Containment.** 核对账户、启动时间、可执行文件、父子关系和进程组后，仅向第二轮候选主进程发送一次 SIGTERM。约 1.9 秒后主进程和 Host 均退出。连续监测 100.7 秒无再生，后续检查未见旧候选。Ollama 和网关监听 PID 前后一致。  
+After checking ownership, start times, executable paths, parentage and process group, the operator sent one SIGTERM to the round 2 candidate parent. Both parent and Host exited within about 1.9 seconds. No recurrence appeared in 100.7 seconds of monitoring or subsequent checks. Ollama and gateway listener PIDs were unchanged.
+
+**归因 / Attribution.** 系统日志显示，处理先前 GUI 崩溃的 ReportCrash 进程通过 LaunchServices 请求 CoreServicesUIAgent 启动应用。新实例没有测试环境，实际 Host 使用生产 Desktop profile。官方程序按显式配置、DSH_HOME、用户默认目录的顺序解析根路径。单实例锁不保证 profile 隔离。生产 profile 注册了第三方包，静态初始化链可进入引擎修改流程。该包的本地审计记录将 apply 动作、旧候选路径与现场 Host PID 关联，报告 68 项应用、10 项已存在。引擎报告同时记录了解包和替换。操作数与第 11 节文件数口径不同。  
+System logs link the earlier GUI crash handler, ReportCrash, to a LaunchServices request through CoreServicesUIAgent. The new instance lacked the fixture environment. Its Host used the production Desktop profile. Root resolution prioritizes explicit configuration, DSH_HOME and then the default user directory. The single-instance lock does not isolate profiles. The registered third-party package can reach an engine modification path during startup. Its audit connects an apply event to the observed Host PID and old candidate path, reporting 68 applied operations and 10 already present. The engine report also records extraction and replacement. Operations and section 11 file pairs are different measures.
+
+证据支持应用层归因。没有内核级逐文件写入记录，也不能确定用户是否点击了“重新打开”。已检查的 LaunchAgent 和守护进程清单中未发现直接启动旧候选或该插件的条目。现代登录项查询超时，不能排除所有持久化途径。  
+The evidence supports application-level attribution. No per-file kernel write trace or proof of a user clicking Reopen was available. Inspected LaunchAgent and daemon manifests had no direct candidate or plugin startup entry. The modern login-item query timed out, leaving persistence coverage incomplete.
+
+**可信候选范围 / Candidate scope.** 从再次核对官方 SHA-512 的 rc.5 ZIP 新建只读映像。Desktop Host 一次初启和两次重启均就绪并正常关闭，进程实际打开隔离 profile，测试指令保持不变。全程 50 条完整性记录中 7,621 个条目的树摘要一致，严格签名和 Gatekeeper 公证检查通过。测试后卸载并重新只读挂载复核，再卸载。未运行图形窗口。生产旧版仍未通过完整性门槛。  
+A fresh read-only image was built from the rc.5 ZIP after rechecking the official SHA-512. Desktop Host reached readiness and shut down cleanly on initial boot and two restarts. Live descriptors showed the isolated profile and fixture instructions stayed unchanged. All 50 integrity records matched the 7,621-entry tree digest and passed strict signature and notarized Gatekeeper checks. The image was detached, remounted read-only for verification and detached again. GUI windows were not tested. Production remains untrusted.
+
+**真实 Headless / Live Headless.** 15 个全新会话，五组各三轮。用隔离 profile 的随机请求头、实际进程文件与会话 request/context 交叉核对。只转发到回环 Ollama，模型为已核对摘要的本地 MiMo 9B，实际上下文 65,536，候选输出上限 1,024。团队模式关闭，串行请求，固定短标记，拦截工具调用。基准为 Off、24 工具、标题模型关闭、无全局指令。每个变体只改一项。  
+Fifteen fresh sessions covered five conditions with three trials each. A per-profile request challenge, live file descriptors and session request/context events supported routing attribution. Only loopback Ollama received inference requests for the digest-checked local MiMo 9B at 65,536 context and a candidate output limit of 1,024. Team mode was off. Requests were serialized and tool calls blocked for a fixed short marker. Baseline used Off, 24 tools, no title model and no global instructions. Each variant changed one factor.
+
+| 条件 / Condition | 主回答正确 / Correct | 完整结束 / Complete | 上游 HTTP 200 / Upstream | 首 SSE 中位秒 / Median s | 首正文中位秒 / Median text s | 总耗时中位秒 / Median wall s | 最大秒 / Max s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 基准 / Baseline | 3/3 | 3/3 | 3 | 3.006 | 3.006 | 6.993 | 33.114 |
+| High | 3/3 | 3/3 | 3 | 2.877 | 18.086 | 22.257 | 25.837 |
+| 标题开启 / Title on | 2/3 | 0/3 | 5 | 2.895 | 2.895 | 5.915 | 11.588 |
+| 8 工具 / 8 tools | 3/3 | 3/3 | 3 | 3.046 | 3.046 | 6.392 | 16.110 |
+| 轻量指令 / Lightweight instructions | 2/3 | 2/3 | 3 | 4.986 | 4.986 | 10.926 | 12.860 |
+
+共 18 次代理请求、17 次上游 HTTP 200。主回答正确 13 次，全部请求完整结束 11 次。两次非预期工具调用在执行前拦截，分别发生于标题开启和轻量指令组。另两次标题流回传断开。单次额外请求未转发。失败耗时计入表中，缺失的 token 统计留空。每轮系统压力峰值代码为 2，采样窗口内系统换入 / 换出合计约 111 / 489 MiB，不能全归给模型。  
+There were 18 proxy attempts and 17 upstream HTTP 200 responses. Thirteen main answers were correct and 11 trials completed all requests. Two unexpected tool calls were blocked before execution, one each in title-on and lightweight trials. Two title streams disconnected on return. One additional request was not forwarded. Timings include failures. Missing usage values remain unknown. System pressure peaked at code 2 in each trial. System swap-in and swap-out within measured windows totaled about 111 and 489 MiB. These totals cannot be attributed solely to inference.
+
+工具从 24 个减至 8 个，输入从 5,869 降到 2,123 token。两组首轮均无缓存命中，总耗时分别 33.114 与 16.110 秒。后续命中缓存，三轮结果不足以推断长期速度。High 的首分片多为推理内容。建议普通任务继续评估 Off、关闭自动标题和精简工具，复杂任务保留完整工具。轻量指令尚未达到连续三次成功。禁止据此切换生产。  
+Reducing tools from 24 to 8 lowered input from 5,869 to 2,123 tokens. Initial uncached trials took 33.114 and 16.110 seconds respectively. Later cache hits and small samples limit latency conclusions. High streamed reasoning before visible text. Continue evaluating Off, disabled title generation and fewer tools for routine tasks, retaining the full toolset on demand. The lightweight instructions did not meet the three-success gate. No production cutover is authorized.
