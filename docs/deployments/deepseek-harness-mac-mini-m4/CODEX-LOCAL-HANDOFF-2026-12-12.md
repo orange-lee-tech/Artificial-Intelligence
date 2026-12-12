@@ -6,11 +6,25 @@
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
 
+**第五轮 / Round 5** 已核实独立标准账户前台登录和桌面会话，核对了只读候选及 ARM64 Computer Use helper。当前没有完整 Desktop 启动回执。窗口、建会话、模型选择、Off/High 实发、预设与权限、退出、两次重启、系统重开、启动后完整性、TCC 和 T6 仍未验收。生产保持 HOLD，P9 未执行。
+
+Verified a foreground standard-user login and desktop session, plus the read-only candidate and its ARM64 Computer Use helper. No complete Desktop launch receipt is available. Window, sessions, model selection, Off/High wire values, presets and permissions, quit, two restarts, system reopen, post-launch integrity, TCC and T6 remain unverified. Production stays on hold. P9 was not run.
+
+**第五轮 / Round 5 · PARTIAL**　[Issue #5](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/5) 纳入当前操作原则。可信本地任务按正常用户权限直接使用宿主，原生 CLI 优先，MCP 次之，需要时使用 GUI。独立测试账户、只读介质及外层沙箱用于验收和故障归因。生产保留系统权限、远程身份认证、高影响操作批准和本地推理优先，禁止自动付费回退。  
+Apply the operating principles in [Issue #5](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/5). Trusted local tasks use native host permissions, preferring CLI, then MCP, then GUI as needed. The standard test account, read-only media and outer sandbox serve validation and diagnosis. Production retains OS controls, remote authentication, high-impact approval, local inference and no automatic paid fallback.
+
+保留 MiMo 9B、64K、V2b、Off、关闭自动标题和团队模式。普通任务精简工具，按需启用完整工具和 High。第四轮 T1 总时长中位数 5.835 秒对应 1,790 个缓存 token，不能推广到冷启动、无缓存或工具任务。密码本、自动登录、账户分级和凭据变量暂缓。[原生 Runner 方案](NATIVE-RUNNER-FEASIBILITY-2026-12-12.md)仅做研究，未注册或启用。  
+Retain MiMo 9B, 64K, V2b, Off, disabled model titles and teams. Use slim tools for routine work, with full tools and High on demand. The round 4 T1 median of 5.835 seconds involved 1,790 cached tokens. Cold starts, cache misses and tool tasks require separate measurement. Password vaults, automated login, identity tiers and credential variables are deferred. The [native runner proposal](NATIVE-RUNNER-FEASIBILITY-2026-12-12.md) remains research only.
+
+第五轮私有目录为 `${PRIVATE_EVIDENCE_ROOT}/round5/`，脱敏交付为 `${WORKSPACE_ROOT}/runs/CODEX-20261212-R5/`。参见 [P8 §14](P8-OBSERVABILITY-2026-12-11.md#local-round5) 和[切换清单](PRODUCTION-CUTOVER-2026-12-12.md)。保留第四轮全部记录，不重跑全量 Headless。
+
+Round 5 uses `round5/` under the private evidence root and `runs/CODEX-20261212-R5/` under the external workspace for redacted outputs. See [P8 §14](P8-OBSERVABILITY-2026-12-11.md#local-round5) and the [cutover checklist](PRODUCTION-CUTOVER-2026-12-12.md). Preserve round 4 records without repeating the Headless suite.
+
 **第四轮 / Round 4 · PARTIAL**　独立标准账户的真实 Headless T1–T5 最终各连续通过三次。测试器 17 项回归通过。GUI、T6 与生产切换尚未通过，禁止启动原修改包。查看[第四轮结果](P8-OBSERVABILITY-2026-12-11.md#local-round4)与[生产切换集中审批清单](PRODUCTION-CUTOVER-2026-12-12.md)。  
 Live Headless T1–T5 each passed three consecutive final trials under a separate standard account. All 17 validator tests passed. GUI, T6 and production remain pending. Keep the modified build out of service. See [round 4](P8-OBSERVABILITY-2026-12-11.md#local-round4) and the [cutover checklist](PRODUCTION-CUTOVER-2026-12-12.md).
 
-**Desktop · BLOCKED**　已创建独立非管理员测试账户，验证启动器在原账户拒绝执行。尚无测试账户前台图形登录证据。完整窗口、创建会话、模型选择、Off / High 的显示与报文、Standard 和权限、正常退出及两次重启、系统重新打开、启动后指令与应用完整性、T6 Computer Use 与 TCC 均未验收。第三轮 Host 结果不替代 GUI。  
-**Desktop · BLOCKED**　A separate standard account was created and the launcher rejected the production user. A foreground test login has yet to be observed. The full window, session creation, model selection, Off / High display and wire values, Standard and permissions, normal quit and two restarts, system reopening, post-launch instruction and application integrity, T6 Computer Use and TCC are unverified. Prior Host results cover only the Host.
+**第四轮历史 / Desktop at round 4 · BLOCKED**　已创建独立非管理员测试账户，验证启动器在原账户拒绝执行。尚无测试账户前台图形登录证据。完整窗口、创建会话、模型选择、Off / High 的显示与报文、Standard 和权限、正常退出及两次重启、系统重新打开、启动后指令与应用完整性、T6 Computer Use 与 TCC 均未验收。第三轮 Host 结果不替代 GUI。  
+**Desktop at round 4 · BLOCKED**　A separate standard account was created and the launcher rejected the production user. A foreground test login has yet to be observed. The full window, session creation, model selection, Off / High display and wire values, Standard and permissions, normal quit and two restarts, system reopening, post-launch instruction and application integrity, T6 Computer Use and TCC are unverified. Prior Host results cover only the Host.
 
 ## 1. 任务目标与授权｜Mission and authorization
 

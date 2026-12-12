@@ -32,3 +32,15 @@ app='/Applications/DeepSeek Harness.app'
 
 本轮只演练临时目录中的隔离、拒绝旧副本、保持停用和可信配置恢复。没有演练真实安装、TCC 迁移、独立灾备或实际停机。  
 The rehearsal covered quarantine, rejection of the old fixture, remaining stopped and restoring a verified configuration in a temporary directory. Real installation, TCC migration, independent disaster recovery and downtime remain untested.
+
+## 第五轮修订｜Round 5 revision
+
+遵循 [Issue #5](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/5)。生产在用户正常权限下优先使用原生 CLI，其次为受支持的 MCP，必要时操作 GUI。第四轮的外层测试沙箱、按命令过滤的代理、临时令牌和单次权限预设均不迁入生产。保留 macOS 原生权限、远程身份校验和高影响动作的单独批准要求。只有已授权的本地任务可使用对应宿主能力。  
+Follow [Issue #5](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/5). On the production host, prefer native CLI, then supported MCP, then GUI as needed. Keep the outer test sandbox, per-command proxy, temporary tokens and one-off test presets out of production. Preserve macOS controls, remote identity checks and explicit authorization for high-impact operations. Match host capabilities to authorized local tasks.
+
+- **普通任务**　MiMo 9B、64K、[V2b](MIMO-AGENTS-V2b.zh-CN.md)、Off，关闭自动标题和团队模式。保留精简工具与按需完整工具、High。GUI 分开验证 Standard 和已启用官方 Computer Use 的 PTC 会话。只给已核对身份的 helper 批准所需权限，分别记录启动实例、权限状态、目标应用授权、操作与独立回读。  
+  **Routine work**　Keep MiMo 9B, 64K, [V2b](MIMO-AGENTS-V2b.zh-CN.md) and Off. Disable model titles and teams. Retain slim tools and on-demand full tools and High. Test Standard separately from PTC with the vendor Computer Use bundle. Verify the running helper before grants. Record actual permissions, target app consent, actions and independent readback.
+- **生产复测**　获批切换后在真实生产账户中用无敏感内容的临时文件完成读写回读、Terminal 内核查询和可逆图形操作。记录工具参数、退出状态和最终结果。分开测量模型未驻留、已驻留无缓存、缓存命中，记录首片、总耗时与内存压力。只使用本地路由，不可自动付费回退。  
+  **Production retest**　After authorized cutover, use the real production account for a non-sensitive temporary file round trip, a Terminal kernel query and a reversible GUI operation. Capture arguments, exit status and final state. Separate unloaded, resident uncached and cached runs, recording first event, elapsed time and memory pressure. Require local inference without automatic paid fallback.
+- **后续 P9**　保持 OpenClaw 与微信所有者校验。用无敏感内容的所有者请求核对入口、会话、模型、结果和回复关联。验证不具备所有者身份的测试输入无法触发宿主操作。不要从外部文本直接拼接命令。重开和持久性另验。  
+  **Later P9**　Preserve OpenClaw and WeChat owner checks. Correlate one non-sensitive owner request through ingress, session, model, result and reply. Confirm that non-owner test input cannot trigger host operations. Never construct host commands directly from external text. Verify reopen and persistence separately.

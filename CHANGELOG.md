@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Changed
+- 纳入第五轮桌面验收状态、原生宿主原则及私有 CI 可行性。 / Record round 5 Desktop status, native host principles and private CI feasibility.
 - 记录第四轮 SSE 修复、真实工具验证、GUI 门槛与切换审批清单。 / Record round 4 SSE fixes, live tool trials, GUI gates and cutover approvals.
 - 补充第三轮事件归因、只读候选重启验证、真实 MiMo 对照及私有证据路径。 / Add round 3 incident attribution, read-only candidate restarts, live MiMo trials and private evidence roots.
 - 完成公开工程分类迁移，记录 ACL 修复、恢复演练、rc.5 请求对照及候选完整性复验失败。 / Complete public workspace migration and record ACL repair, recovery drill, rc.5 wire comparison and failed candidate recheck.

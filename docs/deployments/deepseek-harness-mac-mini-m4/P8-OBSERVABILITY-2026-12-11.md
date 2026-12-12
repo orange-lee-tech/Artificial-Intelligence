@@ -2,7 +2,7 @@
 
 **事件日期 / Incident date:** 2026-12-11 (UTC+08:00)  
 **状态 / Status:** PARTIAL — local inference functional; Desktop reliability FAIL in T1; root cause not yet isolated.  
-**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; sections 1–9 review earlier evidence. Sections 10–13 record local checks.
+**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; sections 1–9 review earlier evidence. Sections 10–14 record local checks.
 
 ## 1. 当前部署与历史边界｜Deployment and historical boundaries
 
@@ -227,3 +227,22 @@ The standard account used the 257-byte V2b candidate. Off sent none. MiMo 9B Q4_
 
 **Desktop · BLOCKED**　已创建独立非管理员测试账户，验证启动器在原账户拒绝执行。尚无测试账户前台图形登录证据。完整窗口、创建会话、模型选择、Off / High 的显示与报文、Standard 和权限、正常退出及两次重启、系统重新打开、启动后指令与应用完整性、T6 Computer Use 与 TCC 均未验收。第三轮 Host 结果不替代 GUI。  
 **Desktop · BLOCKED**　A separate standard account was created and the launcher rejected the production user. A foreground test login has yet to be observed. The full window, session creation, model selection, Off / High display and wire values, Standard and permissions, normal quit and two restarts, system reopening, post-launch instruction and application integrity, T6 Computer Use and TCC are unverified. Prior Host results cover only the Host.
+
+<a id="local-round5"></a>
+## 14. 第五轮图形账户与原生宿主｜Round 5 GUI account and native host
+
+**只读候选**　重新核对 ZIP（SHA-512）、DMG（SHA-256）和只读挂载内 7,621 项应用清单。主包与内置 ARM64 `DSH Computer Use.app` 均通过严格签名、团队标识、Gatekeeper 及公证检查。检查后正常卸载。helper 的标识为 `com.deepseek.harness.computer-use`，二进制 SHA-256 为 `2deebd193dc20c325b72836d1c1f2a70ccfb3e0a33cd367f5bf7ac59fdc9d881`。  
+**Read-only candidate**　Rechecked the ZIP SHA-512, DMG SHA-256 and 7,621-entry application manifest on a read-only mount. The main app and bundled ARM64 `DSH Computer Use.app` passed strict signature, team identity, Gatekeeper and notarization checks. The image was detached. The helper identity and executable hash above are the comparison baseline for the live instance.
+
+**Computer Use**　rc.5 随附的 `dsh-cua-bundle` 说明及配置将 Computer Use 设为默认关闭的实验插件，限定 PTC 会话。Standard 与 PTC 分开验收。运行时 helper 可能从独立副本启动，需先比对真实路径、进程身份、签名和哈希，再由用户在本机确认辅助功能、屏幕录制与目标应用授权。用无敏感内容的 TextEdit 或 Finder 任务核对请求、工具操作和独立回读。  
+**Computer Use**　The bundled rc.5 documentation and configuration describe an opt-in experimental plugin scoped to PTC. Verify Standard separately. A standalone helper copy may run. Check the actual path, identity, signature and hash before the user grants Accessibility, Screen Recording and target-app access locally. Correlate requests and real actions with independent verification in a non-sensitive TextEdit or Finder task.
+
+**第五轮 / Round 5** 已核实独立标准账户前台登录和桌面会话，核对了只读候选及 ARM64 Computer Use helper。当前没有完整 Desktop 启动回执。窗口、建会话、模型选择、Off/High 实发、预设与权限、退出、两次重启、系统重开、启动后完整性、TCC 和 T6 仍未验收。生产保持 HOLD，P9 未执行。
+
+Verified a foreground standard-user login and desktop session, plus the read-only candidate and its ARM64 Computer Use helper. No complete Desktop launch receipt is available. Window, sessions, model selection, Off/High wire values, presets and permissions, quit, two restarts, system reopen, post-launch integrity, TCC and T6 remain unverified. Production stays on hold. P9 was not run.
+
+**第五轮 / Round 5 · PARTIAL**　[Issue #5](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/5) 纳入当前操作原则。可信本地任务按正常用户权限直接使用宿主，原生 CLI 优先，MCP 次之，需要时使用 GUI。独立测试账户、只读介质及外层沙箱用于验收和故障归因。生产保留系统权限、远程身份认证、高影响操作批准和本地推理优先，禁止自动付费回退。  
+Apply the operating principles in [Issue #5](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/5). Trusted local tasks use native host permissions, preferring CLI, then MCP, then GUI as needed. The standard test account, read-only media and outer sandbox serve validation and diagnosis. Production retains OS controls, remote authentication, high-impact approval, local inference and no automatic paid fallback.
+
+保留 MiMo 9B、64K、V2b、Off、关闭自动标题和团队模式。普通任务精简工具，按需启用完整工具和 High。第四轮 T1 总时长中位数 5.835 秒对应 1,790 个缓存 token，不能推广到冷启动、无缓存或工具任务。密码本、自动登录、账户分级和凭据变量暂缓。[原生 Runner 方案](NATIVE-RUNNER-FEASIBILITY-2026-12-12.md)仅做研究，未注册或启用。  
+Retain MiMo 9B, 64K, V2b, Off, disabled model titles and teams. Use slim tools for routine work, with full tools and High on demand. The round 4 T1 median of 5.835 seconds involved 1,790 cached tokens. Cold starts, cache misses and tool tasks require separate measurement. Password vaults, automated login, identity tiers and credential variables are deferred. The [native runner proposal](NATIVE-RUNNER-FEASIBILITY-2026-12-12.md) remains research only.
