@@ -5,18 +5,18 @@
 **平台｜Platform:** macOS / Apple Silicon (M4)  
 **最新更新｜Last updated:** 2026-12-12  
 **当前架构｜Current architecture:** DeepSeek Harness Desktop + Ollama local MiMo (local-first); paid DeepSeek manual selection only (policy; fallback negative test pending).  
-**总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; Codex handoff ready, host execution not started; production acceptance pending.
+**总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; M0 blocked, I0 partial, I1 blocked; production acceptance pending.
 
 ## 当前状态（2026-12-12）｜Current Status
 
 本地 MiMo 9B Q4_K_M 已接入 Desktop，会话事件确认 Provider/Model；用户报告权限选择恢复，实际全权限仍需验收。Ollama 65536 上下文已观测，原生与 OpenAI 兼容 Thinking 开关有实测证据。P8-O 发现工具/上下文膨胀、活跃换页及请求重叠，根因尚未隔离。直接 SSE 成功不代表 Desktop 稳定性通过。  
 Local MiMo 9B Q4_K_M is integrated into Desktop with provider/model evidenced by session events; permission selection is reported restored, but full host authorization requires execution tests. Ollama context 65536 and native/OpenAI-compatible Thinking controls are evidenced. P8-O found tool/context overhead, active paging and overlapping requests; causality remains unisolated. Direct SSE success is not Desktop reliability acceptance.
 
-12 月 12 日隔离全局指令后，Desktop 重启又重新生成同大小标记块；下一次回复仍需 215 秒。实际写入者与运行时完整性待审计。[MiMo 轻量指令候选](MIMO-AGENTS.zh-CN.md) 已设计、未部署。 / December 12 quarantine emptied the global instruction file, but a same-size marked block reappeared after Desktop relaunch; the next response took 215 s. Writer attribution and runtime integrity remain pending. The [MiMo lightweight instruction candidate](MIMO-AGENTS.zh-CN.md) is designed, not deployed.
+**M0 受阻，I0 部分完成。** 已在本机核实外置物理卷和模型目录。目标 `/Volumes/SSD/AI-Workspace/pacs-mimo-integration` 未通过私人数据保护检查，另有一份历史日志超过清单记录长度。未复制工程、未切换路径，源目录保留。  
+**M0 blocked, I0 partial.** The external device and model store were checked locally. The target `/Volumes/SSD/AI-Workspace/pacs-mimo-integration` failed the private-data protection gate. One historical log extends beyond its recorded checksum prefix. No project copy or cutover occurred. The source remains intact.
 
-最新只读审计确认全局指令哈希完全再生，应用严格签名校验失败。当前施工入口为 [Codex 本机施工交接](CODEX-LOCAL-HANDOFF-2026-12-12.md)，先恢复可信运行时，后进行性能与端到端验收；尚未启动本机施工。 / Latest supplied audit confirms exact instruction regeneration and failed strict app signature verification. The [local Codex handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md) is the current work entry point: trusted recovery before performance and end-to-end acceptance; host execution has not started.
-
-**存储修订 / Storage revision:** 目标工程根目录改为 `/Volumes/SSD/AI-Workspace/pacs-mimo-integration`；旧 Home 下目录暂为迁移来源。Codex 首先执行交接文档 M0，核验物理卷、容量、隐私、复制完整性及路径引用；未执行实际迁移。模型与系统运行时保持原位。 / Target project root is now the external SSD path; the old home-relative directory is the migration source. Codex first performs M0 mount, capacity, privacy, copy-integrity and path-reference checks. Migration not yet performed; model store and system runtime remain in place.
+应用严格签名复核失败。Desktop 注册的第三方包存在自动补写逻辑，静态还原的写入内容与全局文件逐字节一致。具体写入进程未捕获。已私有保全恢复材料，[MiMo 轻量指令](MIMO-AGENTS.zh-CN.md) 仅作候选。按 [正式交接](CODEX-LOCAL-HANDOFF-2026-12-12.md) 先解决存储保护并核实可信安装来源，详见 [本机核验记录](P8-OBSERVABILITY-2026-12-11.md#local-m0-i0)。  
+Strict signature verification failed again. A Desktop package registered in the profile contains automatic rewrite logic. Its reconstructed output matches the global file byte for byte. The writing process was not observed. Recovery materials were preserved privately. The [MiMo instructions](MIMO-AGENTS.zh-CN.md) remain a candidate. Resolve storage protection and establish a trusted installation source under the [handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md). See the [local checks](P8-OBSERVABILITY-2026-12-11.md#local-m0-i0).
 
 最新事实、失败记录、原始证据指纹与下一步以 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md) 为准；以下 11 月基线与云端优先方案保留为历史记录。  
 Use the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for current facts, failures, evidence fingerprints and next steps. The November baseline and cloud-first design below are retained as historical records.

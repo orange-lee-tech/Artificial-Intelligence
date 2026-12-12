@@ -175,6 +175,11 @@ See the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for the current l
 **PROPOSED / NOT EXECUTED** — 根据用户希望减少内置盘负担的要求，将目标工程工作区指定为 `/Volumes/SSD/AI-Workspace/pacs-mimo-integration`，在 [Codex 交接文档](CODEX-LOCAL-HANDOFF-2026-12-12.md) 新增 M0 迁移门槛。先验证外置物理卷、空间、权限与隐私，再复制、校验、切换新工程输出；保留旧目录、历史记录及原模型目录。实际挂载、容量、源状态及迁移结果待本机验证，未授权删除原数据。迁移不直接解决内存或 Swap。  
 **PROPOSED / NOT EXECUTED** — Following the user's preference to reduce internal-drive load, designate the external SSD project root and add migration gate M0 to the [Codex handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md). Verify physical mount, space, permissions and privacy, then copy, validate and redirect new project output. Retain source, historical records and original model store. Mount, capacity, source state and migration remain to be verified locally; no source deletion authorized. Storage migration does not directly solve memory or swap pressure.
 
+## 2026-12-12：本机预检及恢复保全｜Host Preflight and Recovery Evidence
+
+**M0 BLOCKED / I0 PARTIAL / I1 BLOCKED** — 首次本机预检确认外置设备和源端清单，因目标保护不满足要求及历史日志差异停止复制。严格签名检查失败。已核对可再生同一全局指令的静态代码路径，并保全本机恢复副本。未运行第三方修复程序、替换应用、安装指令、启动推理或切换服务。详见 [专项报告第 10 节](P8-OBSERVABILITY-2026-12-11.md#local-m0-i0)。  
+Host checks established the external device and source inventory. Target protection and a historical log discrepancy blocked copying. Strict signature verification failed. Static analysis identified code capable of reproducing the global file, and recovery copies were verified locally. No third-party repair, app replacement, prompt installation, inference or service switch occurred. See [section 10](P8-OBSERVABILITY-2026-12-11.md#local-m0-i0).
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

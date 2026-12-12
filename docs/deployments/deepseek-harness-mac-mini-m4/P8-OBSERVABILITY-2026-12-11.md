@@ -2,7 +2,7 @@
 
 **事件日期 / Incident date:** 2026-12-11 (UTC+08:00)  
 **状态 / Status:** PARTIAL — local inference functional; Desktop reliability FAIL in T1; root cause not yet isolated.  
-**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; evidence review only.
+**范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; sections 1–9 review earlier evidence. Section 10 records local checks.
 
 ## 1. 当前部署与历史边界｜Deployment and historical boundaries
 
@@ -124,3 +124,21 @@ Not executed: this review only analyzes evidence and maintains GitHub documentat
 **ASSESSMENT:** 匹配路径数不代表确认改动文件数；补丁痕迹涉及推理、权限、沙箱、系统提示、工具和会话等核心模块，签名门槛 FAIL。实际写入者、改动差异、原因和潜在影响仍待本机核验；不能断言恶意或外泄。 / Counts are path matches, not confirmed modified-file counts. Patch traces span core modules, and the integrity gate fails. Writer, diffs, cause and impact remain to be verified; malware/exfiltration not established.
 
 **DECISION / HANDOFF:** 建议停止使用当前不可信 DSH 执行新的敏感任务，由本机 Codex 主导 I0/I1 可信恢复，再做 R1–R3 本地性能和工具验收、P9 OpenClaw/微信验收。详见 [正式交接文档](CODEX-LOCAL-HANDOFF-2026-12-12.md)。用户计划开放更多本机权限；明确审批高影响操作，不降低系统安全边界。 / Stop new sensitive tasks in the untrusted DSH. Local Codex should lead I0/I1 integrity recovery, R1–R3 performance/tools and P9 OpenClaw/WeChat acceptance; see the formal handoff. Broader local permissions are planned, with explicit approval for high-impact actions and no OS security bypass. Handoff prepared; local execution not started.
+
+<a id="local-m0-i0"></a>
+## 10. 2026-12-12 本机取证与迁移预检｜Local Evidence and Migration Preflight
+
+**M0 BLOCKED** — 外置 APFS SSD 与模型目录位于同一设备，可用空间足够，私人数据保护未通过。三次源清单一致，共 407 个普通文件、4,050,996 字节，无符号链接。Git 工作树干净，完整性检查通过，本机检出早于交接基准。15 份历史清单共 235 项，234 项全字节匹配。P5C 网关日志前 3,466 字节匹配原摘要，多出 40 字节，原因未知。保留文件和旧清单，单独记录差异。未向目标写入、未启用新输出路径。  
+The external APFS SSD hosts the model directory and has sufficient space. Private-data protection failed. Three source inventories agreed on 407 regular files, 4,050,996 bytes and zero symlinks. Git integrity passed on a clean checkout predating the handoff. Of 235 entries across 15 manifests, 234 matched in full. The first 3,466 bytes of a P5C gateway log match the recorded hash. The origin of 40 extra bytes is unknown. Both the log and manifest were preserved. No target writes or path switch occurred.
+
+**I0 PARTIAL** — 本机严格深度签名校验及 Gatekeeper 评估均返回 1。56 对补丁备份与当前同名对象内容不同，尚无可信原厂副本用于差异归因。已核验 14 项私有恢复材料的内容，另存原始元数据。同盘副本继承的部分属组不同，尚未演练恢复，也未形成独立介质备份。  
+Strict deep signature verification and Gatekeeper assessment both exited 1. All 56 inspected backup pairs differ. Attribution requires a trusted vendor baseline. Content was verified for 14 private recovery items. Original metadata was recorded separately because some group ownership differs. The same-volume copies have no restore drill or independent-media verification.
+
+**静态证据 / Static evidence** — Desktop 清单在依赖和 profile bundles 中引用第三方包。其默认初始化逻辑在约三秒后检查标记，缺失时可触发全局文件写入。未执行该包。静态提取的数据按空文件写入规则加换行后，31,477 字节与第 9 节哈希完全匹配。该机制可解释隔离后再生，实际进程和当时生效选项仍未知。  
+The Desktop manifest references a third-party package in dependencies and profile bundles. Its default initialization schedules a marker check after roughly three seconds and can write the global file when the marker is missing. The package was never executed during inspection. The statically extracted data plus the newline used for an empty file matched all 31,477 bytes and the section 9 hash. The historical process and effective options remain unknown.
+
+**配置与限制 / Configuration and limits** — Desktop 补丁声明 `off → none` 和 `high → high`，Headless 补丁未见相同声明。Ollama 只读目录检查确认 MiMo 摘要，采样时未加载模型。轻量候选已按仓库对象校验，未部署。实际请求字段、推理、回退、工具、GUI、微信与重启持久性均未在本轮验收。  
+The Desktop patch declares `off → none` and `high → high`. The Headless patch lacks these declarations. Read-only Ollama inventory matched the MiMo digest. No model was loaded at sampling. The lightweight candidate matched its repository blob and remains uninstalled. Wire fields, inference, fallback, tools, GUI, WeChat and restart persistence remain untested in this run.
+
+**下一步 / Next** — 先核准受保护的目标及历史差异处理方式，再执行复制与双端复核。[官方同版发布页](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3) 未列安装附件。取得可验证的安装包后，仅在隔离环境核验签名和重启稳定性。  
+Approve a protected destination and treatment of the historical discrepancy before copying and checking both endpoints. The [official release](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3) lists no installer assets. Obtain a verifiable installer and test signatures and relaunch stability in isolation.

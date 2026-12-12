@@ -2,8 +2,9 @@
 
 ## [Unreleased]
 ### Changed
+- 记录首轮本机 M0 阻塞、I0 私有保全、签名失败与全局指令再生的静态证据，生产未切换。 / Record the first local M0 blocker, I0 recovery evidence, signature failure and static rewrite findings. Production remains unchanged.
 - 将 Codex 交接目标工程工作区调整至外置 SSD，新增 M0 挂载/复制/校验/回退门槛；保留原目录，迁移尚未执行。 / Designate external SSD as Codex target workspace and add M0 mount/copy/verification/rollback gate; retain source, migration not yet executed.
-- 记录 DSH 全局指令哈希再生及应用签名校验失败，新增 Codex 本机施工交接与分阶段验收门槛；本机尚未施工。 / Record regenerated instruction hash and failed app signature verification; add local Codex handoff and staged acceptance gates; host execution has not started.
+- 记录 DSH 全局指令哈希再生及应用签名校验失败，新增 Codex 本机施工交接与分阶段验收门槛。 / Record regenerated instruction hash and failed app signature verification; add local Codex handoff and staged acceptance gates.
 - 更新 Mac mini DSH 部署档案为本地 MiMo 优先，记录 P6/P7 接入、P8-O 稳定性失败、内存换页及工具上下文实测；新增脱敏专项报告与证据哈希，不宣称根因或生产验收完成。 / Updated Mac mini DSH deployment dossier for local-first MiMo, P6/P7 integration, P8-O reliability failure, paging and tool-context measurements; added a redacted incident report and evidence hashes without claiming root cause or production acceptance.
 
 ### Added
