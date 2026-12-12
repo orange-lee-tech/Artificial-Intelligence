@@ -200,9 +200,9 @@ Original failures and historical metrics remain intact. V2b is a test candidate.
 
 ## 2026-12-12 第五轮现场核验｜Round 5 checks
 
-已核实独立标准账户前台登录和桌面会话，核对了只读候选及 ARM64 Computer Use helper。当前没有完整 Desktop 启动回执。窗口、建会话、模型选择、Off/High 实发、预设与权限、退出、两次重启、系统重开、启动后完整性、TCC 和 T6 仍未验收。生产保持 HOLD，P9 未执行。
+第五轮已核实独立标准账户的前台登录。只读 Desktop 出现窗口并启动 Host，实际应用数据与 profile 的联合校验未通过，候选已正常退出。退出后签名、公证、清单、V2b 及九项核心配置通过复核。后续两次在启动前停止。模型选择、Off / High 报文、权限、两次重启、系统重开、运行中的 helper、TCC、T6 及 P9 均未通过完整验收。生产保持 HOLD。
 
-Verified a foreground standard-user login and desktop session, plus the read-only candidate and its ARM64 Computer Use helper. No complete Desktop launch receipt is available. Window, sessions, model selection, Off/High wire values, presets and permissions, quit, two restarts, system reopen, post-launch integrity, TCC and T6 remain unverified. Production stays on hold. P9 was not run.
+Round 5 verified a foreground standard-user login. The read-only Desktop showed a window and started its Host. Combined application data and profile verification failed and the candidate quit normally. Post-exit signatures, notarization, manifest, V2b and nine core settings matched. Two later attempts stopped before launch. Model selection, Off / High requests, permissions, two restarts, system reopen, the running helper, TCC, T6 and P9 are still unverified. Production remains on hold.
 
 [证据与范围](P8-OBSERVABILITY-2026-12-11.md#local-round5) · [切换审批清单](PRODUCTION-CUTOVER-2026-12-12.md) · [Runner 可行性](NATIVE-RUNNER-FEASIBILITY-2026-12-12.md)
 
