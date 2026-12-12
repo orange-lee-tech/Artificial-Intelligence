@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Changed
+- 收敛为[七项生产验收](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md)，分开记录微信收发与真实执行，调整 GUI 门槛。 / Track seven readiness checks, distinguish WeChat replies from execution and separate GUI gates.
 - 追加 Desktop 退出后核验及冷加载日志回归结果。 / Append Desktop post-exit evidence and cold-load logging regressions.
 - 纳入第五轮桌面验收状态、原生宿主原则及私有 CI 可行性。 / Record round 5 Desktop status, native host principles and private CI feasibility.
 - 记录第四轮 SSE 修复、真实工具验证、GUI 门槛与切换审批清单。 / Record round 4 SSE fixes, live tool trials, GUI gates and cutover approvals.

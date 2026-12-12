@@ -208,6 +208,12 @@ Round 5 verified a foreground standard-user login. The read-only Desktop showed 
 
 [Evidence and scope](P8-OBSERVABILITY-2026-12-11.md#local-round5) · [Cutover approval](PRODUCTION-CUTOVER-2026-12-12.md) · [Runner feasibility](NATIVE-RUNNER-FEASIBILITY-2026-12-12.md)
 
+## 2026-12-12 · R6 本地生产接入｜Local production paths
+
+**FACT / PARTIAL**　[七项矩阵](PRODUCTION-READINESS-2026-12-12.md)。只读候选直连与工具回读、CLI、独立 MCP、主 Agent 和子任务回传已有记录。微信三条本地推理均已发出，用户确认收到。算术正确，两条系统查询无工具调用或结果。缩短输入仍有参数重试和回传偏差。完成离线配置校验。未切换生产、重启服务或改动认证。
+
+**FACT / PARTIAL**　Direct vendor candidate, CLI, scoped MCP, main tool and child return recorded. Owner confirmed all three WeChat replies. Correct arithmetic, no tool evidence for either query. Reduced inputs still exhibited argument retries and reply deviations. Offline config checked. No production cutover, service restart or authentication change.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

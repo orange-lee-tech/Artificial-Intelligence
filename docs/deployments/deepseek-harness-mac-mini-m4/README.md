@@ -4,10 +4,14 @@
 **记录日期｜Recorded:** 2026-11-14  
 **平台｜Platform:** macOS / Apple Silicon (M4)  
 **最新更新｜Last updated:** 2026-12-12  
-**当前架构｜Current architecture:** DeepSeek Harness Desktop + Ollama local MiMo (local-first); paid DeepSeek manual selection only (policy; fallback negative test pending).  
+**当前架构｜Current architecture:** DSH Headless candidate and OpenClaw → local MiMo via Ollama. Desktop on hold. Candidate fallback tests only.  
 **总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; public workspace verified, read-only candidate partially validated; production acceptance pending.
 
 ## 当前状态（2026-12-12）｜Current Status
+
+**第六轮 / Round 6**　[生产可用性与七项验收](PRODUCTION-READINESS-2026-12-12.md)优先于下方旧施工顺序。原厂 Headless 文件回读、原生 CLI、独立 MCP 和主 Agent 子任务已有实证。微信问答通过，两次查询均无执行证据。生产替换待批，QA7 与完整 GUI 单列。
+
+[Production readiness](PRODUCTION-READINESS-2026-12-12.md) supersedes earlier sequencing. Vendor Headless file readback, CLI, scoped MCP and main-agent delegation were observed. WeChat Q&A passed, both system queries lacked execution evidence. Production replacement awaits approval. QA7 and full GUI are separate.
 
 **第五轮 / Round 5** 第五轮已核实独立标准账户的前台登录。只读 Desktop 出现窗口并启动 Host，实际应用数据与 profile 的联合校验未通过，候选已正常退出。退出后签名、公证、清单、V2b 及九项核心配置通过复核。后续两次在启动前停止。模型选择、Off / High 报文、权限、两次重启、系统重开、运行中的 helper、TCC、T6 及 P9 均未通过完整验收。生产保持 HOLD。
 

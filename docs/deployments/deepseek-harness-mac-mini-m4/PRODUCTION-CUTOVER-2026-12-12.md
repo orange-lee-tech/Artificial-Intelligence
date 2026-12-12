@@ -5,8 +5,9 @@
 
 ## 批准前的条件｜Prerequisites
 
-- 在标准账户验证只读候选的完整窗口、实际 profile、预设与权限、两次重启、系统重新打开、Off / High 报文及获准的 Computer Use。任何漂移立即停止。保留旧证据，补齐恢复元数据差异。  
-  Verify the full UI, actual profile, presets, permissions, two restarts, system reopen, Off / High requests and authorized Computer Use under the standard account. Stop on drift. Retain prior evidence and resolve remaining recovery metadata gaps.
+- 按[第六轮路线](PRODUCTION-READINESS-2026-12-12.md)独立审批 DSH。核对受信任原厂来源、本地直连、私有回退材料与必要元数据。关键文件不可恢复或验签失败时停止。保留历史证据。QA7、完整 GUI、两次重启、系统重开与 T6 仅影响相应功能放行。
+
+  Approve DSH separately. Verify vendor provenance, direct local access, private recovery materials and required metadata. Stop on signature failure or unrecoverable critical files. Preserve history. QA7, full UI, restarts, reopen and T6 gate only their respective features.
 - 旧版与曾被改写的候选均隔离，禁止重新启动。离线准备另一份已验签的干净恢复来源。没有可信恢复来源时，只能保持 DSH 停用。  
   Keep the modified production bundle and affected candidate isolated. Prepare a separately verified clean recovery source offline. Keep DSH stopped when no trusted source is available.
 
@@ -25,8 +26,9 @@ app='/Applications/DeepSeek Harness.app'
 /usr/sbin/spctl --assess --type execute -vv "$app"
 ```
 
-4. **权限与放行**　生产账户逐项复核辅助功能、屏幕录制、自动化和文件访问，仅由用户按系统提示批准必要项。复测 Desktop 和 Headless 的真实 profile、T1–T6、重开、签名与指令。临时测试 Provider 仅指向返回 503 的回环地址，不停 Ollama。要求失败可见、无成功答复、无付费路由或外部重试。验证后恢复本地地址与模型并回读。另行验收 P9。  
-   **Permissions and release**　Recheck Accessibility, Screen Recording, Automation and file access for the production user. The user grants only needed prompts. Repeat actual Desktop and Headless profile, T1–T6, reopen, signature and instruction checks. Use a loopback 503 test provider with Ollama running. Require visible failure, no successful answer and no paid routing or external retry. Restore and verify the local route. P9 remains separate.
+4. **权限与放行**　首先在生产账户核对实际 Headless profile、签名、插件和指令。验证本地问答、临时文件回读、Terminal 内核查询。以独立临时配置指向不可用回环地址，要求失败可见且无付费回退；再核对实际路由。Desktop 启用时单独核对应用数据、profile 与完整性。辅助功能、屏幕录制、自动化和文件访问仅在功能需要时由用户按系统提示批准。P9 独立推进。
+
+   **Permissions and release**　Check actual production Headless profile, signature, plugins and instructions. Test local Q&A, temporary files and a Terminal query. Exercise failure in a separate local-only configuration and verify the active route. Validate Desktop data, profile and integrity separately before Desktop use. The user grants only required macOS prompts. P9 proceeds independently.
 5. **回滚**　出现完整性变化、未知插件、非本地模型请求、权限失配或时限耗尽时，停止接入并正常退出新实例，保留失败现场。只恢复独立核验的原厂应用和干净配置。无法恢复则保持 DSH 停用并报告。原修改版、补丁备份及其整套配置永不作为可信回滚。不得停 Ollama、OpenClaw 或更改微信所有者校验、模型权重、Keychain、SIP、Gatekeeper、TCC 数据库。  
    **Rollback**　On drift, unknown plugins, nonlocal inference, permission mismatch or window expiry, stop intake, quit the new instance normally and preserve evidence. Restore only independently verified vendor software and clean settings, otherwise keep DSH offline and report. Exclude modified builds, patch backups and entire old profiles. Preserve Ollama, OpenClaw, WeChat owner checks, weights, Keychain and system protections.
 
@@ -40,7 +42,7 @@ Follow [Issue #5](https://github.com/orange-lee-tech/Artificial-Intelligence/iss
 
 - **普通任务**　MiMo 9B、64K、[V2b](MIMO-AGENTS-V2b.zh-CN.md)、Off，关闭自动标题和团队模式。保留精简工具与按需完整工具、High。GUI 分开验证 Standard 和已启用官方 Computer Use 的 PTC 会话。只给已核对身份的 helper 批准所需权限，分别记录启动实例、权限状态、目标应用授权、操作与独立回读。  
   **Routine work**　Keep MiMo 9B, 64K, [V2b](MIMO-AGENTS-V2b.zh-CN.md) and Off. Disable model titles and teams. Retain slim tools and on-demand full tools and High. Test Standard separately from PTC with the vendor Computer Use bundle. Verify the running helper before grants. Record actual permissions, target app consent, actions and independent readback.
-- **生产复测**　获批切换后在真实生产账户中用无敏感内容的临时文件完成读写回读、Terminal 内核查询和可逆图形操作。记录工具参数、退出状态和最终结果。分开测量模型未驻留、已驻留无缓存、缓存命中，记录首片、总耗时与内存压力。只使用本地路由，不可自动付费回退。  
-  **Production retest**　After authorized cutover, use the real production account for a non-sensitive temporary file round trip, a Terminal kernel query and a reversible GUI operation. Capture arguments, exit status and final state. Separate unloaded, resident uncached and cached runs, recording first event, elapsed time and memory pressure. Require local inference without automatic paid fallback.
+- **生产复测**　获批切换后在真实生产账户中用无敏感内容的临时文件完成读写回读、Terminal 内核查询，图形操作按需另验。记录工具参数、退出状态和最终结果。分开测量模型未驻留、已驻留无缓存、缓存命中，记录首片、总耗时与内存压力。只使用本地路由，不可自动付费回退。  
+  **Production retest**　After authorized cutover, use the real production account for a non-sensitive temporary file round trip, a Terminal kernel query and, separately when needed, a reversible GUI operation. Capture arguments, exit status and final state. Separate unloaded, resident uncached and cached runs, recording first event, elapsed time and memory pressure. Require local inference without automatic paid fallback.
 - **后续 P9**　保持 OpenClaw 与微信所有者校验。用无敏感内容的所有者请求核对入口、会话、模型、结果和回复关联。验证不具备所有者身份的测试输入无法触发宿主操作。不要从外部文本直接拼接命令。重开和持久性另验。  
   **Later P9**　Preserve OpenClaw and WeChat owner checks. Correlate one non-sensitive owner request through ingress, session, model, result and reply. Confirm that non-owner test input cannot trigger host operations. Never construct host commands directly from external text. Verify reopen and persistence separately.

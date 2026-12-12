@@ -6,6 +6,10 @@
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
 
+**第六轮 / Round 6**　[生产可用性与七项验收](PRODUCTION-READINESS-2026-12-12.md)优先于下方旧施工顺序。原厂 Headless 文件回读、原生 CLI、独立 MCP 和主 Agent 子任务已有实证。微信问答通过，两次查询均无执行证据。生产替换待批，QA7 与完整 GUI 单列。
+
+[Production readiness](PRODUCTION-READINESS-2026-12-12.md) supersedes earlier sequencing. Vendor Headless file readback, CLI, scoped MCP and main-agent delegation were observed. WeChat Q&A passed, both system queries lacked execution evidence. Production replacement awaits approval. QA7 and full GUI are separate.
+
 **第五轮 / Round 5** 第五轮已核实独立标准账户的前台登录。只读 Desktop 出现窗口并启动 Host，实际应用数据与 profile 的联合校验未通过，候选已正常退出。退出后签名、公证、清单、V2b 及九项核心配置通过复核。后续两次在启动前停止。模型选择、Off / High 报文、权限、两次重启、系统重开、运行中的 helper、TCC、T6 及 P9 均未通过完整验收。生产保持 HOLD。
 
 Round 5 verified a foreground standard-user login. The read-only Desktop showed a window and started its Host. Combined application data and profile verification failed and the candidate quit normally. Post-exit signatures, notarization, manifest, V2b and nine core settings matched. Two later attempts stopped before launch. Model selection, Off / High requests, permissions, two restarts, system reopen, the running helper, TCC, T6 and P9 are still unverified. Production remains on hold.
@@ -125,6 +129,10 @@ Do not claim malware, exfiltration, modification of every module, or a particula
 
 ## 5. 施工顺序与退出门槛｜Work order and exit gates
 
+以下为分阶段原始标准。第六轮起，R3 图形场景不再限制其他独立路径，P9 可并行验收。完整性、身份和高影响变更授权继续有效。
+
+The original phase criteria follow. From round 6 onward, R3 GUI checks no longer block independent paths. P9 can proceed in parallel. Integrity, identity and high-impact approval requirements remain.
+
 ### M0 — 外置 SSD 迁移门槛 / External SSD migration gate
 
 **限定范围通过 / Verified for public files only.** 核对外置物理设备、卷标识、模型同卷、容量、读写、写入者和目标冲突。只复制按摘要批准的普通代码。未知文件原地登记。公开仓库从官方远端重建并逐文件比对旧提交，旧 Git 元数据保留在内置盘。隔离暂存后独占发布，复核文件哈希、字节、模式、时间、Git 完整性和源端稳定性。保留原工作区，不合并已有目标。  
@@ -202,5 +210,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先运行路径保护脚本。第四轮使用 `${PRIVATE_EVIDENCE_ROOT}/round4/` 保存测试器与核对结果，标准账户的私有日志保留在该账户 Home 的 `PACS-QA-R4/isolated/`。外置 `${WORKSPACE_ROOT}/runs/CODEX-20261212-R4/` 仅放脱敏交付。先核实前台为已授权的标准测试账户，再从本机受控入口验收图形界面。禁止手动重开旧程序。仅在 GUI 和恢复门槛均满足后集中申请生产窗口。  
-Run the workspace guard first. Round 4 keeps validators and checks under the private evidence root in `round4/`. Raw trial data stays inside the test user's Home under `PACS-QA-R4/isolated/`. The external workspace holds only redacted results under `runs/CODEX-20261212-R4/`. Verify the standard test user owns the foreground desktop before launching the controlled GUI test. Do not reopen old copies. Request production approval only after GUI and recovery gates pass.
+先运行路径保护脚本。在 `${PRIVATE_EVIDENCE_ROOT}/round6/` 执行 `/usr/bin/python3 -B collect.py` 复核。外置 `${WORKSPACE_ROOT}/runs/CODEX-20261212-R6/` 仅含脱敏材料。按[当前路线](PRODUCTION-READINESS-2026-12-12.md)修复微信工具结果一致性，并独立申请 [DSH 切换](PRODUCTION-CUTOVER-2026-12-12.md)。保留第四、五轮私有记录与原账户隔离目录，不重开旧应用。
+
+Run the workspace guard, then verify saved evidence in the private round 6 directory. The external run contains only redacted artifacts. Fix WeChat tool fidelity and request DSH cutover independently. Preserve earlier private records and isolated directories. Do not reopen modified applications.
