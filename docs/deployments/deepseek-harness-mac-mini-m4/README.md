@@ -16,6 +16,8 @@ Local MiMo 9B Q4_K_M is integrated into Desktop with provider/model evidenced by
 
 最新只读审计确认全局指令哈希完全再生，应用严格签名校验失败。当前施工入口为 [Codex 本机施工交接](CODEX-LOCAL-HANDOFF-2026-12-12.md)，先恢复可信运行时，后进行性能与端到端验收；尚未启动本机施工。 / Latest supplied audit confirms exact instruction regeneration and failed strict app signature verification. The [local Codex handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md) is the current work entry point: trusted recovery before performance and end-to-end acceptance; host execution has not started.
 
+**存储修订 / Storage revision:** 目标工程根目录改为 `/Volumes/SSD/AI-Workspace/pacs-mimo-integration`；旧 Home 下目录暂为迁移来源。Codex 首先执行交接文档 M0，核验物理卷、容量、隐私、复制完整性及路径引用；未执行实际迁移。模型与系统运行时保持原位。 / Target project root is now the external SSD path; the old home-relative directory is the migration source. Codex first performs M0 mount, capacity, privacy, copy-integrity and path-reference checks. Migration not yet performed; model store and system runtime remain in place.
+
 最新事实、失败记录、原始证据指纹与下一步以 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md) 为准；以下 11 月基线与云端优先方案保留为历史记录。  
 Use the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for current facts, failures, evidence fingerprints and next steps. The November baseline and cloud-first design below are retained as historical records.
 

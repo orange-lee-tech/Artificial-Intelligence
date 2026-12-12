@@ -1,7 +1,7 @@
 # PACS 本机施工交接｜Codex Local Engineering Handoff
 
 **日期 / Date:** 2026-12-12 (UTC+08:00)  
-**阶段 / Phase:** P8-I (integrity), P8-R (reliability), P9 (production acceptance)  
+**阶段 / Phase:** M0 (SSD migration), P8-I (integrity), P8-R (reliability), P9 (production acceptance)  
 **状态 / Status:** READY FOR HANDOFF; HOST EXECUTION NOT STARTED; runtime integrity gate FAIL.  
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
@@ -19,18 +19,29 @@ Local Codex execution does not imply offline model inference. Do not send keys, 
 
 ## 2. 工作目录与证据｜Workspace and evidence
 
-主工作区沿用 `~/AIWorkspace/pacs-mimo-integration`（用户终端已显示该目录）。仓库独立检出到 `~/AIWorkspace/pacs-mimo-integration/repo/Artificial-Intelligence`（新指定路径，先检查是否存在，不覆盖任何已有目录或未提交工作）。不要对包含原始日志的工程根目录执行 git init 或 git add -A。  
-Reuse the existing project root shown in the user's terminal. Use the separate checkout below, checking existing directories and uncommitted work before cloning or fast-forwarding. Never initialize Git at the raw-evidence root or stage it wholesale.
+**存储修订 / Storage revision (2026-12-12):** 用户希望减少内置盘工程存储负担。旧目录 `~/AIWorkspace/pacs-mimo-integration` 是迁移来源及首次启动入口，不再是目标长期工作区；其实际卷、内容、Git 检出及活跃写入者均待本机核验。目标为 `/Volumes/SSD/AI-Workspace/pacs-mimo-integration`，先确认与已知模型目录处于同一预期外置物理卷，不能仅凭路径或目录存在判断已挂载。迁移尚未执行。  
+The user prefers to reduce internal-drive engineering storage. The old home-relative project is the migration source and initial launch location, not the intended long-term workspace; actual volume, contents, checkout and writers require local verification. The proposed target is `/Volumes/SSD/AI-Workspace/pacs-mimo-integration`; verify that it is on the intended mounted external physical volume with the existing model directory, not merely a directory of that name. Migration has not been performed.
 
 ```text
+/Volumes/SSD/AI-Workspace/
+  models/                           # existing model store, unchanged
+  pacs-mimo-integration/            # target project root, not yet verified
+    repo/Artificial-Intelligence/  # separate public Git checkout
+    runs/                          # copied historical evidence; append only
+    runs/CODEX-<timestamp>/         # new private evidence/report
+    candidates/                    # isolated test configs/scripts
+    private-backups/               # large private artifacts, never staged
 ~/AIWorkspace/pacs-mimo-integration/
-  repo/Artificial-Intelligence/      # public Git checkout
-  runs/                              # existing P0–P8 evidence; append only
-  runs/CODEX-<timestamp>/             # new private evidence/report
-  candidates/                        # isolated test configs/scripts
+                                    # source retained until approved cleanup
 ~/Library/Application Support/PACS/private-backups/
-                                    # private backups, not in Git
+                                    # existing critical recovery backups retained
 ```
+
+应用、用户运行时配置、Keychain、LaunchAgents 与系统权限留在原位置；不迁移模型、不移动 Swap、不迁移整个 Home。关键配置保留独立恢复副本；大型应用备份和测试制品可在外置卷的受保护私有目录存放。外置盘格式、所有权、加密和访问边界不满足私有数据要求时，不将敏感证据复制至该盘；先报告阻塞。单盘不等于备份。目录迁移减少磁盘占用，不能直接降低统一内存或 Swap。  
+Leave applications, user runtime configs, Keychain, LaunchAgents and OS permissions in place; do not move models, swap or the entire home. Retain independent critical recovery copies; large backups and artifacts may use a protected private external directory. Do not copy sensitive evidence if volume format, ownership, encryption or access boundaries are inadequate; report the blocker first. A single drive is not a backup. Storage migration does not directly reduce unified-memory or swap usage.
+
+不要在工程根目录 git init 或 git add -A；仓库仅在独立检出内操作。历史报告中的旧绝对路径保留原文，迁移映射单独记录。  
+Never initialize Git or stage wholesale at the project root; use only the separate checkout. Preserve historical absolute paths verbatim and record a separate migration map.
 
 本机路径（必须重新核验，不能以历史路径代替现状） / Host paths to revalidate:
 - DSH app: `/Applications/DeepSeek Harness.app`; historical version 0.2.2-rc.3.
@@ -86,6 +97,16 @@ Do not claim malware, exfiltration, modification of every module, or a particula
 
 ## 5. 施工顺序与退出门槛｜Work order and exit gates
 
+### M0 — 外置 SSD 迁移门槛 / External SSD migration gate
+
+1. 本机检查 `diskutil info /Volumes/SSD`、`df`、设备/挂载点、文件系统、实际可用空间、读写、所有权、私有目录保护、既有模型路径及当前源目录占用；核对项目内 Git 状态、符号链接、绝对路径引用、活跃进程/日志写入者。不可把未挂载时的内置盘同名目录当作 SSD；不可自动格式化、修复或改变卷安全设置。 / Verify actual external mount/device, filesystem, free space, writability, ownership/privacy, existing model store and source size; inspect Git state, symlinks, absolute references and active writers. Do not treat an unmounted placeholder as SSD or automatically format/repair/change volume security.
+2. Codex 编写可重复执行、先检查后复制的迁移脚本；目标已存在时审计冲突，禁止覆盖不同内容。先在新目标或隔离 staging 中复制，保留必要元数据、隐藏文件、Git 工作树和未提交修改；不要跟随指向外部目录的符号链接，不复制模型权重。活跃写入者未静止时不得宣称一致快照；如需生产停机按原授权审批。 / Implement a repeatable preflight-and-copy script; audit existing target conflicts without overwrite. Copy to new target or isolated staging, preserving relevant metadata, hidden files, Git worktree and uncommitted changes; do not dereference external symlinks or copy model weights. No consistency claim while writers are active; obtain approval for production downtime.
+3. 逐文件 SHA-256/数量/字节核验并检查权限、符号链接、Git HEAD、status、origin、必要脚本和历史清单；对源端在复制前后做一致性检查，报告不可读或未验证内容。单独保存迁移清单、路径映射、脚本及实际结果。 / Verify per-file hashes/counts/bytes, permissions, links, Git HEAD/status/origin, necessary scripts and historical manifests; check source consistency before/after copying, report unreadable/unverified items. Keep migration manifest, path map, script and actual results separately.
+4. 经校验后将后续 Codex 工作目录、候选输出、新 run 目录改为 SSD 目标；检查仍引用旧路径的 observer、脚本及相关配置，最小修正新写入路径，不重写历史证据。生产路径切换若影响运行服务须按授权审批；无证据不得声明所有写入已切换。不默认创建符号链接或双向同步。 / After verification, use SSD for subsequent Codex work, candidates and new runs; inspect remaining old-path references and minimally redirect new writes without rewriting history. Obtain approval for service-affecting cutover; do not claim all writes moved without evidence. No default symlink or bidirectional sync.
+5. 保留源目录不动作为迁移回退；核验新位置工作正常并独立备份后，仅经用户明确批准才清理旧副本。任何挂载失败、卷不匹配、空间/安全不足或校验失败均停止迁移，不在内置盘创建伪 SSD 目标；继续安全只读工作。 / Retain source unchanged for rollback; clean up only after target operation, independent backup and explicit user approval. Stop migration on mount/device mismatch, insufficient storage/privacy or failed checks, without creating an internal placeholder; continue safe read-only work.
+
+**Gate M0:** intended external device and protected target verified; consistent copy and Git checks pass; new workspace path and all known remaining old references documented; source retained. If target cannot be used, report BLOCKED; proceed only with safe independent I0 investigation, not unapproved production changes. Once M0 passes, continue I0 from the SSD workspace.
+
 ### I0 — 现状保全 / Inventory and preservation
 
 - 读远程 main、检查本机 Git/工作目录、主机版本、Ollama 路由、进程及端口、有效配置、插件启用状态、可用磁盘及备份空间。仅输出脱敏值；不把原始日志送入模型上下文。
@@ -135,7 +156,7 @@ After DSH stabilizes, separately validate production OpenClaw default, WeChat ag
 
 ## 6. 交付与持续维护｜Deliverables and continuity
 
-Codex 自行编写、执行及测试必要的脚本/补丁，不只返回计划或要求用户手工编辑。每个门槛完成后写入本机 run 目录；P0/I1 阻塞时允许并行只读研究和候选测试，但不要并行发起推理或让多个 agent 修改同一配置。  
+Codex 自行编写、执行及测试必要的脚本/补丁，不只返回计划或要求用户手工编辑。每个门槛完成后写入本机 run 目录；M0/I1 阻塞时允许并行只读研究和候选测试，但不要并行发起推理或让多个 agent 修改同一配置。  
 Implement and test required scripts/patches rather than merely returning plans or asking the user to edit manually. Record each gate in the private run directory. Read-only research and isolated candidate work may proceed in parallel while blocked, but avoid simultaneous inference or concurrent configuration writers.
 
 最低本机交付 / Minimum private deliverables:
@@ -149,8 +170,8 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先完成 I0，立即进行可安全执行的只读调查、备份与候选建设；只有真正高影响或授权不明确的步骤才向用户提出一次集中批准。不要让用户反复复制诊断命令。优先交付 I1 可验证基线，再按门槛顺序推进，遇阻继续不依赖阻塞项的安全工作。  
-Start with I0 and proceed with safe read-only inspection, backups and candidate construction immediately; request consolidated approval only for material high-impact or unclear authorization. Do not repeatedly ask the user to copy diagnostic commands. Deliver a verifiable I1 baseline first, advance by gates, and continue safe independent work when blocked.
+先执行 M0 的挂载、容量与迁移核验，再进入 I0，立即进行可安全执行的只读调查、备份与候选建设；只有真正高影响或授权不明确的步骤才向用户提出一次集中批准。不要让用户反复复制诊断命令。优先交付 I1 可验证基线，再按门槛顺序推进，遇阻继续不依赖阻塞项的安全工作。  
+Start with M0 mount, capacity and migration verification, then I0; proceed with safe read-only inspection, backups and candidate construction immediately; request consolidated approval only for material high-impact or unclear authorization. Do not repeatedly ask the user to copy diagnostic commands. Deliver a verifiable I1 baseline first, advance by gates, and continue safe independent work when blocked.
 
 本交接仅记录与授权施工计划；ChatGPT 未在 Mac 上执行新命令、替换应用、禁用插件、验证 GUI 或接通 Codex。模型可用性、实际权限、目录是否存在均由本机接手者确认。  
 This handoff records the plan and boundaries only. ChatGPT has not executed new Mac commands, replaced the app, disabled plugins, verified GUI or started Codex. Model availability, actual permissions and path existence must be confirmed locally.

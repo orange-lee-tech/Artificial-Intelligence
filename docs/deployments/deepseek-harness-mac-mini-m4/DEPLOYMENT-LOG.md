@@ -170,6 +170,11 @@ See the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for the current l
 **FAIL / HANDOFF READY** — 用户只读审计确认异常 AGENTS 文件恢复哈希与隔离前一致；16 份配置、7 处 DSH home 路径匹配、57 处应用资源路径匹配；严格代码签名校验退出 1。实际修改范围和写入者未知，不能认定恶意。新增 [Codex 本机施工交接](CODEX-LOCAL-HANDOFF-2026-12-12.md)，优先可信恢复，随后性能、工具、OpenClaw/微信真实验收。未替换应用、未启动 Codex、未执行新本机测试。  
 **FAIL / HANDOFF READY** — Supplied audit confirms identical regenerated global-file hash, 16 configs checked, seven home and 57 app resource path matches, and strict code-signature exit 1. Actual modification scope and writer remain unknown; malware is not established. Added the [local Codex handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md) with trusted recovery first, then performance, tools and OpenClaw/WeChat acceptance. No app replacement, Codex launch or new host test occurred.
 
+## 2026-12-12：外置 SSD 工作区修订｜External SSD Workspace Revision
+
+**PROPOSED / NOT EXECUTED** — 根据用户希望减少内置盘负担的要求，将目标工程工作区指定为 `/Volumes/SSD/AI-Workspace/pacs-mimo-integration`，在 [Codex 交接文档](CODEX-LOCAL-HANDOFF-2026-12-12.md) 新增 M0 迁移门槛。先验证外置物理卷、空间、权限与隐私，再复制、校验、切换新工程输出；保留旧目录、历史记录及原模型目录。实际挂载、容量、源状态及迁移结果待本机验证，未授权删除原数据。迁移不直接解决内存或 Swap。  
+**PROPOSED / NOT EXECUTED** — Following the user's preference to reduce internal-drive load, designate the external SSD project root and add migration gate M0 to the [Codex handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md). Verify physical mount, space, permissions and privacy, then copy, validate and redirect new project output. Retain source, historical records and original model store. Mount, capacity, source state and migration remain to be verified locally; no source deletion authorized. Storage migration does not directly solve memory or swap pressure.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)
