@@ -180,6 +180,11 @@ See the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for the current l
 **M0 BLOCKED / I0 PARTIAL / I1 BLOCKED** — 首次本机预检确认外置设备和源端清单，因目标保护不满足要求及历史日志差异停止复制。严格签名检查失败。已核对可再生同一全局指令的静态代码路径，并保全本机恢复副本。未运行第三方修复程序、替换应用、安装指令、启动推理或切换服务。详见 [专项报告第 10 节](P8-OBSERVABILITY-2026-12-11.md#local-m0-i0)。  
 Host checks established the external device and source inventory. Target protection and a historical log discrepancy blocked copying. Strict signature verification failed. Static analysis identified code capable of reproducing the global file, and recovery copies were verified locally. No third-party repair, app replacement, prompt installation, inference or service switch occurred. See [section 10](P8-OBSERVABILITY-2026-12-11.md#local-m0-i0).
 
+## 2026-12-12：分类迁移完成，候选复验失败｜Scoped Migration and Failed Candidate Recheck
+
+M0 普通工程通过。P5C 仅放行精确差异，ACL 归属回归及私有恢复演练已记录。rc.5 官方包初验通过，Headless 模拟端点实测档位。出现另行启动的候选进程及包内容变化，签名和 Gatekeeper 复验失败。未替换生产应用。见 [第 11 节](P8-OBSERVABILITY-2026-12-11.md#local-round2)。  
+Public M0 passed. The precise P5C exception, ACL regression and private recovery drill are recorded. Official rc.5 intake passed and Headless wire values were tested against a mock. A separate candidate launch and bundle changes were observed. Signature and Gatekeeper rechecks failed. Production was not replaced. See [section 11](P8-OBSERVABILITY-2026-12-11.md#local-round2).
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

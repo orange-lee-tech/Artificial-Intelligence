@@ -5,18 +5,15 @@
 **平台｜Platform:** macOS / Apple Silicon (M4)  
 **最新更新｜Last updated:** 2026-12-12  
 **当前架构｜Current architecture:** DeepSeek Harness Desktop + Ollama local MiMo (local-first); paid DeepSeek manual selection only (policy; fallback negative test pending).  
-**总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; M0 blocked, I0 partial, I1 blocked; production acceptance pending.
+**总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; M0 public scope verified, I0 partial, I1 failed; production acceptance pending.
 
 ## 当前状态（2026-12-12）｜Current Status
 
 本地 MiMo 9B Q4_K_M 已接入 Desktop，会话事件确认 Provider/Model；用户报告权限选择恢复，实际全权限仍需验收。Ollama 65536 上下文已观测，原生与 OpenAI 兼容 Thinking 开关有实测证据。P8-O 发现工具/上下文膨胀、活跃换页及请求重叠，根因尚未隔离。直接 SSE 成功不代表 Desktop 稳定性通过。  
 Local MiMo 9B Q4_K_M is integrated into Desktop with provider/model evidenced by session events; permission selection is reported restored, but full host authorization requires execution tests. Ollama context 65536 and native/OpenAI-compatible Thinking controls are evidenced. P8-O found tool/context overhead, active paging and overlapping requests; causality remains unisolated. Direct SSE success is not Desktop reliability acceptance.
 
-**M0 受阻，I0 部分完成。** 已在本机核实外置物理卷和模型目录。目标 `/Volumes/SSD/AI-Workspace/pacs-mimo-integration` 未通过私人数据保护检查，另有一份历史日志超过清单记录长度。未复制工程、未切换路径，源目录保留。  
-**M0 blocked, I0 partial.** The external device and model store were checked locally. The target `/Volumes/SSD/AI-Workspace/pacs-mimo-integration` failed the private-data protection gate. One historical log extends beyond its recorded checksum prefix. No project copy or cutover occurred. The source remains intact.
-
-应用严格签名复核失败。Desktop 注册的第三方包存在自动补写逻辑，静态还原的写入内容与全局文件逐字节一致。具体写入进程未捕获。已私有保全恢复材料，[MiMo 轻量指令](MIMO-AGENTS.zh-CN.md) 仅作候选。按 [正式交接](CODEX-LOCAL-HANDOFF-2026-12-12.md) 先解决存储保护并核实可信安装来源，详见 [本机核验记录](P8-OBSERVABILITY-2026-12-11.md#local-m0-i0)。  
-Strict signature verification failed again. A Desktop package registered in the profile contains automatic rewrite logic. Its reconstructed output matches the global file byte for byte. The writing process was not observed. Recovery materials were preserved privately. The [MiMo instructions](MIMO-AGENTS.zh-CN.md) remain a candidate. Resolve storage protection and establish a trusted installation source under the [handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md). See the [local checks](P8-OBSERVABILITY-2026-12-11.md#local-m0-i0).
+**第二轮 / Round 2** — 普通工程已迁至外置 SSD，公开仓库和已审代码通过校验。原始日志、私人材料及未分类项留在内置 FileVault 范围。rc.5 初验通过，测试期间出现另行启动且引用生产 profile 的实例，候选完整性复验失败。禁止继续使用该解包副本。Headless 模拟端点确认两档报文，GUI 和真实生产链路待验收。见 [正式交接](CODEX-LOCAL-HANDOFF-2026-12-12.md) 和 [第二轮证据](P8-OBSERVABILITY-2026-12-11.md#local-round2)。  
+Public engineering files and reviewed code passed migration checks on the external SSD. Raw logs, private materials and unclassified items remain on internal FileVault storage. The rc.5 intake passed, but a separate instance referenced the production profile during testing and the candidate failed subsequent verification. Do not reuse that extracted copy. Headless wire mappings were measured against a mock. GUI and production acceptance remain open. See the [handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md) and [round 2 evidence](P8-OBSERVABILITY-2026-12-11.md#local-round2).
 
 最新事实、失败记录、原始证据指纹与下一步以 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md) 为准；以下 11 月基线与云端优先方案保留为历史记录。  
 Use the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for current facts, failures, evidence fingerprints and next steps. The November baseline and cloud-first design below are retained as historical records.
