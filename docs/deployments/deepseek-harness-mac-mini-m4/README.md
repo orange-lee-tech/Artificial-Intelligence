@@ -9,6 +9,10 @@
 
 ## 当前状态（2026-12-12）｜Current Status
 
+**第七轮 / Round 7**　[Issue #6 实测与审批](PRODUCTION-READINESS-2026-12-12.md)。微信确定性查询和精简时间工具分别在本机通过三次。真实微信未启用。DSH 完成多步分析，文件末尾换行未保留。生产变更仍须分别批准。
+
+[Issue #6 trials and approvals](PRODUCTION-READINESS-2026-12-12.md). Both local status paths passed three trials each. Live WeChat remains unchanged. DSH completed the analysis but lost the trailing LF. Production changes require separate approvals.
+
 **第六轮 / Round 6**　[生产可用性与七项验收](PRODUCTION-READINESS-2026-12-12.md)优先于下方旧施工顺序。原厂 Headless 文件回读、原生 CLI、独立 MCP 和主 Agent 子任务已有实证。微信问答通过，两次查询均无执行证据。生产替换待批，QA7 与完整 GUI 单列。
 
 [Production readiness](PRODUCTION-READINESS-2026-12-12.md) supersedes earlier sequencing. Vendor Headless file readback, CLI, scoped MCP and main-agent delegation were observed. WeChat Q&A passed, both system queries lacked execution evidence. Production replacement awaits approval. QA7 and full GUI are separate.

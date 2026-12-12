@@ -214,6 +214,16 @@ Round 5 verified a foreground standard-user login. The read-only Desktop showed 
 
 **FACT / PARTIAL**　Direct vendor candidate, CLI, scoped MCP, main tool and child return recorded. Owner confirmed all three WeChat replies. Correct arithmetic, no tool evidence for either query. Reduced inputs still exhibited argument retries and reply deviations. Offline config checked. No production cutover, service restart or authentication change.
 
+## 2026-12-12 · R7 按需认知与结果核验｜Adaptive effort and evidence
+
+**第七轮 / Round 7**　[Issue #6 实测与审批](PRODUCTION-READINESS-2026-12-12.md)。微信确定性查询和精简时间工具分别在本机通过三次。真实微信未启用。DSH 完成多步分析，文件末尾换行未保留。生产变更仍须分别批准。
+
+[Issue #6 trials and approvals](PRODUCTION-READINESS-2026-12-12.md). Both local status paths passed three trials each. Live WeChat remains unchanged. DSH completed the analysis but lost the trailing LF. Production changes require separate approvals.
+
+**FACT / PARTIAL**　原生 Task Flow 本机恢复及重复唤醒拒绝通过。MiMo 直连基础视图识别通过。通用 exec 空参和 XML 错误仍保留。未更改生产配置、停机或发送微信。
+
+**FACT / PARTIAL**　Local flow recovery, duplicate rejection and basic direct vision checks passed. Retain generic exec argument and XML failures. No production changes, downtime or WeChat sends.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

@@ -1,5 +1,57 @@
 # PACS 最小可用系统｜Production readiness
 
+## R7 · 按需投入与真实结果｜Adaptive effort and verified results
+
+**2026-12-12 · 两项生产变更均未执行。** 依据 [Issue #6](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6)，先保证执行和回传真实，再优化速度。以下更新 R6 的行动顺序。历史失败和原始数据保留。
+
+**2026-12-12 · Both production changes remain pending.** Issue #6 prioritizes verifiable execution and delivery before latency. This section updates R6 priorities while preserving failures and original results.
+
+### 微信与本机｜WeChat and host
+
+- **确定性查询**　[候选插件](../../../tools/pacs-now/index.mjs)使用 OpenClaw 命令接口。仅绑定 owner 私聊可用 `/pacsnow`，同时要求通道授权和预先核实的账号、发送者及会话摘要。只执行两个固定 argv，校验退出状态与格式，逐行返回内核名及 HHMMSS，无模型改写。附加参数被拒绝，不接受远程脚本。真实本机命令分发 3/3，耗时 10、10、5 ms，另有 9 项拒绝和 2 项故障测试。尚未接入微信，时间不含微信传输。
+
+  The candidate uses OpenClaw commands, channel authorization and a private pin for the verified direct owner. Two fixed invocations return validated kernel name and time without model rewriting. No command arguments or user scripts. Three local dispatcher successes, nine denial cases and two faults. These timings exclude WeChat.
+- **开放式查询**　通用 exec 首次空参数，后续 Ollama HTTP 500 报 XML 闭合错误。保留 R6 兼容端点的 HTTP 400 记录。独立精简 CLI 试验中，仅暴露无参数时间工具，MiMo 自主选择，3/3 各一次调用、两次推理，调用 ID、参数、零退出、时刻和回答一致。总计分别 15.01、14.58、14.61 s，首轮输入 2,267–2,271 tokens，工具等待 46–63 ms。首次缺少工具清单声明导致未注册，修正后才获得以上结果。最终插件的可选工具另验绑定、注册及调用。未证明生产多工具选择、任意 exec 或微信回传可靠。
+
+  Generic exec produced empty arguments followed by an Ollama XML parsing failure. Retain the earlier HTTP 400. After correcting tool manifest discovery, MiMo chose a no-argument clock in three separate single-tool CLI trials. Each used two model requests and one verified call. The final optional plugin tool was separately checked for binding, registration and invocation. Production multi-tool selection, generic exec and WeChat delivery remain unverified.
+- **路由**　主 Agent 与微信默认本地，回退列表为空，当前绑定私聊为 MiMo。另有 2 条非微信通道会话显式指定 DeepSeek，8 条旧会话指定 Qwen。未改动。复用前须检查有效路由，拒绝自动转云。没有通过生产断服测试。
+
+  Main and WeChat defaults are local with no fallbacks. The owner conversation uses MiMo. Two off-channel sessions explicitly select DeepSeek and eight older sessions specify Qwen. Preserve them, verify routes before reuse and deny automatic cloud use. No production outage test.
+
+### 任务验收与复用｜Task evidence and reuse
+
+| ID | 范围 / Scope | 结果 / Result |
+|---|---|---|
+| A | 本机 Python / Host | 等待期间计算 1..99 为 4950，无模型调用。 / Sum verified while waiting, zero inference. |
+| B | 候选 / Candidate | 两条本机路径见上，微信实发待批准。 / Both local paths above. Live delivery pending. |
+| C/D | 官方只读 DSH / Vendor CLI | 先写计划，再读实测 CSV、检查旧值、用 Python 计算、改写并回读。最慢 A，总计 101,225 ms，查询 0/2。四行正确，漏末尾 LF，原始字节验收失败。独立校验后仅修正新副本并回读。 / Correct analysis and four lines after planning and six tool calls. Original lost LF. Corrected copy independently verified. |
+| E | OpenClaw Task Flow | 私有状态目录持久化优先级、依赖、备忘和下一步。新进程恢复，子进程结束事件触发继续，旧修订重复恢复被拒绝，取消意图保留。 / Persisted state restored in another process. Child exit triggered resume. Duplicate revision rejected and cancel intent retained. No production daemon or automatic reboot test. |
+| F | 故障 / Faults | 命令出错或格式异常时拒绝报告成功。通用 exec 仍失败。 / Invalid output and execution failures stop cleanly in the command handler. Generic exec remains unresolved. |
+| G | 原生临时窗口 / AppKit | Ollama 直连两张不同排列的四色图均答对。原生控件切换并复原，MiMo 识别视图图像蓝、红，恢复哈希一致，窗口已关。 / Two four-color probes passed. Native checkbox toggled and reverted. MiMo identified blue and red from view captures. Restored hash matched. No DSH Computer Use or third-party GUI claim. |
+
+复用 C04–C08。简单计算直接做，普通语言任务用 Off，实时状态要工具证据，复杂任务按需用 High、计划或已有子任务。风险和权限单独判断，禁止自行扩权及递归推理。16 GiB 默认串行。复查 [Issue #3](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/3) 路由代码，保留本地策略，不启用关键词转云。DSH Goal 可持久化目标，Jobs Local 仅进程内。此轮 Task Flow 试验使用已装版本内部接口，升级需重验，未部署新调度器。
+
+Reuse C04–C08. Compute directly when possible, use Off for ordinary language, require evidence for live data, and choose High, plans or existing subtasks as needed. Validate authorization separately, prevent recursive inference and serialize model work. Issue #3 keyword-based cloud selection stays inactive. DSH Goal persists objectives while Jobs Local is process-bound. Task Flow used version-specific internals in a local trial. Revalidate on upgrades.
+
+DSH 原厂清单、严格签名、公证前后保持一致。CLI 共 58.22 s，轮内首事件 14.118 s、首正文 14.130 s，7 步累计输入处理 16.633 s、生成 31.407 s、工具等待 1.567 s。各计时区间有重叠。另一次视觉测试未驻留 17.279 s、已驻留不同图片 2.039 s，无相同前缀缓存结论。进度规则仅做事件回放，6 个检查点、14 项边界测试。可验证进展允许继续，空闲与无进展分开处理，安全且方法变化才允许有限重试。资源耗尽或达到最终期限保存状态并停止。尚未接管生产超时与取消。
+
+Vendor manifest, strict signature and notarization stayed intact. Timings overlap. The CLI took 58.22 s. First recorded event and text arrived at 14.118 and 14.130 s from turn start. Prompt evaluation, generation and tool waits were measured separately. The two vision runs differed in residency and image. Six checkpoints and fourteen policy cases were replayed locally. Continue on progress, distinguish idle from stalled work, retry only with a safe changed method and stop at resource or final limits. No production timeout changes.
+
+### 独立审批｜Separate approvals
+
+1. **DSH**　按[现有清单](PRODUCTION-CUTOVER-2026-12-12.md)批准约 30 分钟 DSH 专属窗口。原包及插件私有隔离，原厂安装验签，干净配置回归。失败仅恢复可信来源或保持停用。
+
+   Approve the DSH-only window under the existing checklist. Quarantine old software privately. Verify the vendor installation and clean profile. Restore trusted sources only or remain offline.
+2. **微信**　建议先批准命令版。按基线哈希核对现有配置，启用经审核的本机插件，仅让绑定私聊执行固定查询，保留鉴权和其他路由。配置验证通过，尚未启用。若需重启 Gateway，须同时批准短暂消息中断。由 owner 发送测试，核对入站、执行、回传。失败恢复原配置并复核通道。可选时间工具默认关闭。生产自然语言任务缺少证据时仍不应采信。
+
+   Start with the command-only variant. Check configuration drift, preserve identity and routes, and obtain approval for any brief Gateway interruption. The owner sends the trial. Match ingress, execution and delivery. Restore the previous configuration and check channel health on failure. The optional clock remains off by default.
+
+本机私有核对在 `PRIVATE_EVIDENCE_ROOT/round7/` 运行 `/usr/bin/python3 -B verify.py` 和 `/usr/bin/python3 -B progress.py`。脱敏交付在 `WORKSPACE_ROOT/runs/CODEX-20261212-R7/`。仓库仅含候选代码和合成测试。运行 `node --test tools/pacs-now/index.test.mjs` 不接触生产配置。
+
+Run private evidence and progress checks in the round 7 directory. The external workspace contains redacted results. Repository tests use synthetic identities and do not touch production configuration.
+
+## R6 · 原始基线｜Original baseline
+
 2026-12-12 · R6 · **生产替换待批准，微信工具验收失败。** 基于 `1bbaca9`。当前目标是让已授权用户能在 Mac 上提交真实任务，取得可回读的结果。优先修复工具执行的真实性，再降低延迟。
 
 2026-12-12 · R6 · **Production replacement on hold. WeChat tool execution failed acceptance.** Based on `1bbaca9`. An authorized user should be able to submit real Mac tasks and verify the results. Prioritize correct execution before latency.

@@ -1,0 +1,44 @@
+{
+  "id": "pacs-now",
+  "name": "PACS local status",
+  "description": "Owner-bound, read-only Mac time and kernel query",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "bindingSha256"
+    ],
+    "properties": {
+      "bindingSha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "enableClock": {
+        "type": "boolean"
+      }
+    }
+  },
+  "activation": {
+    "onStartup": false,
+    "onCommands": [
+      "pacsnow"
+    ],
+    "onChannels": [
+      "openclaw-weixin"
+    ],
+    "onCapabilities": [
+      "tool"
+    ]
+  },
+  "commandAliases": [
+    {
+      "name": "pacsnow",
+      "kind": "runtime-slash"
+    }
+  ],
+  "contracts": {
+    "tools": [
+      "mac_clock"
+    ]
+  }
+}

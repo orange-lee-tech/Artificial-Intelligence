@@ -6,6 +6,10 @@
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
 
+**第七轮 / Round 7**　[Issue #6 实测与审批](PRODUCTION-READINESS-2026-12-12.md)。微信确定性查询和精简时间工具分别在本机通过三次。真实微信未启用。DSH 完成多步分析，文件末尾换行未保留。生产变更仍须分别批准。
+
+[Issue #6 trials and approvals](PRODUCTION-READINESS-2026-12-12.md). Both local status paths passed three trials each. Live WeChat remains unchanged. DSH completed the analysis but lost the trailing LF. Production changes require separate approvals.
+
 **第六轮 / Round 6**　[生产可用性与七项验收](PRODUCTION-READINESS-2026-12-12.md)优先于下方旧施工顺序。原厂 Headless 文件回读、原生 CLI、独立 MCP 和主 Agent 子任务已有实证。微信问答通过，两次查询均无执行证据。生产替换待批，QA7 与完整 GUI 单列。
 
 [Production readiness](PRODUCTION-READINESS-2026-12-12.md) supersedes earlier sequencing. Vendor Headless file readback, CLI, scoped MCP and main-agent delegation were observed. WeChat Q&A passed, both system queries lacked execution evidence. Production replacement awaits approval. QA7 and full GUI are separate.
@@ -210,6 +214,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先运行路径保护脚本。在 `${PRIVATE_EVIDENCE_ROOT}/round6/` 执行 `/usr/bin/python3 -B collect.py` 复核。外置 `${WORKSPACE_ROOT}/runs/CODEX-20261212-R6/` 仅含脱敏材料。按[当前路线](PRODUCTION-READINESS-2026-12-12.md)修复微信工具结果一致性，并独立申请 [DSH 切换](PRODUCTION-CUTOVER-2026-12-12.md)。保留第四、五轮私有记录与原账户隔离目录，不重开旧应用。
+先运行路径保护脚本。在 `${PRIVATE_EVIDENCE_ROOT}/round7/` 执行 `/usr/bin/python3 -B verify.py` 复核。外置 `${WORKSPACE_ROOT}/runs/CODEX-20261212-R7/` 仅含脱敏材料。按[当前路线](PRODUCTION-READINESS-2026-12-12.md)修复微信工具结果一致性，并独立申请 [DSH 切换](PRODUCTION-CUTOVER-2026-12-12.md)。保留第四、五轮私有记录与原账户隔离目录，不重开旧应用。
 
-Run the workspace guard, then verify saved evidence in the private round 6 directory. The external run contains only redacted artifacts. Fix WeChat tool fidelity and request DSH cutover independently. Preserve earlier private records and isolated directories. Do not reopen modified applications.
+Run the workspace guard, then verify saved evidence in the private round 7 directory. The external run contains only redacted artifacts. Fix WeChat tool fidelity and request DSH cutover independently. Preserve earlier private records and isolated directories. Do not reopen modified applications.
