@@ -165,6 +165,11 @@ See the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for the current l
 **PARTIAL / BLOCKED** — 用户执行隔离后文件为空，但 Desktop 重启后 31477 字节标记块再次出现；随后固定字符串正确回复但耗时 215 秒、29.7K tok。确认存在再生机制，尚未定位实际写入进程及引擎修改范围。已按用户授权设计 [MiMo 轻量指令候选](MIMO-AGENTS.zh-CN.md)，未部署；先审计第三方插件注册和引擎完整性，再按受支持方式禁用/恢复，保留已授权主机能力。详见 [P8-O 报告第 8 节](P8-OBSERVABILITY-2026-12-11.md)。  
 **PARTIAL / BLOCKED** — Quarantine emptied the file, but the 31477-byte marked block returned after Desktop relaunch. The next correct fixed-string reply took 215 s and displayed 29.7K tokens. Regeneration is confirmed; actual writer and engine modification scope remain unknown. The user approved the [lightweight MiMo instruction candidate](MIMO-AGENTS.zh-CN.md), not yet deployed. Audit registration and runtime integrity before supported disablement/recovery while preserving authorized host capabilities. See section 8 of the [P8-O report](P8-OBSERVABILITY-2026-12-11.md).
 
+## 2026-12-12：完整性门槛失败与 Codex 本机交接｜Integrity Gate Failure and Local Codex Handoff
+
+**FAIL / HANDOFF READY** — 用户只读审计确认异常 AGENTS 文件恢复哈希与隔离前一致；16 份配置、7 处 DSH home 路径匹配、57 处应用资源路径匹配；严格代码签名校验退出 1。实际修改范围和写入者未知，不能认定恶意。新增 [Codex 本机施工交接](CODEX-LOCAL-HANDOFF-2026-12-12.md)，优先可信恢复，随后性能、工具、OpenClaw/微信真实验收。未替换应用、未启动 Codex、未执行新本机测试。  
+**FAIL / HANDOFF READY** — Supplied audit confirms identical regenerated global-file hash, 16 configs checked, seven home and 57 app resource path matches, and strict code-signature exit 1. Actual modification scope and writer remain unknown; malware is not established. Added the [local Codex handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md) with trusted recovery first, then performance, tools and OpenClaw/WeChat acceptance. No app replacement, Codex launch or new host test occurred.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

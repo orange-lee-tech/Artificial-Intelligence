@@ -5,7 +5,7 @@
 **平台｜Platform:** macOS / Apple Silicon (M4)  
 **最新更新｜Last updated:** 2026-12-12  
 **当前架构｜Current architecture:** DeepSeek Harness Desktop + Ollama local MiMo (local-first); paid DeepSeek manual selection only (policy; fallback negative test pending).  
-**总体状态｜Overall status:** PARTIAL — local responses evidenced; Desktop T1 reliability FAIL; OpenClaw/WeChat, broad GUI automation and recovery pending.
+**总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; Codex handoff ready, host execution not started; production acceptance pending.
 
 ## 当前状态（2026-12-12）｜Current Status
 
@@ -13,6 +13,8 @@
 Local MiMo 9B Q4_K_M is integrated into Desktop with provider/model evidenced by session events; permission selection is reported restored, but full host authorization requires execution tests. Ollama context 65536 and native/OpenAI-compatible Thinking controls are evidenced. P8-O found tool/context overhead, active paging and overlapping requests; causality remains unisolated. Direct SSE success is not Desktop reliability acceptance.
 
 12 月 12 日隔离全局指令后，Desktop 重启又重新生成同大小标记块；下一次回复仍需 215 秒。实际写入者与运行时完整性待审计。[MiMo 轻量指令候选](MIMO-AGENTS.zh-CN.md) 已设计、未部署。 / December 12 quarantine emptied the global instruction file, but a same-size marked block reappeared after Desktop relaunch; the next response took 215 s. Writer attribution and runtime integrity remain pending. The [MiMo lightweight instruction candidate](MIMO-AGENTS.zh-CN.md) is designed, not deployed.
+
+最新只读审计确认全局指令哈希完全再生，应用严格签名校验失败。当前施工入口为 [Codex 本机施工交接](CODEX-LOCAL-HANDOFF-2026-12-12.md)，先恢复可信运行时，后进行性能与端到端验收；尚未启动本机施工。 / Latest supplied audit confirms exact instruction regeneration and failed strict app signature verification. The [local Codex handoff](CODEX-LOCAL-HANDOFF-2026-12-12.md) is the current work entry point: trusted recovery before performance and end-to-end acceptance; host execution has not started.
 
 最新事实、失败记录、原始证据指纹与下一步以 [P8-O 专项报告](P8-OBSERVABILITY-2026-12-11.md) 为准；以下 11 月基线与云端优先方案保留为历史记录。  
 Use the [P8-O incident report](P8-OBSERVABILITY-2026-12-11.md) for current facts, failures, evidence fingerprints and next steps. The November baseline and cloud-first design below are retained as historical records.

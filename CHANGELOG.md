@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Changed
+- 记录 DSH 全局指令哈希再生及应用签名校验失败，新增 Codex 本机施工交接与分阶段验收门槛；本机尚未施工。 / Record regenerated instruction hash and failed app signature verification; add local Codex handoff and staged acceptance gates; host execution has not started.
 - 更新 Mac mini DSH 部署档案为本地 MiMo 优先，记录 P6/P7 接入、P8-O 稳定性失败、内存换页及工具上下文实测；新增脱敏专项报告与证据哈希，不宣称根因或生产验收完成。 / Updated Mac mini DSH deployment dossier for local-first MiMo, P6/P7 integration, P8-O reliability failure, paging and tool-context measurements; added a redacted incident report and evidence hashes without claiming root cause or production acceptance.
 
 ### Added
