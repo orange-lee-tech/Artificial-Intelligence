@@ -1,5 +1,41 @@
 # PACS 最小可用系统｜Production readiness
 
+## R8 续验 · 本机使用｜Local operation · 2026-12-13
+
+**Desktop 已实发。** ChatGPT 正常退出重开后，复用原生产 Desktop，创建新会话并选中 Ollama MiMo 9B。Off 已选，High 可选。清单 46 项中已完成 29 项，待确认属于未完成。界面和本地会话均回答 17 项。1 次本机请求，0 次工具调用。标准模式加载 33 项工具，输入 10,580 tokens、输出 17，界面缓存命中 0%。轮内 76.605 s，其中输入评估 59.921 s、生成 1.224 s。其余时间不作归因。复核后应用签名、公证、7,621 项内容清单、V2b 与配置保持一致。
+
+**Desktop verified.** A new Standard session selected local MiMo with Off and exposed High. The UI and transcript agreed on 17 outstanding items. One local request, zero tool calls. In this uncached turn, input evaluation dominated. The remaining time is unattributed. Vendor integrity and the reviewed profile stayed intact.
+
+**本机调用。** 在目标工作目录中选择以下方式。普通问答可省略工具，数值任务优先直接计算。仅操作文件时不加载 shell。需要时手动叠加 High，默认设置不变。
+
+**Local use.** Run from the intended working directory. Use direct calculation when possible. Select overlays per task. The file overlay omits shell tools. High is optional.
+
+```sh
+/usr/bin/python3 -c 'print(68 - 13 - 4)'
+dsh --profile headless --patch "$HOME/.dsh/pacs-plain.yml" "简述缓存命中与冷启动的区别"
+dsh --profile headless --patch "$HOME/.dsh/pacs-plain.yml" --patch "$HOME/.dsh/pacs-high.yml" "复核清单中的重复计数风险"
+dsh --profile headless --patch "$HOME/.dsh/pacs-files.yml" "只读取当前目录的 status.json 并说明 remaining 字段"
+openclaw --profile pacs-read mcp probe pacs-local-channel --json
+openclaw --profile pacs-read agent --local --agent main --thinking off --message "仅查询 openclaw-weixin 路由记录数。limit 为 50，includeDerivedTitles 和 includeLastMessage 都必须为 false。只回答记录数。"
+```
+
+- **文件**　生产 Headless 的文件模式注册 7 个工具，实际为 read、edit、read。定点修改 JSON 后其他字节和末尾 LF 均一致。工具参数均指向目标文件。该配置减少可用工具，未增加沙箱，也不能证明任意路径都受限。旧会话额外写入两个临时文件的失败仍然有效。
+
+  **Files.** Seven tools available. Read, edit and readback matched the intended path and exact bytes including the trailing LF. This is tool selection, with no additional sandbox or general path enforcement. Retain the earlier extra-file failure.
+- **计算**　同一清单题 68 减 13 再减 4，Off 用 384 输入 tokens，轮内 2.535 s，错误回答 61。Python 结果 51。High 复核用 370 输入 tokens，轮内 3.934 s，回答 51。均无工具调用。首版 High 配置合成缺失 Provider 和模型，执行前已拦截并补齐。复核器遇到无工具时缺省的 tools 字段，随后通过保存的完成事件和正文复核，未重复推理。单例不证明 High 总是正确，也未启用自动升级。
+
+  **Calculation.** Off answered 61. Python and one High review agreed on 51. The initial incomplete overlay was blocked before inference. An absent optional tool field required checking the saved completion event and output. No automatic escalation or general accuracy claim.
+- **MCP**　生产本机按需配置 `pacs-read` 复用原 Gateway 的 stdio 服务。仅向该客户端开放 `conversations_list`。MiMo 发起一次工具调用，显式关闭消息和标题预览。调用 ID、参数、结构化结果及最终计数一致，5 条为路由记录数。两次推理，轮内 20.601 s。未更改主 Gateway 注册表、微信 Agent 或常驻服务。主对话及 Desktop 没有继承该工具。
+
+  **MCP.** The on-demand local profile reuses the existing Gateway over stdio. Only list access was exposed to this client. A correlated call returned five route entries without previews. Two inference requests. No registration in the main Gateway, WeChat agent or Desktop.
+- **通用 exec**　原微信 Agent 的独立本机会话未外发。MiMo 一次选择 exec，参数非空，实际执行 uname -a，退出 0。独立回读与工具输出一致，但取值范围偏大，回答添加了解释。最初仅允许精简参数的校验未通过，复核保留执行事实和格式失败。不得把这种回答当作原样标准输出。确定性查询继续用 `/pacsnow`。可选时钟工具仍关闭。
+
+  **Generic exec.** A local non-delivering WeChat agent session ran one nonempty call. The observed broader command and its output were independently verified after the initial narrow check failed. Both requested facts were present. The reply was not verbatim. Keep deterministic queries on the verified command.
+
+截至本检查点，新增微信自然语言查询尚无匹配入站记录，端到端待验。先前 `/pacsnow` 的 owner 实发验收继续有效。
+
+No matching inbound natural-language query was observed at this checkpoint. Live acceptance for the owner command remains valid.
+
 ## R8 · 生产接入｜Production cutover · 2026-12-13
 
 **授权 A 已验证。** 已修复非字符串命令体异常，12 种异常输入在宿主调用前被拒绝。已部署[只读插件](../../../tools/pacs-now/index.mjs)。Gateway 自动重启后原绑定与本地路由不变。绑定 owner 私聊 `/pacsnow`，程序关联两项固定命令、零退出和原样回复。用户确认两行一致。入站至插件发送成功 2.097 秒，未观察到 Ollama 推理请求或新增助手消息。可选时钟工具关闭。自然语言执行需另验。

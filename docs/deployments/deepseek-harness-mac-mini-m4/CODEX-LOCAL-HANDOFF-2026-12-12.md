@@ -6,7 +6,11 @@
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
 
-**第八轮 / Round 8 · 2026-12-13**　[生产实测](PRODUCTION-READINESS-2026-12-12.md)。微信 `/pacsnow` 已启用并由 owner 确认送达。原厂 rc.5 已安装，Headless 本地问答、Terminal 与文件回读有实证。范围控制失败，Desktop 新会话交互待验。
+**R8 续验 · 2026-12-13**　[实测与用法](PRODUCTION-READINESS-2026-12-12.md)。生产 Desktop 新会话及按需只读 MCP 已通过。文件模式完成限定编辑。保留通用执行范围、输出失真与轻量计算错误记录。
+
+**R8 follow-up**　[Results and usage](PRODUCTION-READINESS-2026-12-12.md). A live Desktop turn, on-demand read-only MCP and scoped editing passed. General scope, reply fidelity and calculation failures remain on record.
+
+**第八轮切换时 / At cutover · 2026-12-13**　[生产实测](PRODUCTION-READINESS-2026-12-12.md)。微信 `/pacsnow` 已启用并由 owner 确认送达。原厂 rc.5 已安装，Headless 本地问答、Terminal 与文件回读有实证。范围控制失败，Desktop 新会话交互待验。
 
 [Production results](PRODUCTION-READINESS-2026-12-12.md). The owner confirmed delivery. Vendor rc.5 is installed. Headless local answers, shell and file readback were observed. Scope discipline failed. Desktop chat remains unverified.
 
@@ -218,6 +222,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-运行路径保护脚本，再于 `${PRIVATE_EVIDENCE_ROOT}/round8/` 执行 `/usr/bin/python3 -B verify8.py`。脱敏结果在 `${WORKSPACE_ROOT}/runs/CODEX-20261213-R8/`。先检查桌面控制权限及现有实例，完成新会话实发。保留范围失败，随后再评估通用工具及 MCP。不得重复切换、启用旧包或公开私有证据。
+先运行工作区保护。在 `${PRIVATE_EVIDENCE_ROOT}/round8/` 运行 `/usr/bin/python3 -B review_resume.py` 核对结果。外置脱敏记录见 `${WORKSPACE_ROOT}/runs/CODEX-20261213-R8/resumed/`。保留原切换证据。优先修复通用执行的范围和回传，避免重复安装、重启和已通过的基础验证。
 
-Check the workspace guard, verify private round 8 evidence, and resume with the current Desktop instance. Retain the scope failure. Do not repeat installation, launch modified copies or publish private data.
+Run the guard and check saved results in the private round 8 directory. Preserve original evidence. Prioritize general tool scope and output fidelity. Do not repeat installation or earlier accepted trials.
