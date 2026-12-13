@@ -224,6 +224,12 @@ Round 5 verified a foreground standard-user login. The read-only Desktop showed 
 
 **FACT / PARTIAL**　Local flow recovery, duplicate rejection and basic direct vision checks passed. Retain generic exec argument and XML failures. No production changes, downtime or WeChat sends.
 
+## 2026-12-13 · R8 生产接入｜Production cutover
+
+**第八轮 / Round 8 · 2026-12-13**　[生产实测](PRODUCTION-READINESS-2026-12-12.md)。微信 `/pacsnow` 已启用并由 owner 确认送达。原厂 rc.5 已安装，Headless 本地问答、Terminal 与文件回读有实证。范围控制失败，Desktop 新会话交互待验。
+
+[Production results](PRODUCTION-READINESS-2026-12-12.md). The owner confirmed delivery. Vendor rc.5 is installed. Headless local answers, shell and file readback were observed. Scope discipline failed. Desktop chat remains unverified.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

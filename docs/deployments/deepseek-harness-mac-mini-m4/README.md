@@ -3,11 +3,15 @@
 
 **记录日期｜Recorded:** 2026-11-14  
 **平台｜Platform:** macOS / Apple Silicon (M4)  
-**最新更新｜Last updated:** 2026-12-12  
-**当前架构｜Current architecture:** DSH Headless candidate and OpenClaw → local MiMo via Ollama. Desktop on hold. Candidate fallback tests only.  
-**总体状态｜Overall status:** PARTIAL / INTEGRITY FAIL — local responses evidenced; strict app signature verification failed; public workspace verified, read-only candidate partially validated; production acceptance pending.
+**最新更新｜Last updated** 2026-12-13
 
-## 当前状态（2026-12-12）｜Current Status
+**当前架构｜Current architecture** DSH rc.5 + OpenClaw → local MiMo via Ollama. PARTIAL.
+
+## 当前状态（2026-12-13）｜Current status
+
+**第八轮 / Round 8 · 2026-12-13**　[生产实测](PRODUCTION-READINESS-2026-12-12.md)。微信 `/pacsnow` 已启用并由 owner 确认送达。原厂 rc.5 已安装，Headless 本地问答、Terminal 与文件回读有实证。范围控制失败，Desktop 新会话交互待验。
+
+[Production results](PRODUCTION-READINESS-2026-12-12.md). The owner confirmed delivery. Vendor rc.5 is installed. Headless local answers, shell and file readback were observed. Scope discipline failed. Desktop chat remains unverified.
 
 **第七轮 / Round 7**　[Issue #6 实测与审批](PRODUCTION-READINESS-2026-12-12.md)。微信确定性查询和精简时间工具分别在本机通过三次。真实微信未启用。DSH 完成多步分析，文件末尾换行未保留。生产变更仍须分别批准。
 

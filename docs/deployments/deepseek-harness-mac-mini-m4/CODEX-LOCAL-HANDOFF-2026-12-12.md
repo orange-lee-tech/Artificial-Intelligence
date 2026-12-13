@@ -2,9 +2,13 @@
 
 **日期 / Date:** 2026-12-12 (UTC+08:00)  
 **阶段 / Phase:** M0 (SSD migration), P8-I (integrity), P8-R (reliability), P9 (production acceptance)  
-**状态 / Status:** M0 PUBLIC VERIFIED / I0 PARTIAL / I1 PARTIAL / R3 PARTIAL / PRODUCTION HOLD.  
+**状态 / Status:** M0 PUBLIC VERIFIED / I0 PARTIAL / I1 PARTIAL / R3 PARTIAL / PRODUCTION PARTIAL.  
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
+
+**第八轮 / Round 8 · 2026-12-13**　[生产实测](PRODUCTION-READINESS-2026-12-12.md)。微信 `/pacsnow` 已启用并由 owner 确认送达。原厂 rc.5 已安装，Headless 本地问答、Terminal 与文件回读有实证。范围控制失败，Desktop 新会话交互待验。
+
+[Production results](PRODUCTION-READINESS-2026-12-12.md). The owner confirmed delivery. Vendor rc.5 is installed. Headless local answers, shell and file readback were observed. Scope discipline failed. Desktop chat remains unverified.
 
 **第七轮 / Round 7**　[Issue #6 实测与审批](PRODUCTION-READINESS-2026-12-12.md)。微信确定性查询和精简时间工具分别在本机通过三次。真实微信未启用。DSH 完成多步分析，文件末尾换行未保留。生产变更仍须分别批准。
 
@@ -214,6 +218,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先运行路径保护脚本。在 `${PRIVATE_EVIDENCE_ROOT}/round7/` 执行 `/usr/bin/python3 -B verify.py` 复核。外置 `${WORKSPACE_ROOT}/runs/CODEX-20261212-R7/` 仅含脱敏材料。按[当前路线](PRODUCTION-READINESS-2026-12-12.md)修复微信工具结果一致性，并独立申请 [DSH 切换](PRODUCTION-CUTOVER-2026-12-12.md)。保留第四、五轮私有记录与原账户隔离目录，不重开旧应用。
+运行路径保护脚本，再于 `${PRIVATE_EVIDENCE_ROOT}/round8/` 执行 `/usr/bin/python3 -B verify8.py`。脱敏结果在 `${WORKSPACE_ROOT}/runs/CODEX-20261213-R8/`。先检查桌面控制权限及现有实例，完成新会话实发。保留范围失败，随后再评估通用工具及 MCP。不得重复切换、启用旧包或公开私有证据。
 
-Run the workspace guard, then verify saved evidence in the private round 7 directory. The external run contains only redacted artifacts. Fix WeChat tool fidelity and request DSH cutover independently. Preserve earlier private records and isolated directories. Do not reopen modified applications.
+Check the workspace guard, verify private round 8 evidence, and resume with the current Desktop instance. Retain the scope failure. Do not repeat installation, launch modified copies or publish private data.

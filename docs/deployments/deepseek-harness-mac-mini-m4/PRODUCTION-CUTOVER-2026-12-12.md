@@ -1,5 +1,11 @@
 # 生产切换集中审批清单｜Production cutover authorization
 
+**第八轮 / Round 8 · 2026-12-13**　[生产实测](PRODUCTION-READINESS-2026-12-12.md)。微信 `/pacsnow` 已启用并由 owner 确认送达。原厂 rc.5 已安装，Headless 本地问答、Terminal 与文件回读有实证。范围控制失败，Desktop 新会话交互待验。
+
+[Production results](PRODUCTION-READINESS-2026-12-12.md). The owner confirmed delivery. Vendor rc.5 is installed. Headless local answers, shell and file readback were observed. Scope discipline failed. Desktop chat remains unverified.
+
+## 历史清单｜Historical checklist
+
 **2026-12-12 · HOLD**　仅准备与演练。授权测试账户不包含生产替换。  
 **2026-12-12 · HOLD**　Preparation and rehearsal only. Test account approval excludes production changes.
 

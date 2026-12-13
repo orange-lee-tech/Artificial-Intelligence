@@ -25,7 +25,7 @@ export function statusCommand(pin, audit, run = execute) {
     async handler(ctx) {
       const stop = text => ({ text, continueAgent: false })
       if (!authorized(ctx, pin)) return stop('未授权，未执行。')
-      if (ctx.args || ctx.commandBody.trim().toLowerCase() !== '/pacsnow')
+      if (typeof ctx.commandBody !== 'string' || ctx.args || ctx.commandBody.trim().toLowerCase() !== '/pacsnow')
         return stop('只接受 /pacsnow，不接受参数。')
       const id = randomUUID()
       const lines = []

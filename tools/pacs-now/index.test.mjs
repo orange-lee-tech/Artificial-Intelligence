@@ -48,3 +48,15 @@ test('fixed argv, correlated results and no partial success', async () => {
   }
   assert.equal(events.length,6)
 })
+
+test('malformed command bodies fail closed before any host call', async () => {
+  let calls = 0
+  const cmd = statusCommand(pin, () => {}, async () => { calls++; throw Error() })
+  for (const commandBody of [undefined, null, false, 1, {}, [], ['/pacsnow'],
+    {trim: () => '/pacsnow'}, '', ' ', '/pacsnow\nextra', '/pacsnow\0']) {
+    const r = await cmd.handler({...ctx, commandBody})
+    assert.equal(r.continueAgent, false)
+    assert.match(r.text, /不接受参数/)
+  }
+  assert.equal(calls, 0)
+})

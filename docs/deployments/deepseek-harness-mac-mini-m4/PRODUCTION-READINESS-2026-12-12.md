@@ -1,5 +1,25 @@
 # PACS 最小可用系统｜Production readiness
 
+## R8 · 生产接入｜Production cutover · 2026-12-13
+
+**授权 A 已验证。** 已修复非字符串命令体异常，12 种异常输入在宿主调用前被拒绝。已部署[只读插件](../../../tools/pacs-now/index.mjs)。Gateway 自动重启后原绑定与本地路由不变。绑定 owner 私聊 `/pacsnow`，程序关联两项固定命令、零退出和原样回复。用户确认两行一致。入站至插件发送成功 2.097 秒，未观察到 Ollama 推理请求或新增助手消息。可选时钟工具关闭。自然语言执行需另验。
+
+**A verified.** The type guard rejects malformed input. The command-only installation preserved binding and routing after Gateway restart. The owner confirmed both lines. Ingress to plugin send confirmation took 2.097 seconds. No model request or new assistant entry was observed. This covers the command only.
+
+**授权 B 已安装，部分通过。** 原应用及相关资料 15 项在内置盘同卷隔离。文件身份、内容、属主、属组、权限及根 ACL 回读。根扩展属性差异限定在系统 provenance 字段，保留前后摘要，未重写。原修改版保持隔离。清洁映像与 Applications 中的原厂应用均通过 7,621 项清单、严格签名及公证。未替换模型、停用 Ollama 或调整 macOS 安全机制。
+
+**B installed, partial.** Fifteen items were quarantined on the internal volume. File identity, content, ownership, mode and root ACLs were checked. The root attribute delta was isolated to system provenance. Retain both digests and keep modified software offline. The image and installed app passed the manifest, signature and notarization checks.
+
+- `/usr/local/bin/dsh --profile headless` 解析至正式包。V2b、MiMo 9B、本机 64K、Off、手选 High、关闭团队与自动标题。输出上限选用 8,192，最多重试一次。精简 Headless，另备 `pacs-full` 按需使用，后者未实测。问答数值正确，回复格式未严格遵守。文件逐字节一致，实际内核命令结果正确。另写了两个工作目录外的临时文件，核对为本次新建后移入私有证据区。范围验收失败。禁止将此结果解读为无人监管写操作通过。
+
+  The CLI resolved to the installed app. Use slim Headless by default with full tools available separately. Local answers and file bytes were correct. Exact formatting and scope failed. Two extra temporary outputs were preserved privately. Unattended writes remain unapproved.
+- 不可用回环地址仅用于临时失败 profile，退出 1，无成功回答，未见付费回退。未中断生产 Provider，未做全机网络审计。Headless 短时文件句柄未采到，保留实际进程参数、配置、会话与本地请求证据。
+
+  The failure-only profile exited 1 with no successful answer or observed paid fallback. No production outage or host-wide traffic audit. No live Headless profile file handle was captured.
+- Desktop 首次出现原厂 UI 设置写入时正常退出，核对仅新增三项 UI 设置后重开。实际 Host、用户数据、生产 profile 和窗口已核实，窗口显示 MiMo 9B Off。尚未确认新会话收发、生产 MCP 或通用 exec 的可靠性。历史审批状态以本节为准。
+
+  Desktop quit normally on first settings drift. Only three stock UI entries were added. After reopening, the host, user data, profile and visible local model were verified. Desktop turns, production MCP and generic exec reliability remain open.
+
 ## R7 · 按需投入与真实结果｜Adaptive effort and verified results
 
 **2026-12-12 · 两项生产变更均未执行。** 依据 [Issue #6](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6)，先保证执行和回传真实，再优化速度。以下更新 R6 的行动顺序。历史失败和原始数据保留。
