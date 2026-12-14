@@ -4,6 +4,8 @@ account_test: PARTIAL
 conformance: FAIL
 runtime_version: 0.2.2-rc.5
 evidence: test-results.md
+optional_desktop_preset: pacs-light
+preset_template: pacs-light/cordis.patch.yml.in
 preview_status: DEVELOPER_PREVIEW
 sources:
   - https://github.com/deepseek-ai/deepseek-harness

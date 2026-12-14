@@ -28,7 +28,15 @@ Skill 文件系统 Provider 支持目录形式 <name>/SKILL.md 或平铺 <name>.
 - 当前为 Developer Preview，升级可能造成兼容性破坏。
 - Skill 文件存在不等于 profile 已挂载 Skill Provider/Loader。
 - Workflow、Subagent、Approval 等能力依赖对应插件和配置。
-- rc.5 已在本机生产账户验证部分路径。Desktop MCP、Computer Use 及其权限未验收。 / Selected rc.5 paths were verified locally. Desktop MCP and Computer Use permissions remain untested.
+- rc.5 已验证 Desktop 的单一 MCP 计数和有指导的视觉文档纠错。详见 [R12 实测](test-results.md)。 / Desktop count and guided visual correction were tested on rc.5.
+
+## PACS Light（rc.5）｜Optional local preset
+
+将 [预设清单](pacs-light/package.json) 和 [声明模板](pacs-light/cordis.patch.yml.in) 放在同一受信任的本地目录中。将模板中的 `@FILTER@` 替换为已审查的 [过滤器](route_filter.py) 在本机的绝对路径，文件名改为 `cordis.patch.yml`。通过插件页添加本地目录并启用，在项目新会话中选择 PACS Light。使用本地脚本前核对 OpenClaw 路径。现有部署不需要重复安装。
+
+Keep the manifest and template in one trusted local directory. Substitute the absolute path to the reviewed filter and save as `cordis.patch.yml`. Check the OpenClaw path. Install through the official Plugins page and select PACS Light per new session. Skip installation on the existing host.
+
+[GitHub 只读候选](github-read.candidate.yml) 单独放置，需要独立的最小范围凭据。未认证前不加载，不将其设为日常依赖。 / The GitHub read-only candidate requires a separate scoped credential. Leave it detached until authorized.
 
 ## 官方来源
 - https://github.com/deepseek-ai/deepseek-harness

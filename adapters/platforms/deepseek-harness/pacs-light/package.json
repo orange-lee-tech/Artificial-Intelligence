@@ -1,0 +1,14 @@
+{
+  "name": "@local/dsh-pacs-light",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "dsh": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

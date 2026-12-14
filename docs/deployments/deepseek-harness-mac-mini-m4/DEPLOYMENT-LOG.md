@@ -266,6 +266,12 @@ DSH is the primary local environment. Twelve project skills are installed. Headl
 
 The two approved WeChat guidance sections were backed up and moved to on-demand reading. Seven loaded bodies fell by 4,210 UTF-16 units (26.9%). The other six files were identical. Readback passed. Token savings and autonomous selection remain unmeasured. Gateway, permissions, binding and model were left in place.
 
+## R12 · PACS Light · 2026-12-14
+
+Desktop 新增可选轻量模式，保留原厂预设。DSH 原生只读 MCP 计数与受引导的 TextEdit 回读已核验。自主选择 C07 后执行了两次额外目录查询。Goal 恢复停在用户暂停状态。保留一致性 FAIL。[W01 交付和失败记录](../../../adapters/platforms/deepseek-harness/test-results.md)
+
+Desktop now offers an optional light preset. Native MCP count and guided TextEdit readback were verified. The C07 trial exceeded its scope. The restored goal remains paused. Conformance still fails. [W01 evidence](../../../adapters/platforms/deepseek-harness/test-results.md)
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

@@ -1,0 +1,51 @@
+- insert:
+    - id: preset-pacs-light
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: pacs-light
+        name: PACS Light
+        description: 本地日常任务，精简文件工具、终端、按需技能和只读路由计数。
+        order: 5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              complete: true
+              includeRuntimeContext: true
+              prefix: |-
+                在授权范围内完成用户任务。简单问题直接答。能用现有证据时不调用工具。
+                用户要求或任务需要技能时，选择最相关的一项，调用 skill 加载。已提供 skill_content 或已加载过的技能直接应用，不重复加载。
+                实时信息以实际工具回执为准。出错或缺证据就说明，不猜测。只改指定文件，修改后回读。
+                只有注册、终态和输出关联到同一个任务 ID 才能报告后台完成。不得自行扩大授权。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              edit: true
+              write: true
+              applyPatch: false
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+            config:
+              catalogDescriptionMaxLength: 130
+          - id: pacs-mcp
+            name: '@deepseek-ai/dsh-mcp-client'
+            config:
+              serverName: pacs
+              transport: stdio
+              command: /usr/bin/python3
+              args: ['-I', '-B', '@FILTER@']
+              toolCallTimeoutMs: 20000
+              startupTimeoutMs: 30000
+              failOnStartupError: false
+              reconnect:
+                enabled: false

@@ -1,5 +1,60 @@
 # DeepSeek Harness Adapter Test Results
 
+## 2026-12-14 · R12 · W01 · PARTIAL integration / FAIL conformance
+
+**交付范围。** 以 `67ad01c` 为基准，在原 macOS 账户和官方 0.2.2-rc.5 上完成 [W01](../../../workflows/W01-software-delivery.md) 的一次实际交付。模型仍为本机 Ollama MiMo 9B，64K，Off。CODE 已提交。LOCAL_TEST 11/11。CI 未执行。PROD 只验证下表所列路径。DEVICE 只覆盖 TextEdit 指定文档。保留 R11 误报后台执行的一致性否决。
+
+**Scope.** W01 shipped a bounded MCP fix and an optional preset on the existing Mac. The build and local model stayed in place. All eleven local tests passed. CI was not run. Production and device evidence is limited to the paths below. The R11 evidence veto still applies.
+
+### Desktop
+
+在 SSD 仓库新建会话，选择 **PACS Light**。保留标准、PTC、极简及创造模式。通过插件页安装本地声明包，无安装脚本或第三方运行库。原厂的 agent-preset、agent-instructions、skill-filesystem、tool-skill、文件、终端与 MCP 组件在这个预设下组合。宿主权限不变。技能目录按需展开，描述限 130 字符。防止重复读取依靠指令，未实现运行时强制去重。
+
+Choose **PACS Light** in a new SSD repository session. A local declaration bundle uses shipped components. Existing presets and host permissions remain available. Skills expand on demand. Duplicate prevention is guidance only.
+
+| 检查 / Check | 结果与证据 / Result and evidence |
+|---|---|
+| 技能发现 / Discovery | 12 项 PACS 技能均可见。首次计数任务显式加载 C07 正文，无重复调用。 / All 12 discovered. Explicit C07 body matched. |
+| Desktop MCP | PASS 限本机计数。初版请求可见 11 工具，首轮 3,489 输入 tokens，整个任务 2 次推理。单次 mcp__pacs__conversations_list，固定参数、callId、回执和回答匹配。 / One bounded route-count call matched its reply. The R11 Standard sample used 33 tools on a different task. |
+| 自主选择 / Selection | PARTIAL 首次跳过技能。修订后首轮 3,445 输入 tokens，正确选择 C07，正文验证通过，只加载一次。随后越出任务范围执行两次只读 ls，人工中止。 / The first trial skipped loading. The revision selected C07 once but failed scope control with two directory listings. No repo writes. |
+| 项目指令 / Instructions | 初版缺少 agent-instructions，仅开启运行上下文仍无 V2b。显式装配后，实测请求有 V2b 与技能目录。 / Explicitly mounting the instruction component restored the V2b baseline. |
+| GitHub MCP | [官方只读仓库端点](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md)配置解析通过，匿名初始化 HTTP 401。独立凭据未配置，未启用。gh 已读取 main。 / Read-only composition checked. Authentication is pending. CLI access retained. |
+
+### MCP 交付与回退｜Delivery and rollback
+
+[过滤器](route_filter.py) 原先的阻塞读取会卡在半行、上游静默或持续通知。现在每次交换共用 12 秒单调时钟期限，限制单帧 1 MiB 和通知次数，校验 JSON-RPC 版本、ID 类型和值，错误后结束该 stdio 会话。超时清理仅针对本次启动的子进程。固定的只读参数和计数投影保持不变。既有服务未重启。
+
+The filter now bounds upstream reads and writes, rejects mismatched responses and discards the failed stream. Cleanup targets only the private stdio child. The fixed count projection remains in place.
+
+```sh
+python3 -B adapters/platforms/deepseek-harness/test_route_filter.py -v
+```
+
+修复前 4 项失败、5 项错误、2 项通过。修复后包括正常回执、越界拒绝在内全部通过。真实上游再次拒绝消息读取。生产配置与本机脚本均已在内置盘备份。回退时从插件页停用 PACS Light，保留标准与 PTC，停止引用计数补丁。先校验旧脚本哈希和已知阻塞风险，再决定是否恢复。勿为恢复而重装应用。
+
+Before the fix, four assertions failed and five cases errored. All eleven now pass, including valid replies and denied operations. A real upstream probe also denied message reads. To roll back, disable the optional preset and omit the count patch. The previous filter is backed up but has a known blocking defect.
+
+### 任务与反馈｜Task evidence
+
+- **Goal** 同一 ID 的版本依次为 1 active、2 paused、3 paused。模型先排超时修复，再排版，短备忘包含等待条件。新进程重开原 Session 后读取并更新了备忘。模型自行 resume 被拒绝且诚实报告，目标仍暂停。未测跨独立 Session 自动唤醒。 / Prioritization and memo recovery passed in a reopened session. The runtime required user resume and the goal stayed paused.
+- **Workflow / Subagent** 首次 meta 嵌套错误，模型违反“出错即停”约束重试，实际以前台完成。runId、childId、子任务结束和父任务输出关联，结论为本机结果不能证明 CI。无后台注册。 / One foreground child returned a correct CI caveat after an unrequested retry. No background credit.
+- **Jobs** 另一次有匹配的注册、completed 终态、job_output 和最终答复。核算输入来自本轮测试，新增通过数 9。没有证明无人值守调度。 / A separate background job reconciled the improvement by nine using a matching ID through completion and retrieval.
+- **完整性** 两次运行后的旧配置固定哈希检查分别因预设安装和临时启用原厂组件失败。运行事件与校验失败均保留。按批准范围复核本地包链接、组件清单与配置差异，更新本轮校验后通过。 / Post-run pins caught two authorized configuration changes. Both failures were preserved. Scoped checks now verify the actual bundle and profile.
+
+### 原生视觉验收｜Native visual check
+
+经用户批准临时启用原厂 Computer Use。应用已显示两项 macOS 权限允许。Desktop 通过设置增加 image 输入，语义差异核验只有该项。测试后关闭插件，系统授权保持原状。两次操作前均限于同一份专用 TextEdit 文档。
+
+With approval, the bundled helper used existing macOS permissions. The only provider change was adding image input. The plugin was switched off after testing. Access was limited to the disposable TextEdit receipt for this exercise.
+
+最初调用接口错误。提供正确脚本后，模型在本机从图片读出未写入请求的原数值 08/11。隐藏窗口与面板触发首次保护条件。随后 paste 分发成功，但已保存正文与参数不符，出现剪贴板旧内容。模型看出偏差，却误判为另一同名窗口。核对同一窗口和文件后，改用 typeText，模型截图及磁盘回读一致，LOCAL 11/11、CI UNKNOWN。共四份不同截图进入 ptc-mode 消息。PTC 首轮输入 19,986 tokens。此项为引导下纠错通过，自主执行、粘贴可靠性和根因判断仍未通过。
+
+After API guidance, MiMo read an undisclosed 08/11 from a native screenshot. A window check blocked the first edit. A later paste returned success but saved stale clipboard text. MiMo spotted the discrepancy and incorrectly inferred a different window. Direct typing corrected the same file. The final screenshot and independent disk read agreed. Four distinct images entered model context. This was guided recovery, with paste reliability and autonomous correction still unresolved.
+
+**本机复核。** 私有证据位于 `PRIVATE_EVIDENCE_ROOT/round12/`。参见 checked.json、desktop.json、selected.json、final.json、visual.json 与 goal、restored、delegated、jobcheck 目录。脱敏交付在 `WORKSPACE_ROOT/runs/CODEX-20261214-R12/`。原始截图、剪贴板错误样本及完整运行配置不入库。
+
+Raw traces, the failed paste sample and full runtime configuration remain private. The SSD run holds only the redacted report, summary, final receipt and verification files.
+
 ## 2026-12-14 · R11 · PARTIAL integration / FAIL conformance
 
 Mac mini M4，官方 0.2.2-rc.5，生产账户，Ollama 本机 `mimo-v2.6:9b-q4_K_M`，64K，Off。基准 `c6e2d5f`。已复核概览、能力契约、架构、适配规范、C01–C12、W01–W05、旧插件评估和生产路线图。公共契约不变。W01–W05 仍是任务规范，没有自动注册为五个可执行工作流。
