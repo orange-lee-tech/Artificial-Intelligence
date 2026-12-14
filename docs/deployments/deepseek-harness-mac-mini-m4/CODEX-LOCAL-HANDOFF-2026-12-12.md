@@ -2,9 +2,15 @@
 
 **日期 / Date:** 2026-12-12 (UTC+08:00)  
 **阶段 / Phase:** 基础部署完成，日常运行 / Base deployment complete, routine operation.
-**状态 / Status:** R9 stable / advanced acceptance partial / Issue #6 open.
+**状态 / Status:** R11 native integration partial / conformance failed / Issue #6 open.
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
+
+## R11 · DSH 原生接入｜Native integration · 2026-12-14
+
+本地 DSH 恢复为主工作环境。12 项项目技能已导入，Headless 完成 C03–C08 组合复核与原生只读 MCP 调用。Desktop PTC 完成 C07 审查，标准模式误调用等待工具。保留首次 Workflow 虚报后台执行的 FAIL，禁止将修正后的单次结果作为整体验收通过。[实测与复现](../../../adapters/platforms/deepseek-harness/test-results.md)
+
+DSH is the primary local environment. Twelve project skills are installed. Headless ran a six-skill review and a native read-only MCP call. Desktop PTC completed C07 while Standard waited unnecessarily. The first false background claim still fails conformance. [Results and commands](../../../adapters/platforms/deepseek-harness/test-results.md)
 
 **R10 · 2026-12-14** 基础部署完成，进入日常运行与持续优化。工作区精简仅完成候选核验。消息关联修复尚未热替换。保留 R9 运行环境。[本轮范围与证据](PRODUCTION-READINESS-2026-12-12.md)
 
@@ -230,6 +236,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-日常使用沿用 R9。需要复核时先运行工作区保护，私有证据见 `${PRIVATE_EVIDENCE_ROOT}/round10/`，脱敏结果见 `${WORKSPACE_ROOT}/runs/CODEX-20261214-R10/`。先看现有证据，不因源码变更重启 Gateway。
+先核对工作区保护与 `PRIVATE_EVIDENCE_ROOT/round11/checked.json`，Desktop PTC 另见 `desktop-ptc/events.json`。脱敏记录位于 `WORKSPACE_ROOT/runs/CODEX-20261214-R11/`。优先用显式技能和最少工具。后台完成需有同一任务的注册、终态与输出。不要为补测重启 Gateway。R10 的微信两段说明已获准迁出并核验。
 
-Use R9 for daily work. Before reviewing evidence run the workspace guard. Round 10 holds private evidence and the SSD run holds the redacted summary. Do not restart Gateway just because source changed.
+Check the workspace guard and private R11 evidence first, including the separate Desktop PTC trace. Use the smallest relevant tool set. Require matching registration, completion and output before claiming background success. Keep Gateway running. The two R10 guidance sections were moved and verified with approval.

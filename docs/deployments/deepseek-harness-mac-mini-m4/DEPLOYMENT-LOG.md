@@ -256,6 +256,16 @@ Base deployment is complete. Routine operation and optimization continue. Worksp
 
 The directory trial used 8,995 input tokens and missed the endpoint. High corrected Off’s arithmetic after failed checks but misstated the evidence scope.
 
+## 2026-12-14 · R11 · FACT / PARTIAL
+
+本地 DSH 恢复为主工作环境。12 项项目技能已导入，Headless 完成 C03–C08 组合复核与原生只读 MCP 调用。Desktop PTC 完成 C07 审查，标准模式误调用等待工具。保留首次 Workflow 虚报后台执行的 FAIL，禁止将修正后的单次结果作为整体验收通过。[实测与复现](../../../adapters/platforms/deepseek-harness/test-results.md)
+
+DSH is the primary local environment. Twelve project skills are installed. Headless ran a six-skill review and a native read-only MCP call. Desktop PTC completed C07 while Standard waited unnecessarily. The first false background claim still fails conformance. [Results and commands](../../../adapters/platforms/deepseek-harness/test-results.md)
+
+微信仅完成已批准的群聊与心跳说明迁出。保留原件，按需 read 回读一致。已安装加载器的七份正文从 15,675 降到 11,465 个 UTF-16 单元，减少 4,210（26.9%）。其余六份不变。该数值只衡量工作区正文，未测推理 Token 降幅或自主按需触发。没有重启 Gateway 或调整权限、绑定和模型。
+
+The two approved WeChat guidance sections were backed up and moved to on-demand reading. Seven loaded bodies fell by 4,210 UTF-16 units (26.9%). The other six files were identical. Readback passed. Token savings and autonomous selection remain unmeasured. Gateway, permissions, binding and model were left in place.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

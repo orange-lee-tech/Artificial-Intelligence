@@ -1,6 +1,8 @@
 # DeepSeek Harness Adapter Profile
 
-状态：DOCUMENTED｜当前安装实测：NOT_TESTED  
+状态：DOCUMENTED｜当前安装实测：[PARTIAL，整体验收 FAIL](test-results.md)
+
+Local integration is partial. Conformance failed.
 项目优先级：第一批
 
 ## 官方机制
@@ -26,7 +28,7 @@ Skill 文件系统 Provider 支持目录形式 <name>/SKILL.md 或平铺 <name>.
 - 当前为 Developer Preview，升级可能造成兼容性破坏。
 - Skill 文件存在不等于 profile 已挂载 Skill Provider/Loader。
 - Workflow、Subagent、Approval 等能力依赖对应插件和配置。
-- 当前用户本机安装与账户权限尚未实测。
+- rc.5 已在本机生产账户验证部分路径。Desktop MCP、Computer Use 及其权限未验收。 / Selected rc.5 paths were verified locally. Desktop MCP and Computer Use permissions remain untested.
 
 ## 官方来源
 - https://github.com/deepseek-ai/deepseek-harness

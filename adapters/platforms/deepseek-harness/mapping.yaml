@@ -1,6 +1,9 @@
 platform: DeepSeek Harness
 status: DOCUMENTED
-account_test: NOT_TESTED
+account_test: PARTIAL
+conformance: FAIL
+runtime_version: 0.2.2-rc.5
+evidence: test-results.md
 preview_status: DEVELOPER_PREVIEW
 sources:
   - https://github.com/deepseek-ai/deepseek-harness
