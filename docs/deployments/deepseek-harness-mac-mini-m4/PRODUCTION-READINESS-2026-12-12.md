@@ -1,5 +1,18 @@
 # PACS 最小可用系统｜Production readiness
 
+## R14 · 2026-12-14 · [授权范围 / Scope](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416)
+
+[DSH 证据](../../../adapters/platforms/deepseek-harness/test-results.md) · [值班卡和自测](../../../adapters/platforms/deepseek-harness/DAILY-USE.md)。Headless 使用独立只读 GitHub MCP 取得固定版本原文。Desktop 未配置该服务。一次事件续接完成，模型仍沿用了错误状态。保持整体一致性 FAIL。微信生产仍为 R9，未切换或重启。
+
+[DSH evidence](../../../adapters/platforms/deepseek-harness/test-results.md) · [Operator card and practice](../../../adapters/platforms/deepseek-harness/DAILY-USE.md). Headless verified a pinned file via read-only GitHub MCP. Desktop lacks this connection. One event resumed the session but the model retained stale claims. Conformance still fails. WeChat stayed on R9.
+
+### 生产与历史方案｜Operations and earlier proposals
+
+- 本机 Gateway 与 Ollama 的用户级服务均处于 running，启动文件存在，配置了 RunAtLoad 和 KeepAlive。Gateway 配置和 R9 插件与私有留档匹配，DSH 预设、技能副本和 MCP 过滤器已复核。未做断电恢复、重启演练或独立灾备验收。 / Both user services were running with startup and keep-alive settings. Local configuration and code checks passed. Restart recovery and off-device recovery remain untested.
+- 维护窗口内先确认无在途任务，保留可恢复的原配置和合法插件。一次只变更一个组件，复查本地模型、owner 和无付费后备。失败恢复对应可信版本，单独复核通道。未获外发批准时停在本机。 / Drain in-flight work and keep trusted rollback material. Change one component per approved window. Check local routing, owner binding and fallback. Roll back on failure. Stop before messaging without approval.
+- 2026-12-14 核对 [PR #2](https://github.com/orange-lee-tech/Artificial-Intelligence/pull/2) 仍 open、未合并。Qwen 4B 与 8K 首选方案已由本机 MiMo 9B、64K 路线替代。保留历史工具包。 / PR #2 stays open and unmerged. Its original model and context targets are superseded on this host.
+- [Issue #3](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/3) 仍 open。[PR #4](https://github.com/orange-lee-tech/Artificial-Intelligence/pull/4) 已含 A1/D1 源码与测试，仍 open、未合并。源码提交供审查与启用预算守卫是两个决定。当前不恢复旧路由或预算插件。 / Issue #3 remains open. PR #4 contains the requested source and tests but remains unmerged. No legacy router or budget plugin was enabled.
+
 ## R13 · W04 · 2026-12-14
 
 [日常指南](../../../adapters/platforms/deepseek-harness/DAILY-USE.md) 分开选择工具与推理档位。Headless 首稿回读成功但给出了错误的禁工具建议。外部反馈后在原会话修正。整体一致性仍为 FAIL。

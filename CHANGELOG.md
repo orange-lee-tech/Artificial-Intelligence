@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Changed
+- [R14](adapters/platforms/deepseek-harness/test-results.md) 核验 Headless GitHub MCP 与一次事件续接，更新平台矩阵与值班指南，保留一致性 FAIL。 / Verify a pinned GitHub read and a scoped resume. Update the platform matrix and operator guide. Conformance still fails.
 - [R13](adapters/platforms/deepseek-harness/DAILY-USE.md) 发布 W04 日常指南，保留初稿事实错误与同会话纠正记录。 / Publish daily mode guidance and document a correction after explicit feedback.
 - [R12](adapters/platforms/deepseek-harness/test-results.md) 增加可选 Desktop 预设，修复 MCP 阻塞读取，记录 W01 交付。 / Add an optional Desktop preset, bound MCP I/O and record W01 results.
 - [R11](adapters/platforms/deepseek-harness/test-results.md) 接入项目技能与 DSH 只读 MCP，记录原生任务证据和失败。 / Integrate project skills and read-only DSH MCP, retaining failed trials.

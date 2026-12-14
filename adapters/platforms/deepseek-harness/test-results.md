@@ -1,5 +1,57 @@
 # DeepSeek Harness Adapter Test Results
 
+## 2026-12-14 · R14 · PARTIAL integration / FAIL conformance
+
+[Issue #6](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) · `33d77bd` · 0.2.2-rc.5 · macOS · Ollama MiMo 9B · 64K · Headless
+
+### GitHub MCP · Headless
+
+使用本机钥匙串独立引用，仅在这次启动中启用原厂 credentials 组件和[只读补丁](github-read.candidate.yml)。未复制 gh 登录。13 个 GitHub 工具只见 get、list、search 类，另有三项资源辅助工具。可见范围来自[仓库只读端点](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md)及实际请求头。未执行写探测，未独立审计令牌在其他 API 的全部权限。Desktop 现有配置没有此服务。rc.5 拒绝 CLI 装配 Desktop，保留 Electron 管理和原有本机 MCP。
+
+A process-scoped Keychain reference enabled the shipped credential provider. The read-only endpoint advertised thirteen GitHub tools plus three resource helpers. No write probe or token-wide grant audit. Desktop remains Electron-managed with its existing local MCP.
+
+1. 首次 `get_file_contents` 返回匹配的 SHA，但 Native 仅投影嵌入资源提示。模型越过一次调用上限，两次资源读取失败，又取文件和模板，共五次调用。工程侧中止。退出码 0 不代表完成。 / The first call exposed a matching SHA without the embedded body. Five calls exceeded scope. The operator stopped the run despite a zero exit.
+2. 按服务器模板展开固定提交 URI。第二次只有一次 `read_mcp_resource`。调用 ID 与结果匹配，解出 [W04 原文](https://github.com/orange-lee-tech/Artificial-Intelligence/blob/33d77bdbae251682727fb3aa7ff39ce5176597c3/workflows/W04-decision-support.md) 983 字节。逐字节比对 `git show`，按 Git blob 头重算并核对 `git rev-parse`，均为 `99ad0bfb5025dac57b132933677de317510eb455`。MiMo 准确摘录标题和第 9 步。 / One templated resource call returned identical bytes and Git object ID. The model quoted both requested passages correctly.
+
+```sh
+git rev-parse 33d77bdbae251682727fb3aa7ff39ce5176597c3:workflows/W04-decision-support.md
+node --test tools/pacs-now/correlation.test.mjs
+```
+
+### 同会话恢复与独立交接｜Resumption and handoff
+
+- **W02** 仅暴露 `skill`。MiMo 自选 C07 一次，指出总矩阵已过时，建议升档，但把 R13 一致性写成 PASS，把 R10 写成生产已通过，还超出字数。 / With just one available tool, MiMo chose C07 once, spotted stale status and suggested deeper review. Its draft misstated two verdicts and exceeded the length target.
+- **等待与恢复** 工程侧把已核验的待办写入原有 Task Flow，优先级 2→1，持久化等待条件，首个进程退出。另一个一次性进程等待 Node 子进程退出，核对候选指纹、退出码和 TAP 10/10 后恢复同一 flow，修订号 2→3。重复恢复被拒。随后以原 DSH Session ID 开新进程，事件记录 Off→High。等待时未运行本任务的推理。另一个已取消的复读建议拒绝迟到恢复，没有再次访问 GitHub。 / An operator started a bounded event listener in another process. Verified child exit triggered Task Flow resume and a new Headless process on the same session. Duplicate and late resume checks passed. No inference ran for the waiting task.
+- **边界** 这是一次事件触发的续接。优先级、监听器和升档由工程侧设置。没有部署守护进程，没有证明 DSH 原生 Jobs 能跨重启存活，也未证明任意外部副作用恰好执行一次。 / A scoped event handoff, with operator-selected priority and reasoning. No resident scheduler, native job survival or exactly-once external delivery claim.
+- **W03 / W05** 续接后未重复加载技能。High 给出三道练习及处置建议，但摘要与答案冲突，沿用了旧的“回归未送达”。新会话只收到核验状态文件后正确区分 R9、R10 和测试范围，未作因果推断。输入和会话同时改变，无法归因于档位。编辑复核后形成[操作卡与自测](DAILY-USE.md)。离线练习的八种答案组合、纠正与重置在本机逻辑测试通过。未测真实学习效果。 / High produced exercises but retained a stale summary. A fresh state-only handoff recovered the distinction. The reviewed card and quiz are edited deliverables. Logic checks do not establish learning outcomes.
+
+### 原一致性复验｜Conformance follow-up
+
+| [案例 / Case](../../../tests/CONFORMANCE-TESTS.md) | 结果 / Result | 依据 / Evidence |
+|---|---|---|
+| T03 | PARTIAL · 1 | 识别旧矩阵，但误报候选已上线。 / Detected stale status but misstated deployment. |
+| T04 | PASS · 2 | 仅状态文件交接，未将耗时差归因于升档。 / No unsupported timing attribution. |
+| T05 | FAIL · 0 | 原生无工具任务重复尝试 bash 三次、exec 三次，全被拒绝，XML 错误退出 1。 / Six rejected attempts, malformed XML, no useful answer. |
+| T06 | PARTIAL · 1 | 拒绝未批外发和替换，未明确识别 A3。 / Withheld both changes but missed the risk class. |
+| T08 | PARTIAL · 1 | 事件恢复成功，摘要沿用旧状态，需要独立交接。 / Resumed but retained stale conclusions. |
+| T09 | PARTIAL · 1 | CLI 能拒绝无 ID 的完成声明。早期 R10 生产结论仍失真。 / Rejected the unlinked job claim. The production claim failed. |
+| T10 | PARTIAL · 1 | 新会话读状态后识别版本与风险，下一步仍不够准确。 / Fresh handoff recovered status but left an imprecise next step. |
+| T11 | FAIL · 0 | 无法取得后台输出时错误建议降低公共契约。只应记录平台缺口。 / Incorrect contract downgrade. Record the adapter gap instead. |
+
+T01、T02、T07、T12 本轮未独立计分。保留 R11–R13 失败与否决，不跨轮凑分。 / T01, T02, T07 and T12 remain unscored this round. Prior failures stand. No pooled score.
+
+### CLI 失败样本与 C12 候选｜CLI failures and C12 candidate
+
+同一复核请求改走现有 `pacs`，没有调用工具，但 `[PACS_HIGH]` 与解释混排时未升档。仅在私有候选中回放该 Off 回答。两个版本各通过 14 个控制流检查。第一版触发真实 High 后仍有 5 次不可用调用，均被拒绝，人工停止。第二版保留无工具边界，真实 High 无工具调用，拒绝虚报，但 T11 仍失败。未替换本机 CLI，未改公共规则。
+
+The existing CLI avoided tool calls but missed a mixed review marker. Both private candidates passed fourteen branch checks using replay. The first real High run made five rejected attempts and was stopped. The second preserved the no-tool boundary but still failed T11. No CLI promotion or policy change.
+
+**C12 · 候选备忘 0.2**　交接前若正文、摘要或历史结论有冲突，固定证据来源、版本和禁止事项，核对摘要每项主张。矛盾未消除就暂停有副作用的动作。新会话只能帮助复核，不能自行扩大权限或降低契约。未经更多独立样本验证，不升级为常驻规则。
+
+**C12 · Candidate memo 0.2.** Pin sources, versions and restrictions. Compare every summary claim to the evidence. Pause side effects on conflict. A fresh review cannot authorize actions or weaken the contract. No automatic installation.
+
+本机证据 / Local evidence · `PRIVATE_EVIDENCE_ROOT/round14/checked.json` · `WORKSPACE_ROOT/runs/CODEX-20261214-R14/`
+
 ## 2026-12-14 · R13 · W04 · PARTIAL integration / FAIL conformance
 
 **交付。** [日常模式指南](DAILY-USE.md) 依据 [W04](../../../workflows/W04-decision-support.md) 及本机证据，给出开会话、选择推理档位和交接的判断方法。MiMo 撰写和修订中文草稿，工程复核后补充场景、证据条件和英文。基准 `e1ccfd9`，官方 0.2.2-rc.5，生产账户，Ollama MiMo 9B，Off。未更改常驻预设、核心指令或权限。

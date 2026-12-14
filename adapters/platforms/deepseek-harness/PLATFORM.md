@@ -44,6 +44,10 @@ Keep the manifest and template in one trusted local directory. Substitute the ab
 
 This Headless profile disables credentials by default. Enable the local provider only for a scoped invocation. Keep the template reference. Never embed a token in a patch or copy the gh login. Light stays independent.
 
+R14 已验证 Headless 单次认证读取。使用独立只读引用和服务器公布的固定提交资源模板，见[取证方法](DAILY-USE.md)。Desktop 尚未装配远程服务。
+
+R14 verified a scoped Headless read using an independent credential and the commit-specific resource template. Desktop has no remote GitHub MCP configuration.
+
 ## 官方来源
 - https://github.com/deepseek-ai/deepseek-harness
 - https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill

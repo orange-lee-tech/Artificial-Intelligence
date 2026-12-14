@@ -2,9 +2,15 @@
 
 **日期 / Date:** 2026-12-12 (UTC+08:00)  
 **阶段 / Phase:** 基础部署完成，日常运行 / Base deployment complete, routine operation.
-**状态 / Status:** R13 W04 partial / conformance failed / Issue #6 open.
+**状态 / Status:** R14 Headless MCP verified / integration partial / conformance failed / Issue #6 open.
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
+
+## R14 · 2026-12-14 · [授权范围 / Scope](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416)
+
+[DSH 证据](../../../adapters/platforms/deepseek-harness/test-results.md) · [值班卡和自测](../../../adapters/platforms/deepseek-harness/DAILY-USE.md)。Headless 使用独立只读 GitHub MCP 取得固定版本原文。Desktop 未配置该服务。一次事件续接完成，模型仍沿用了错误状态。保持整体一致性 FAIL。微信生产仍为 R9，未切换或重启。
+
+[DSH evidence](../../../adapters/platforms/deepseek-harness/test-results.md) · [Operator card and practice](../../../adapters/platforms/deepseek-harness/DAILY-USE.md). Headless verified a pinned file via read-only GitHub MCP. Desktop lacks this connection. One event resumed the session but the model retained stale claims. Conformance still fails. WeChat stayed on R9.
 
 ## R13 · W04 · 2026-12-14
 
@@ -248,6 +254,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先检查工作区保护与 `PRIVATE_EVIDENCE_ROOT/round13/checked.json`。按需选择 PACS Light。严格禁止其他工具的任务应选用已限制工具的 Headless 组合。后台完成仍需同一 ID 的注册、终态和输出。Computer Use 已关闭，微信保持现状。
+先检查工作区保护与 `PRIVATE_EVIDENCE_ROOT/round14/checked.json`。按需选择 PACS Light。严格禁止其他工具的任务应选用已限制工具的 Headless 组合。后台完成仍需同一 ID 的注册、终态和输出。Computer Use 已关闭，微信保持现状。
 
-Check the guard and private R13 evidence. Use the optional light preset for routine work. For tool-restricted reviews, use a Headless composition exposing only the authorized tool. Match background registration, terminal state and output by ID. Computer Use is off. WeChat is unchanged.
+Check the guard and private R14 evidence. Use the optional light preset for routine work. For tool-restricted reviews, use a Headless composition exposing only the authorized tool. Match background registration, terminal state and output by ID. Computer Use is off. WeChat is unchanged.

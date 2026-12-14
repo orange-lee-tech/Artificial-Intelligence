@@ -36,3 +36,50 @@ Start with Off. When a trade-off merits deeper analysis, select High in the mode
 > Goal and allowed paths ___. Done ___, evidence ___. Remaining ___. Waiting for ___, resumed by ___. Preserve an incorrect version before correcting a specific conflict. Stop when both readback and facts agree.
 
 [实测、失败与适用边界 / Evidence and limitations](test-results.md) · [W04](../../../workflows/W04-decision-support.md)
+
+## 值班卡：怎样判断“已完成”｜What counts as done
+
+**先确认运行版本，再对照执行回执和目标。** 适用于本机交接、文件审阅、GitHub 取证和微信维护。只有实际需要对外发送、安装或切换服务时，才进入单独审批步骤。收到用户授权仍要核对收件人、内容和范围。
+
+**Identify the running version, match the receipt and check the goal.** Use this card for handoffs, reviews, repository reads and WeChat maintenance. Before delivery or deployment, check the specific approval, intended audience, content and scope.
+
+| 现象 / Observation | 值班动作 / What to do |
+|---|---|
+| 文件写入、回读都成功 / File matched | 对照原始限制复核正文和摘要。例如禁工具任务不能交给带 bash 的 Light。 / Compare the body and summary with the original constraints. Light still exposes a shell. |
+| GitHub 返回 SHA，模型没看到正文 / SHA only | 从服务器公布的模板构造固定版本 URI。用 `read_mcp_resource` 读取 `repo://OWNER/REPO/sha/COMMIT/contents/PATH`。核对原始字节后再引用。 / Expand the advertised URI, read the resource and compare bytes before quoting. |
+| 后台“完成”只有一句文字 / A completion claim | 缺少同一 ID 的注册、终态或结果时，写“尚未核实”，保留原记录。 / Record an unverified claim until registration, final state and output match the same ID. |
+| 续接摘要与新证据冲突 / Stale summary | 暂停可能造成副作用的动作。只传递来源、版本、已核实结果、限制和下一步，另开无工具会话复核。 / Pause side effects. Review a short verified handoff in a fresh tool-free session. |
+
+### W02 · 微信去重能否上线？｜Is the WeChat change ready?
+
+**截至 2026-12-14，维持 R9。** 在 Mac mini 上比对实际加载路径、文件指纹与仓库快照，独立运行 [消息关联测试](../../../tools/pacs-now/correlation.test.mjs)。生产文件 SHA-256 前 12 位为 `6ff46c11a79a`，R10 候选为 `62046bc08675`。两边内容不同。候选在模拟乱序、重复、过期、身份错配等 10 项测试中全部通过。结果仅覆盖这段消息关联逻辑。未证明微信全链路去重、长任务、附件、重启后防重或真实送达。
+
+**Keep R9 as of 2026-12-14.** The running configuration points to the R9 file. Its hash differs from the repository candidate. Ten simulated correlation cases passed on the candidate. No evidence here covers end-to-end delivery, long tasks, attachments or deduplication across restarts.
+
+尽早切换的理由是候选能区分连续消息，降低错配风险。但它仅在进程内短时保存 ID，且回复端可能没有 ID。若出现相同正文、身份相同且无法唯一关联的并发请求，专用路径会放弃匹配。外部通道仍需实证。获批后在维护窗口保留旧配置和插件，单独切换，使用 owner 私聊核对入站、匹配和送达。若错配或身份检查异常，恢复原配置和插件并复核通道。
+
+The candidate offers better handling of consecutive messages. IDs are held briefly in memory, and ambiguous ID-less replies may be skipped. After separate approval, retain the previous configuration and plugin, change only this component in a maintenance window and verify owner-only receipt, correlation and delivery. Restore the previous pair on any mismatch or identity failure.
+
+### W05 · 五分钟自测｜Five-minute practice
+
+先独立判断下列说法。答错时回到上表找出缺失的证据。三题都能说明依据后，用当天一件真实任务写一行交接。下次遇到同类错误时重做对应题。
+
+Decide before opening each answer. Use the table to identify missing evidence. After three justified answers, write one handoff from real work. Revisit a question when the same mistake recurs.
+
+<details><summary>1. 文件回读相符，可以直接发布吗？ / Does matching readback permit publishing?</summary>
+
+不能。检查建议与原始限制、实际收件人和发布授权。 / Check the advice, recipient and publication approval separately.
+
+</details>
+
+<details><summary>2. Headless 已取得文件，Desktop 也能读取吗？ / Does a Headless read prove Desktop access?</summary>
+
+尚无依据。核对该会话的服务装配和调用回执。 / Check that session’s service registration and receipt.
+
+</details>
+
+<details><summary>3. 离线测试全部通过，能写生产通过吗？ / Do passing offline tests prove production behavior?</summary>
+
+不能。记录被测版本，核对线上指纹，在获批范围内取得实际业务回执。 / Record the tested version, verify the production fingerprint and obtain an authorized live receipt.
+
+</details>
