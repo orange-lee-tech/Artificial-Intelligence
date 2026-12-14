@@ -1,5 +1,7 @@
 # DeepSeek Harness Adapter Profile
 
+> [当前状态 / Current state](../../../CURRENT-STATE.md)：R14 Headless 远端 GitHub MCP 限定通过；Desktop 未配置远端服务。本机无需重复安装 Skills 或 PACS Light。 / Scoped Headless remote MCP verified; Desktop remote MCP unconfigured. No reinstall on the existing host.
+
 状态：DOCUMENTED｜当前安装实测：[PARTIAL，整体验收 FAIL](test-results.md)
 
 Local integration is partial. Conformance failed.

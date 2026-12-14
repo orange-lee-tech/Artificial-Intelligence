@@ -1,5 +1,7 @@
 # 这次用哪种模式？｜Choosing a DSH mode
 
+> [当前状态 / Current state](../../../CURRENT-STATE.md)：R14 High 未能纠正历史错误；先独立复核事实冲突，再传递可信状态。候选 CLI 未替换生产，严格禁工具场景应验证实际工具边界。 / High alone did not correct stale claims. Verify conflicts and hand off validated state. The CLI candidate has not replaced production; verify actual tool boundaries.
+
 Mac mini M4 · DeepSeek Harness 0.2.2-rc.5 · Ollama MiMo 9B · 64K · 2026-12-14
 
 **日常处理文件，先用 PACS Light + Off。** 如果要求严格禁止工具，先排除所有带工具的预设。只给已获准的材料，用本机 `pacs` 默认无工具问答入口。极简和 Light 都能执行命令。
