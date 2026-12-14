@@ -23,8 +23,10 @@ now+=16000;assert(!(await turn()).handled)
 assert.equal(count,0)
 assert.notEqual(prior,expected)
 responses=[()=>before,()=>[],()=>[{name:'bad\nDATA'}],()=>{throw Error()},()=>[{name:'a'},{name:'b'}]]
+let serial=1
 for (const text of [expected,'当前没有已加载的模型。','未核实。','未核实。','a\nb']){
- entry();const answer=await turn();assert(answer.handled);assert.equal(answer.reply.text,text);assert(!(await turn()).handled)
+ const messageId=String(++serial)
+ entry({messageId},{messageId});const answer=await turn({messageId});assert(answer.handled);assert.equal(answer.reply.text,text);assert(!(await turn()).handled)
 }
 const gate=(params,agentId='weixin-personal')=>hooks.before_tool_call({toolName:'exec',params},{agentId})
 for(const p of [null,{},[],{command:1},{command:' '},{cmd:'uname'}])assert.equal(gate(p)?.block,true)

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Changed
+- [R10](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md) 转入日常运行，修复消息关联并记录按需加载与升档边界。 / Move to routine operation, fix message correlation and record limits of deferred schemas and escalation.
 - [R9](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md) 记录微信实收、状态误判、极简 Desktop 和任务恢复。 / Document live WeChat output, a status error, Minimal and task resumption.
 - [R8 续验](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md) 记录 Desktop 实发、只读 MCP、限工具编辑及 Off 计算偏差。 / Record a live Desktop turn, scoped MCP, file editing and an Off arithmetic failure.
 - [R8](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md) 修复异常命令体，记录微信实发及 DSH 正式安装、范围偏差与未验项。 / Guard command bodies and record live delivery, installation, scope failure and open checks.

@@ -1,10 +1,14 @@
 # PACS 本机施工交接｜Codex Local Engineering Handoff
 
 **日期 / Date:** 2026-12-12 (UTC+08:00)  
-**阶段 / Phase:** M0 (SSD migration), P8-I (integrity), P8-R (reliability), P9 (production acceptance)  
-**状态 / Status:** M0 PUBLIC VERIFIED / I0 PARTIAL / I1 PARTIAL / R3 PARTIAL / PRODUCTION PARTIAL.  
+**阶段 / Phase:** 基础部署完成，日常运行 / Base deployment complete, routine operation.
+**状态 / Status:** R9 stable / advanced acceptance partial / Issue #6 open.
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
+
+**R10 · 2026-12-14** 基础部署完成，进入日常运行与持续优化。工作区精简仅完成候选核验。消息关联修复尚未热替换。保留 R9 运行环境。[本轮范围与证据](PRODUCTION-READINESS-2026-12-12.md)
+
+Base deployment is complete. Routine operation and optimization continue. Workspace reduction was checked in memory. The message correlation fix remains in source only. R9 stays live. [Scope and evidence](PRODUCTION-READINESS-2026-12-12.md)
 
 **2026-12-14** [R9 实测与用法](PRODUCTION-READINESS-2026-12-12.md)。微信硬件架构原样实收。保留已安装与运行中混淆的失败记录。Desktop 日常问答可选极简，标准保留。原绑定私聊已实收运行模型空列表，未触发推理。
 
@@ -226,6 +230,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先运行工作区保护。在内置私有证据目录 round9 运行 `/usr/bin/python3 -B review.py`。外置脱敏记录见 `${WORKSPACE_ROOT}/runs/CODEX-20261214-R9/`。保留 round8 及更早证据。区分绑定私聊实收、同一 Agent 的独立无投递测试和命令行测试。禁止用已安装列表证明实时加载状态。
+日常使用沿用 R9。需要复核时先运行工作区保护，私有证据见 `${PRIVATE_EVIDENCE_ROOT}/round10/`，脱敏结果见 `${WORKSPACE_ROOT}/runs/CODEX-20261214-R10/`。先看现有证据，不因源码变更重启 Gateway。
 
-Run the workspace guard and the private round9 review script. Preserve R8 and earlier evidence. Distinguish owner receipts, no-delivery agent trials and CLI tests. Installed inventory cannot verify live model state.
+Use R9 for daily work. Before reviewing evidence run the workspace guard. Round 10 holds private evidence and the SSD run holds the redacted summary. Do not restart Gateway just because source changed.

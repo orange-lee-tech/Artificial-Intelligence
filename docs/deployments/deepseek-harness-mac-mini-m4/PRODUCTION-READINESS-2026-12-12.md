@@ -1,5 +1,41 @@
 # PACS 最小可用系统｜Production readiness
 
+## R10 · 基础部署完成，转入日常运行｜Base deployment complete, routine operations · 2026-12-14
+
+稳定基准为 [R9](https://github.com/orange-lee-tech/Artificial-Intelligence/commit/3dbf0eb49e2555502bfeb4918c28bddc88378a8f)。[Issue #6](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6) 持续跟踪效果。保留本地 MiMo 9B、64K、现有 owner 认证和无自动付费回退策略。本轮未重启服务、修改 Gateway 配置、增设账户或安装模型。历史失败仍有效。
+
+The R9 deployment is the operating baseline. Issue #6 tracks improvements. Local MiMo 9B, 64K, owner authentication and the no-paid-fallback policy remain in place. No restart, Gateway configuration edit, new account or model install. Earlier failures remain on record.
+
+**工作区按需读取候选。** 微信专用 AGENTS.md 中群聊和心跳两段与本机原厂模板一致。将两段原文放入按需文件，在原处保留触发、隐私、外发与读取失败规则。候选仅在内存中交给本机注入器。七份正文合计由 15,675 降为 11,465 个 UTF-16 单元，另六份不变，补充文件未自动注入。原文件可逐字重建。未获生产写入确认，不计为线上节省。
+
+**Workspace candidate.** Two stock sections on group chat and heartbeats were extracted for on-demand reading. Their replacements retain triggers, privacy, outbound limits and failure handling. In-memory projection through the installed loader reduced seven file bodies from 15,675 to 11,465 UTF-16 units. Six other files stayed identical. The supplement was not auto-injected and the original was reconstructed byte for byte. No live savings claimed pending approval.
+
+**按需工具。** 在既有微信 Agent 的一次本机无投递调用中，仅为该进程启用 `tools.toolSearch.mode=directory`。真实提交的目录逐项包含原有 20 个工具名，直接暴露 search、describe、call 三项控制工具，参数定义共 513 字符。输入 8,995 tokens，耗时 47.533 秒。模型解释了安装与加载的区别，但没有给出实时接口 `/api/ps`，质量部分通过。此时工作区仍为原版。未将单次调用等同于微信端实收或所有工具可执行。接口开关作用于整个配置，未在 Gateway 全局启用。
+
+**Deferred tools.** A single local non-delivery invocation of the existing WeChat agent enabled directory mode only for that process. Its submitted catalog listed all 20 historical tool names. Three visible controls used 513 schema characters. The request used 8,995 input tokens and took 47.533 seconds with the original workspace. It explained installed versus loaded but omitted the live endpoint. This confirms catalog visibility, not execution of every tool or WeChat delivery. The configuration-wide switch remains off on the Gateway.
+
+**同口径复算。** 本机原生目录回放用 19 项现场定义及 1 项历史 image 定义。独立构造时未装配 image，早期纯轨迹回放还缩短了 cron 定义。以下使用可复核的混合清单，合计 23,277 字符，其中 cron 为 8,705。目录开销 3,460 字符。此处不与历史运行报告的 19,310 字符相减。普通问题能按需取得 cron 定义，exec 问句也会误带 cron。未启用默认可能过滤 cron 和 message 的 localModelLean，未用整批跳过说明的方式压缩。
+
+**Comparable estimates.** The native catalog replay used 19 locally constructed definitions plus one recorded image schema missing from the standalone builder. An earlier trace-only replay abbreviated cron. The mixed set totals 23,277 characters including 8,705 for cron. Its directory adds 3,460. The historical report of 19,310 uses a different basis. Deferred cron description succeeded. An exec question also pulled in cron unnecessarily. Neither localModelLean nor blanket file skipping was enabled.
+
+| 任务 / Task | 定义 / Schemas | 含目录 / With catalog | 节省字符 / Saved characters |
+|---|---:|---:|---:|
+| 问答 / Plain | 513 | 3,973 | 19,304 |
+| 系统查询 / Exec | 11,575 | 15,035 | 8,242 |
+| 定时查询 / Schedule | 11,892 | 15,352 | 7,925 |
+
+**消息关联修复仅在仓库。** 原单槽会被后续消息覆盖。修复前首组 7 项复现中 5 项失败。按已核验绑定保存最多 64 个消息 ID，15 秒窗口内先标记消费再读，重复投递不延长窗口。回复侧有 ID 时必须一致。本机版本的普通回复钩子没有传 ID，仅接受身份、会话、正文匹配且无歧义的记录，迟到重复也不能消耗同文新消息。歧义时交回原处理路径，不能保证原模型一定给出正确答案。10 项关联测试和既有本地证明测试通过。运行中的 R9 插件未替换，尚未验证修复版微信并发收发。
+
+**Repository-only correlation fix.** Five of seven initial cases failed against the old single slot. Track at most 64 pinned message IDs for 15 seconds, consume before awaiting a read, and never renew on duplicates. Supplied reply IDs must agree. The installed ordinary reply path omits that ID, so require a unique identity, session and body match. Ambiguity passes to the existing path, whose model may still err. Ten correlation tests and the existing local proof suite passed. The live R9 plugin remains unchanged. Concurrent WeChat delivery with the patch is untested.
+
+**真实决策任务。** 首次 Off 漏加目录。Python 独立复算后，本机 `~/.local/bin/pacs` 增加可选 `--require TEXT` 必含字串检查。无工具模式缺项最多升档一次，不自动重放有副作用的操作。实测 Off → High 由校验器触发，未观察到模型主动请求升档。High 回答三组数字均对，但误报基准不含 image，故采用独立复算结果。字串命中不能证明语义正确。精确计算优先 Python，现场状态优先本机 CLI，文件任务用 DSH，路由统计用现有只读 MCP。模型建议不授予权限。
+
+**Real decision task.** Off omitted the catalog. Independent Python calculations supplied optional required substrings for the local CLI. A missing check triggered one no-tool High pass. No model-initiated escalation was observed. High got all three numeric pairs right but misstated the image scope. Use independent calculations for the decision. Substrings cannot certify semantics. Prefer Python for arithmetic, CLI for current state, DSH for file work and scoped MCP for route counts. A recommendation grants no permissions.
+
+**Task Flow。** 同一任务的优先级从 2 调到 1，短备忘记录了错误与复核方法。等待目录证据后由操作者确认条件并恢复。等待状态不调用模型。未部署自动唤醒或后台执行器。后续按真实工作需要继续。
+
+**Task Flow.** Priority changed from 2 to 1. A short note preserved the error and checking method. The operator confirmed the catalog evidence and resumed the persisted task manually. Waiting consumed no model requests. No automatic waker or background executor was deployed.
+
 ## R9 · 日常使用与证据回读｜Daily use and verification · 2026-12-14
 
 **微信原样输出已实收。** 绑定用户自然语言查询硬件架构。两次本机 MiMo 请求之间只有一次 `exec`，`command` 为 `uname -m`，退出码 0。调用 ID 与结果匹配，工具文本、最终回复和用户确认均为 `arm64`。本例无空参数。后台入站和发送记录相符。保留原绑定、身份校验和 `/pacsnow`。

@@ -5,7 +5,13 @@
 **平台｜Platform:** macOS / Apple Silicon (M4)  
 **最新更新｜Last updated** 2026-12-14
 
-**当前架构｜Current architecture** DSH rc.5 + OpenClaw → local MiMo via Ollama. PARTIAL.
+**当前架构｜Current architecture** DSH rc.5 + OpenClaw → local MiMo via Ollama. Base deployment complete. Advanced capabilities partial.
+
+## R10 · 2026-12-14
+
+基础部署完成，进入日常运行与持续优化。工作区精简仅完成候选核验。消息关联修复尚未热替换。保留 R9 运行环境。[本轮范围与证据](PRODUCTION-READINESS-2026-12-12.md)
+
+Base deployment is complete. Routine operation and optimization continue. Workspace reduction was checked in memory. The message correlation fix remains in source only. R9 stays live. [Scope and evidence](PRODUCTION-READINESS-2026-12-12.md)
 
 ## R9 · 2026-12-14
 

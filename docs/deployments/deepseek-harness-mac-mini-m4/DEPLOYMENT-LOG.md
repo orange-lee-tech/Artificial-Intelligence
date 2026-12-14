@@ -246,6 +246,16 @@ Round 5 verified a foreground standard-user login. The read-only Desktop showed 
 
 The verifier initially missed a bounded curl timeout. The same candidate trace was rechecked. The first deployed note still produced an inventory query and was rolled back with hash verification. Task Flow resumed on manual confirmation using existing local state. No service was added.
 
+## 2026-12-14 · R10 · FACT / PARTIAL
+
+基础部署完成，进入日常运行与持续优化。工作区精简仅完成候选核验。消息关联修复尚未热替换。保留 R9 运行环境。[本轮范围与证据](PRODUCTION-READINESS-2026-12-12.md)
+
+Base deployment is complete. Routine operation and optimization continue. Workspace reduction was checked in memory. The message correlation fix remains in source only. R9 stays live. [Scope and evidence](PRODUCTION-READINESS-2026-12-12.md)
+
+目录单次调用 8,995 输入 tokens，漏报接口。Off 漏算目录，校验触发 High 修正了数字，范围说明仍有偏差。
+
+The directory trial used 8,995 input tokens and missed the endpoint. High corrected Off’s arithmetic after failed checks but misstated the evidence scope.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

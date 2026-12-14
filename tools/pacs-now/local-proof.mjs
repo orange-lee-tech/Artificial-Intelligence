@@ -33,26 +33,45 @@ export function snapshot() {
 }
 export function installProof(api, pin, read=snapshot, now=Date.now) {
   if (!/^[0-9a-f]{64}$/.test(pin)) throw Error('Missing private owner binding')
-  let pending
+  // Retain consumed IDs only for the original 15 s window. Never refresh on replay.
+  const pending=new Map()
+  function prune(t) {
+    for (const [id,item] of pending)
+      if (t<item.at || t-item.at>15000) pending.delete(id)
+  }
   api.on('message_received',(e,c)=>{
     if (c.channelId!==channel || !clean(c.sessionKey) || !c.sessionKey.includes(':direct:') ||
         !clean(c.accountId) || !clean(e.from) || c.conversationId!==e.from ||
         digest([c.accountId,e.from,c.sessionKey])!==pin) return
-    pending=undefined
     if (!clean(c.messageId) || e.messageId!==c.messageId || e.sessionKey!==c.sessionKey ||
         (e.senderId && e.senderId!==e.from) || (c.senderId && c.senderId!==e.from) ||
         e.threadId!=null || e.replyToId!=null || e.replyToBody!=null || e.metadata?.mediaPath) return
     const kind=mode(e.content)
-    if (kind) pending={kind,at:now(),session:c.sessionKey,owner:e.from,hash:digest(e.content.trim())}
+    if (!kind || c.messageId.length>256) return
+    const at=now()
+    prune(at)
+    if (pending.has(c.messageId) || pending.size>=64) return
+    const id=c.messageId
+    const item={kind,at,session:c.sessionKey,owner:e.from,account:c.accountId,hash:digest(e.content.trim())}
+    pending.set(id,item)
+    setTimeout(()=>{ if (pending.get(id)===item) pending.delete(id) },15001).unref()
   })
   api.on('before_agent_reply',async(e,c)=>{
-    const item=pending
-    if (!item || c.channel!==channel || c.trigger!=='user' || c.sessionKey!==item.session ||
-        !clean(e.cleanedBody) || digest(e.cleanedBody.trim())!==item.hash ||
-        ![item.owner,item.owner.toLowerCase()].includes(c.channelId) ||
-        (c.senderId && c.senderId!==item.owner)) return skip
-    pending=undefined
-    if (now()<item.at || now()-item.at>15000) return skip
+    if (!pending.size || c.channel!==channel || c.trigger!=='user' || !clean(e.cleanedBody)) return skip
+    prune(now())
+    const ids=[c.messageId,e.messageId].filter(id=>id!==undefined)
+    if (ids.some(id=>!clean(id) || id!==ids[0])) return skip
+    const hash=digest(e.cleanedBody.trim())
+    const matches=item=>item && item.session===c.sessionKey && item.hash===hash &&
+      [item.owner,item.owner.toLowerCase()].includes(c.channelId) &&
+      (c.senderId===undefined || c.senderId===item.owner) &&
+      (c.accountId===undefined || c.accountId===item.account)
+    // Some OpenClaw versions omit the reply-side ID. Never guess between two matches.
+    const candidates=ids.length ? [pending.get(ids[0])] : [...pending.values()]
+    const hits=candidates.filter(matches)
+    if (hits.length!==1 || hits[0].used) return skip
+    const [item]=hits
+    item.used=true
     let text='未核实。', ok=false
     try {
       const rows=await read()
