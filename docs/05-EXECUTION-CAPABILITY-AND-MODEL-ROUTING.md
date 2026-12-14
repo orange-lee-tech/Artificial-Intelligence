@@ -1,6 +1,10 @@
 # PACS 执行能力与模型职责路由设计
 # PACS Execution Capability and Model Responsibility Routing Design
 
+> **原始设计基线：云端主导/委派是历史设计路径；当前本机本地优先、无自动付费回退。共同能力契约仍有效。** [现行状态 / Current state](../CURRENT-STATE.md).
+>
+> Original architecture: cloud delegation remains a design option. The current host is local-first with no automatic paid fallback. Common capability contracts remain valid.
+
 **版本 / Version:** 0.1.0  
 **状态 / Status:** DESIGN — NOT DEPLOYED / 设计中 — 尚未部署  
 **适用范围 / Scope:** PACS 核心架构与 Mac mini M4 上的 DeepSeek Harness 协同运行环境  

@@ -1,6 +1,10 @@
 # Phase 2｜云端消费守卫、任务调度与微信通信
 # Phase 2 | Cloud Spend Guard, Task Scheduling, and WeChat Communications
 
+> **历史规格：预算守卫暂缓，微信已有部分生产交付；预算数字不是已实施硬锁，也不是当前付费授权。** [现行状态 / Current state](../../../CURRENT-STATE.md).
+>
+> Historical spec: spend guard is deferred; WeChat is partially operational. Budget numbers are neither enforced caps nor current payment authorization.
+
 **状态 / Status:** SPECIFIED — NOT DEPLOYED / 规格已确定 — 尚未部署  
 **更新 / Updated:** 2026-11-17  
 **适用范围 / Scope:** DeepSeek Harness on Mac mini, PACS capabilities and adapters

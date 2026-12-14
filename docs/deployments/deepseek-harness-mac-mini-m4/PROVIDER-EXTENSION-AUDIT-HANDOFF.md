@@ -1,6 +1,10 @@
 # DSH Provider Extension & Pre-Cloud Routing Audit
 # DeepSeek Harness Provider 扩展与云端前路由专项审计指令
 
+> **历史 rc.3 审计指令：当前 rc.5 已采用原生 Provider，不作为待执行任务。** [现行状态 / Current state](../../../CURRENT-STATE.md).
+>
+> Historical rc.3 audit: rc.5 uses a native provider. Do not rerun this as an active task.
+
 **Status:** AUDIT TASK — READ-ONLY / 审计任务 — 只读  
 **Target:** DeepSeek Harness Desktop 0.2.2-rc.3 on the Mac mini M4  
 **Related specification:** [Model Adapter & Adaptive Router](MODEL-ADAPTER-AND-ADAPTIVE-ROUTER-SPEC.md)

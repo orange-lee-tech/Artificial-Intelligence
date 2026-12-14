@@ -1,5 +1,9 @@
 # 部署与验证日志｜Deployment and Verification Log
 
+> **历史日志：不作为现行安装指令。** [现行状态 / Current state](../../../CURRENT-STATE.md).
+>
+> Historical deployment log, not active installation instructions.
+
 **设备代号｜Device:** Mac mini M4 (AI controller)  
 **日志起始｜Log started:** 2026-11-14  
 **约定｜Convention:** FACT / USER_REPORTED / INFERENCE / PROPOSAL / UNKNOWN; NOT_STARTED / PARTIAL / VERIFIED

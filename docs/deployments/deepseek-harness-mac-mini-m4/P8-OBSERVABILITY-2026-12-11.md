@@ -1,5 +1,9 @@
 # P8-O：本地推理稳定性与可观测性｜Local Inference Stability and Observability
 
+> **历史故障与性能观测：保留当时失败，不将旧状态视为当前运行结论。** [现行状态 / Current state](../../../CURRENT-STATE.md).
+>
+> Historical incident and performance evidence; preserve failures without treating old status as current.
+
 **事件日期 / Incident date:** 2026-12-11 (UTC+08:00)  
 **状态 / Status:** PARTIAL — local inference functional; Desktop reliability FAIL in T1; root cause not yet isolated.  
 **范围 / Scope:** Mac mini M4 / 16 GiB, DSH Desktop, Ollama, MiMo; sections 1–9 review earlier evidence. Sections 10–14 record local checks.

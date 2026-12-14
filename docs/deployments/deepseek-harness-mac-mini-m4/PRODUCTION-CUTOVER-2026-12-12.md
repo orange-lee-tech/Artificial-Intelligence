@@ -1,5 +1,9 @@
 # 生产切换集中审批清单｜Production cutover authorization
 
+> **历史审批档案：R8 已完成可信原厂切换；勿重复执行旧切换门槛。服务恢复仍待独立验收。** [现行状态 / Current state](../../../CURRENT-STATE.md).
+>
+> Historical cutover authorization: R8 installed the trusted vendor build. Do not repeat old cutover gates; recovery remains unverified.
+
 **R8 续验 · 2026-12-13**　[实测与用法](PRODUCTION-READINESS-2026-12-12.md)。生产 Desktop 新会话及按需只读 MCP 已通过。文件模式完成限定编辑。保留通用执行范围、输出失真与轻量计算错误记录。
 
 **R8 follow-up**　[Results and usage](PRODUCTION-READINESS-2026-12-12.md). A live Desktop turn, on-demand read-only MCP and scoped editing passed. General scope, reply fidelity and calculation failures remain on record.

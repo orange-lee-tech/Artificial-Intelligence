@@ -1,5 +1,9 @@
 # 第二阶段验收矩阵｜Phase 2 Acceptance Matrix
 
+> **原始测试计划，不是当前验收结果。部分本地及微信路径已实测，消费硬锁未验收；不得据此重置已完成事项。** [现行状态 / Current state](../CURRENT-STATE.md).
+>
+> Original test plan, not current results. Some local and WeChat paths have evidence; spend hard lock remains unverified. Do not reset completed work.
+
 **状态 / Status:** TEST PLAN — NOT EXECUTED / 测试计划 — 尚未执行  
 **适用 / Scope:** Cloud Spend Guard, Model Adapter, Adaptive Router, Task Scheduler, WeChat gateway
 

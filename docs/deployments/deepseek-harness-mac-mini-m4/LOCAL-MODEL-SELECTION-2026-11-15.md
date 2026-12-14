@@ -1,6 +1,10 @@
 # 本地模型运行时与模型选型记录
 # Local Model Runtime and Model Selection Record
 
+> **历史选型，已被替代：Qwen 4B、8K 和云端主模型不是本机现行方案；当前 MiMo 9B、64K、原生直连。** [现行状态 / Current state](../../../CURRENT-STATE.md).
+>
+> Superseded selection: Qwen 4B/8K and cloud-primary are historical; the current host uses native direct MiMo 9B/64K.
+
 **记录日期 / Recorded:** 2026-11-15  
 **版本 / Version:** 0.1.1  
 **状态 / Status:** RECOMMENDED — NOT INSTALLED / 已形成推荐 — 尚未安装  

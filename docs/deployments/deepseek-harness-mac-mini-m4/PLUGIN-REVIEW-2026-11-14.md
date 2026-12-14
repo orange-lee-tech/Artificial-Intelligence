@@ -1,5 +1,9 @@
 # 五款插件与发布渠道评估｜Plugin and Distribution Review
 
+> **历史 rc.3 插件评估：勿按旧批量清单安装；rc.5 原厂能力优先，Computer Use 引导实测后关闭。** [现行状态 / Current state](../../../CURRENT-STATE.md).
+>
+> Historical rc.3 plugin review. Do not install the old batch list; prioritize vendor components. Computer Use passed guided testing and was then disabled.
+
 **核查日期｜Reviewed:** 2026-11-14  
 **Harness 版本｜Target:** Desktop 0.2.2-rc.3  
 **评估性质｜Assessment:** DOCUMENTED / NOT_TESTED — research and source inspection, not installation or operational acceptance.

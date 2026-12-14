@@ -1,11 +1,15 @@
 # PACS Model Adapter & Adaptive Router Specification
 # PACS 模型适配层与自适应路由规格
 
+> **历史目标规格：原生 Ollama Provider 已投入使用；旧 MCP 推理桥及统一云端预算路由并非当前部署，自主认知调度仍部分完成。** [现行状态 / Current state](../../../CURRENT-STATE.md).
+>
+> Historical target spec: native Ollama provider is operational; the old inference bridge and cloud budget router are not deployed as specified. Adaptive orchestration remains partial.
+
 **Version:** 0.1.0  
 **Status:** SPECIFIED — NOT IMPLEMENTED / 规格已确定 — 尚未实现  
 **Updated:** 2026-11-17  
 **Scope:** PACS on DeepSeek Harness Desktop, Mac mini M4  
-**Related:** [Phase 2 workstation specification](PHASE2-CLOUD-WORKSTATION-SPEC.md), [execution and model routing design](../../../05-EXECUTION-CAPABILITY-AND-MODEL-ROUTING.md), [local model selection](LOCAL-MODEL-SELECTION-2026-11-15.md)
+**Related:** [Phase 2 workstation specification](PHASE2-CLOUD-WORKSTATION-SPEC.md), [execution and model routing design](../../05-EXECUTION-CAPABILITY-AND-MODEL-ROUTING.md), [local model selection](LOCAL-MODEL-SELECTION-2026-11-15.md)
 
 > This is an engineering specification, not evidence of installation, runtime integration, or successful routing. Do not infer that a provider extension point is available until the targeted DSH source audit is complete.
 >
