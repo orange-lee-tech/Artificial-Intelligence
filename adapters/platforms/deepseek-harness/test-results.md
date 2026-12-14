@@ -1,5 +1,7 @@
 # DeepSeek Harness Adapter Test Results
 
+> [当前状态与优先事项 / Current state](../../../CURRENT-STATE.md). 本文件保留逐轮证据，禁止跨轮凑分或覆盖失败。 / Per-round evidence; never pool scores or erase failures.
+
 ## 2026-12-14 · R14 · PARTIAL integration / FAIL conformance
 
 [Issue #6](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) · `33d77bd` · 0.2.2-rc.5 · macOS · Ollama MiMo 9B · 64K · Headless

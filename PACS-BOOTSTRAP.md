@@ -1,5 +1,9 @@
 # PACS Bootstrap｜跨平台最小启动入口
 
+> **当前 Mac mini 工程续接：** 先读 [CURRENT-STATE.md](CURRENT-STATE.md) 并核对远端 main，不默认加载历史档案。通用能力迁移仍遵循下列规则。
+>
+> For the current Mac mini project, read current state and check main first; do not load historical logs by default. The general bootstrap below remains unchanged.
+
 版本：0.1.0
 
 本文件不是一篇替代所有能力模块的长提示词，而是任何模型或 Agent Harness 进入 PACS 时的最小启动说明。

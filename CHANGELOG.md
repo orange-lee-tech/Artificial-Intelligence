@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 · R14 handoff consolidation
+
+- 统一 [当前状态入口](CURRENT-STATE.md)，旧交接保留固定历史快照。仅文档整理，无宿主变更或新运行时验收。 / Consolidate current-state entry and retain pinned historical handoff. Documentation only, no host changes or new runtime acceptance.
+
 ## [Unreleased]
 ### Changed
 - [R14](adapters/platforms/deepseek-harness/test-results.md) 核验 Headless GitHub MCP 与一次事件续接，更新平台矩阵与值班指南，保留一致性 FAIL。 / Verify a pinned GitHub read and a scoped resume. Update the platform matrix and operator guide. Conformance still fails.

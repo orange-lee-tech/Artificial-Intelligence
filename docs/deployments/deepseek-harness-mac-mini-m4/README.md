@@ -1,6 +1,8 @@
 # DeepSeek Harness on Mac mini M4｜部署档案
 # DeepSeek Harness on Mac mini M4 | Deployment Dossier
 
+> **部署档案：** 历史按日期保留。新会话先读 [当前状态](../../../CURRENT-STATE.md)，勿将旧门槛视为现行任务。 / Chronological dossier; start with current state, not historical gates.
+
 **记录日期｜Recorded:** 2026-11-14  
 **平台｜Platform:** macOS / Apple Silicon (M4)  
 **最新更新｜Last updated** 2026-12-14

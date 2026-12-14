@@ -1,6 +1,12 @@
 # PACS｜个人 AI 能力系统
 # PACS | Personal AI Capability System
 
+## 当前工作入口｜Start here
+
+[**CURRENT-STATE.md — 当前状态与新会话交接**](CURRENT-STATE.md)：R14 基础部署完成，DSH 接入 PARTIAL，整体一致性 FAIL。先读此页，旧部署记录不作为现行施工指令。
+
+[**Current state and handoff**](CURRENT-STATE.md): R14 base deployment complete, DSH integration PARTIAL, conformance FAIL. Start here; earlier deployment records are historical evidence.
+
 **PACS（Personal AI Capability System）是一套模型无关、平台无关、可迁移、可组合、可验证的个人 AI 能力资产体系。**
 **PACS (Personal AI Capability System) is a model- and platform-agnostic collection of portable, composable, and verifiable AI capabilities.**
 

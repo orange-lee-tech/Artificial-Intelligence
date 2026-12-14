@@ -1,5 +1,7 @@
 # PACS 最小可用系统｜Production readiness
 
+> **逐轮证据：** 旧 HOLD 与候选状态属于当时各轮。现行状态见 [CURRENT-STATE.md](../../../CURRENT-STATE.md)。 / Per-round production evidence; old holds and candidate labels apply to their dated rounds.
+
 ## R14 · 2026-12-14 · [授权范围 / Scope](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416)
 
 [DSH 证据](../../../adapters/platforms/deepseek-harness/test-results.md) · [值班卡和自测](../../../adapters/platforms/deepseek-harness/DAILY-USE.md)。Headless 使用独立只读 GitHub MCP 取得固定版本原文。Desktop 未配置该服务。一次事件续接完成，模型仍沿用了错误状态。保持整体一致性 FAIL。微信生产仍为 R9，未切换或重启。
