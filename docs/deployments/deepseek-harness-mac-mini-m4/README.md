@@ -3,11 +3,17 @@
 
 **记录日期｜Recorded:** 2026-11-14  
 **平台｜Platform:** macOS / Apple Silicon (M4)  
-**最新更新｜Last updated** 2026-12-13
+**最新更新｜Last updated** 2026-12-14
 
 **当前架构｜Current architecture** DSH rc.5 + OpenClaw → local MiMo via Ollama. PARTIAL.
 
-## 当前状态（2026-12-13）｜Current status
+## R9 · 2026-12-14
+
+[R9 实测与用法](PRODUCTION-READINESS-2026-12-12.md)。微信硬件架构原样实收。保留已安装与运行中混淆的失败记录。Desktop 日常问答可选极简，标准保留。原绑定私聊已实收运行模型空列表，未触发推理。
+
+[R9 usage and evidence](PRODUCTION-READINESS-2026-12-12.md). The owner confirmed exact architecture output. The installed-versus-running error is preserved. Minimal is optional for ordinary Desktop questions. Standard remains available. The owner received the empty running-model result without local inference.
+
+## R8 状态（2026-12-13）｜R8 status
 
 **R8 续验 · 2026-12-13**　[实测与用法](PRODUCTION-READINESS-2026-12-12.md)。生产 Desktop 新会话及按需只读 MCP 已通过。文件模式完成限定编辑。保留通用执行范围、输出失真与轻量计算错误记录。
 

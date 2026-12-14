@@ -1,3 +1,4 @@
+import { installProof } from './local-proof.mjs'
 import { createHash, randomUUID } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
@@ -88,6 +89,7 @@ export default {
   register(api) {
     const pin = api.pluginConfig?.bindingSha256
     if (!/^[0-9a-f]{64}$/.test(pin ?? '')) throw new Error('Private owner binding required')
+    if (api.config?.plugins?.entries?.['pacs-now']?.hooks?.allowConversationAccess === true) installProof(api, pin)
     api.registerCommand(statusCommand(pin, event => api.logger.info(JSON.stringify(event))))
     if (api.pluginConfig.enableClock === true)
       api.registerTool(ctx => clockFor(ctx, pin), { name: 'mac_clock', optional: true })

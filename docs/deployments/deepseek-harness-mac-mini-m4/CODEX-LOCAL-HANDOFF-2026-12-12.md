@@ -6,6 +6,10 @@
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
 
+**2026-12-14** [R9 实测与用法](PRODUCTION-READINESS-2026-12-12.md)。微信硬件架构原样实收。保留已安装与运行中混淆的失败记录。Desktop 日常问答可选极简，标准保留。原绑定私聊已实收运行模型空列表，未触发推理。
+
+[R9 usage and evidence](PRODUCTION-READINESS-2026-12-12.md). The owner confirmed exact architecture output. The installed-versus-running error is preserved. Minimal is optional for ordinary Desktop questions. Standard remains available. The owner received the empty running-model result without local inference.
+
 **R8 续验 · 2026-12-13**　[实测与用法](PRODUCTION-READINESS-2026-12-12.md)。生产 Desktop 新会话及按需只读 MCP 已通过。文件模式完成限定编辑。保留通用执行范围、输出失真与轻量计算错误记录。
 
 **R8 follow-up**　[Results and usage](PRODUCTION-READINESS-2026-12-12.md). A live Desktop turn, on-demand read-only MCP and scoped editing passed. General scope, reply fidelity and calculation failures remain on record.
@@ -222,6 +226,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先运行工作区保护。在 `${PRIVATE_EVIDENCE_ROOT}/round8/` 运行 `/usr/bin/python3 -B review_resume.py` 核对结果。外置脱敏记录见 `${WORKSPACE_ROOT}/runs/CODEX-20261213-R8/resumed/`。保留原切换证据。优先修复通用执行的范围和回传，避免重复安装、重启和已通过的基础验证。
+先运行工作区保护。在内置私有证据目录 round9 运行 `/usr/bin/python3 -B review.py`。外置脱敏记录见 `${WORKSPACE_ROOT}/runs/CODEX-20261214-R9/`。保留 round8 及更早证据。区分绑定私聊实收、同一 Agent 的独立无投递测试和命令行测试。禁止用已安装列表证明实时加载状态。
 
-Run the guard and check saved results in the private round 8 directory. Preserve original evidence. Prioritize general tool scope and output fidelity. Do not repeat installation or earlier accepted trials.
+Run the workspace guard and the private round9 review script. Preserve R8 and earlier evidence. Distinguish owner receipts, no-delivery agent trials and CLI tests. Installed inventory cannot verify live model state.

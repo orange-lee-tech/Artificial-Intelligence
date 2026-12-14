@@ -1,5 +1,54 @@
 # PACS 最小可用系统｜Production readiness
 
+## R9 · 日常使用与证据回读｜Daily use and verification · 2026-12-14
+
+**微信原样输出已实收。** 绑定用户自然语言查询硬件架构。两次本机 MiMo 请求之间只有一次 `exec`，`command` 为 `uname -m`，退出码 0。调用 ID 与结果匹配，工具文本、最终回复和用户确认均为 `arm64`。本例无空参数。后台入站和发送记录相符。保留原绑定、身份校验和 `/pacsnow`。
+
+**WeChat delivery confirmed.** A natural-language query produced one linked `exec` call between two local MiMo requests. The nonempty command `uname -m` exited 0. The tool text, final answer and owner receipt matched exactly. Inbound and sent records matched. Binding, authentication and `/pacsnow` stayed in place.
+
+**用时。** 从用户消息记录到最终答案 92.723 s，调用前 91.682 s，命令 0.185 s，结果记录至答案 0.747 s。首轮输入 17,433 tokens。运行报告记录系统提示 32,127 字符，其中工作区 16,145 字符。20 项工具定义 19,310 字符，其中 cron 8,705 字符。优先检查调用前开销。字符与 token 不等价，未把全部等待归因给提示处理。
+
+**Timing.** The transcript spans 92.723 s, including 91.682 s before the call, 0.185 s in the command and 0.747 s from result to answer. First input was 17,433 tokens. The system prompt had 32,127 characters including 16,145 from workspace files. The 20 tool schemas had 19,310 characters including 8,705 for cron. Investigate the pre-call interval first. Character counts are not token counts. The breakdown does not isolate prefill.
+
+**证据边界。** 另一条真实查询的两个命令均成功，但把 `/api/tags` 返回的两项安装记录说成两个模型均已加载。该结论缺乏依据。随后 `/api/ps` 只见 MiMo，无法据此重建此前瞬间的状态。另一次不外发的独立会话中，微信 Agent 自选 `sysctl -n hw.memsize`，工具回读和独立计算均确认 17,179,869,184 字节即 16 GiB。该测试期间原会话有独立入站，已分开核对。
+
+**Evidence limits.** Two successful commands in another live turn led to an unsupported claim that both installed models were loaded. A later running-model snapshot showed only MiMo. It cannot reconstruct the earlier instant. In a separate no-delivery session the same agent selected `sysctl -n hw.memsize` and correctly explained 17,179,869,184 bytes as 16 GiB. A concurrent owner turn was reviewed separately.
+
+**经单独授权的微信指引。** 候选放在消息中时，用一次本机查询返回了准确名称。生产第一版追加到专属 TOOLS.md 后，新会话注入量从 910 增至 1,113 字符，但仍然使用安装清单和系统进程，误报两项。已立即回滚并校验原哈希。该次 17,180 个输入 tokens 的输入评估约 108 s。第二版将运行状态证据要求放在文件开头，注入 1,106 字符。独立会话一次调用 /api/ps，逐字返回正确模型名。然而原私聊实发时，18,892 个输入 tokens，100.814 s，一次模型请求，零工具执行，用户实收两行，仍有错误。两个版本均已恢复到原文件哈希。
+
+**Authorized WeChat guidance.** Including the candidate in the prompt produced the exact name. The first append raised the injected TOOLS.md size from 910 to 1,113 characters, but the agent used inventory and process output and listed both models. The original hash was restored. Evaluating 17,180 input tokens took about 108 s. The second version put the evidence rule first, with 1,106 characters injected. A separate session called /api/ps once and returned the exact name. In the original direct conversation the agent used 18,892 input tokens and 100.814 s for one request without tools. The user received two unverified names. Both revisions were rolled back to the original hash.
+
+**运行时修正。** 经单独批准，将现有 pacs-now 切换到 0.2.0。Gateway 自动正常重启一次。保留旧插件和私有配置备份，未动 Ollama、模型、绑定或权限预设。OpenClaw 的 allowConversationAccess 赋予插件较宽的会话可见范围，allowPromptInjection 关闭。代码在入站时验证绑定摘要与直接会话，仅短暂关联符合条件的请求。只处理明确的当前模型列表问句，请求地址固定为本机 /api/ps，不从消息构造命令。输出模型名、无加载或未核实。其余任务由原 Agent 处理。微信 Agent 的 exec 缺少非空 command 时拒绝执行，不自动猜补。插件日志不含正文。四组测试通过，空参数拦截有六项模拟反例。
+
+**Runtime change.** With separate approval the existing pacs-now plugin moved to 0.2.0. Gateway restarted once automatically. Original plugin and private configuration were retained. Ollama, model files, binding and permission presets stayed unchanged. OpenClaw grants broad hook visibility through allowConversationAccess. Prompt injection is disabled. The inbound handler verifies the pinned direct binding and briefly correlates matching requests. Explicit running-list questions use a fixed loopback /api/ps read. User text never becomes a command. Other tasks follow the existing agent path. Empty exec commands on the WeChat agent are blocked without inventing missing arguments. Plugin diagnostics omit message bodies. Four test groups passed, including six simulated malformed calls.
+
+**原微信再次实收。** 10:01:29 本机 GET /api/ps 返回 200，插件记录 120 ms，通道随后确认发送。用户收到“当前没有已加载的模型。”相邻只读快照为空，观测窗口没有 Ollama 推理 POST。会话元数据有更新，但没有新推理用量或对应会话正文记录。插件耗时不等于端到端延迟。非空列表通过历史样本回放，尚无新版非空实收。其他自然语言任务仍需独立核实工具证据。
+
+**Live owner receipt.** The loopback GET returned 200 at 10:01:29. The plugin recorded 120 ms, the channel confirmed sending and the owner received the empty-state text. Adjacent snapshots were empty. There were no Ollama inference POSTs in the window. Session metadata changed without new model usage or a corresponding transcript. Hook time is not end-to-end latency. Nonempty lists passed replay only. Other natural-language tasks still require independent evidence.
+
+**Desktop。** 新建会话 → 标准模式下拉 → 极简模式 → MiMo 9B / Off。用上述实测耗时写运维结论，正确指出 98.9% 花在调用前。真实单轮 10.328 s，缓存命中 0%，输入 708、输出 74 tokens，零调用。极简仍有 bash、load_workspace_dependencies、read_image、working_directory。此会话没有注入 agent-instructions 和 skill-catalog，不能假定继承 V2b。结构化文件操作可选标准模式。保留原默认配置。
+
+**Desktop.** In a new task, select Minimal in the Standard menu and use MiMo 9B / Off. The model correctly attributed 98.9% of elapsed time to the pre-call interval. One uncached turn took 10.328 s with 708 input tokens, 74 output tokens and no calls. Four tools remained available, including bash. No agent instructions or skill catalog were injected in this turn. Do not assume V2b is present. Standard remains available for structured editing. No default profile edit.
+
+**为何加载 33 项。** 原厂 Standard 预设在任务开始前装配终端、文件、计划、技能及其他工具。R8 普通问答的请求头中，工具定义紧凑序列化约 31,576 字符，另有技能目录和运行环境等。极简为 2,202 字符。两轮题目不同，不能换算固定加速倍数。
+
+**Why 33 tools.** The bundled Standard composition mounts terminal, file, planning, skill and other tools before the task. Compact serialization of its R8 tool declarations measured 31,576 characters alongside skill and runtime context. Minimal measured 2,202. The prompts differed, so these observations do not establish a speedup ratio.
+
+**本机入口。** `~/.local/bin/pacs` 对纯整数四则表达式直接精确计算。其他普通输入从无工具 Off 开始，允许模型请求一次无工具 High。文件、宿主和完整工具需显式选择，模型不能自行增权。真实手册问答用 426 个输入 tokens，一轮完成且无额外写入。自动升档分支尚未在真实复杂任务上确认。MCP 复查只暴露 pacs-read 的 conversations_list，未扩展到微信或 DSH。
+
+**Local entry.** The local helper evaluates integer arithmetic as exact fractions. Other plain prompts start in Off with no tools and allow one model-requested High pass without extra privileges. File, host and full profiles require explicit selection. A manual-writing task used 426 input tokens and one request with no workspace writes. Automatic escalation still needs a real complex case. The MCP probe exposed only conversations_list through pacs-read. No registration was added to WeChat or DSH.
+
+```sh
+~/.local/bin/pacs '17179869184/(1024*1024*1024)'
+~/.local/bin/pacs '极简模式可以执行终端。写一句使用提醒。'
+~/.local/bin/pacs --files '只读取当前目录的 README.md 并概括用途'
+~/.local/bin/pacs-flow list
+```
+
+**Task Flow。** 在既有 pacs-read 中按需记录短备忘，实测优先级 2→1、等待 Desktop 结果、按条件人工恢复、完成和原生 CLI 回读。等待无推理、无常驻服务。支持 `add GOAL MEMO`、`list`、`priority ID 1..3`、`memo ID TEXT`、`wait ID CONDITION`、`resume ID CONDITION PROOF`、`done ID RESULT`、`cancel ID`。取消后已验证无法恢复。取消只终止该备忘，不停止外部进程。内部接口按本机版本锁定，更新后需复核。
+
+**Task Flow.** A short local note in pacs-read moved from priority 2 to 1, waited for Desktop evidence, resumed on manual confirmation and completed. The native CLI found the record. No polling inference or daemon. A cancelled note rejected resume. Cancel affects only the note, never external processes. The helper pins the private API to this installed build.
+
 ## R8 续验 · 本机使用｜Local operation · 2026-12-13
 
 **Desktop 已实发。** ChatGPT 正常退出重开后，复用原生产 Desktop，创建新会话并选中 Ollama MiMo 9B。Off 已选，High 可选。清单 46 项中已完成 29 项，待确认属于未完成。界面和本地会话均回答 17 项。1 次本机请求，0 次工具调用。标准模式加载 33 项工具，输入 10,580 tokens、输出 17，界面缓存命中 0%。轮内 76.605 s，其中输入评估 59.921 s、生成 1.224 s。其余时间不作归因。复核后应用签名、公证、7,621 项内容清单、V2b 与配置保持一致。

@@ -236,6 +236,16 @@ Round 5 verified a foreground standard-user login. The read-only Desktop showed 
 
 **R8 follow-up**　[Results and usage](PRODUCTION-READINESS-2026-12-12.md). A live Desktop turn, on-demand read-only MCP and scoped editing passed. General scope, reply fidelity and calculation failures remain on record.
 
+## 2026-12-14 · R9 · FACT / PARTIAL
+
+[R9 实测与用法](PRODUCTION-READINESS-2026-12-12.md)。微信硬件架构原样实收。保留已安装与运行中混淆的失败记录。Desktop 日常问答可选极简，标准保留。原绑定私聊已实收运行模型空列表，未触发推理。
+
+[R9 usage and evidence](PRODUCTION-READINESS-2026-12-12.md). The owner confirmed exact architecture output. The installed-versus-running error is preserved. Minimal is optional for ordinary Desktop questions. Standard remains available. The owner received the empty running-model result without local inference.
+
+首版校验器漏认 curl 的有界超时参数。只更新匹配规则并复查同一次候选记录。真实生产首版指引仍错误使用安装清单，恢复原文件并核验哈希。Task Flow 复用现有本机状态，按人工确认恢复。未启动新服务。
+
+The verifier initially missed a bounded curl timeout. The same candidate trace was rechecked. The first deployed note still produced an inventory query and was rolled back with hash verification. Task Flow resumed on manual confirmation using existing local state. No service was added.
+
 ## 参考资料｜References
 
 - [DeepSeek Harness official repository](https://github.com/deepseek-ai/deepseek-harness)

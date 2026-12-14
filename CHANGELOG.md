@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Changed
+- [R9](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md) 记录微信实收、状态误判、极简 Desktop 和任务恢复。 / Document live WeChat output, a status error, Minimal and task resumption.
 - [R8 续验](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md) 记录 Desktop 实发、只读 MCP、限工具编辑及 Off 计算偏差。 / Record a live Desktop turn, scoped MCP, file editing and an Off arithmetic failure.
 - [R8](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md) 修复异常命令体，记录微信实发及 DSH 正式安装、范围偏差与未验项。 / Guard command bodies and record live delivery, installation, scope failure and open checks.
 - [Issue #6](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6) 增加只读微信命令候选、合成测试和本机回读证据。 / Add a read-only WeChat command candidate, synthetic tests and local evidence.
