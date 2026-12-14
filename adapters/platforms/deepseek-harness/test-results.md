@@ -1,5 +1,42 @@
 # DeepSeek Harness Adapter Test Results
 
+## 2026-12-14 · R13 · W04 · PARTIAL integration / FAIL conformance
+
+**交付。** [日常模式指南](DAILY-USE.md) 依据 [W04](../../../workflows/W04-decision-support.md) 及本机证据，给出开会话、选择推理档位和交接的判断方法。MiMo 撰写和修订中文草稿，工程复核后补充场景、证据条件和英文。基准 `e1ccfd9`，官方 0.2.2-rc.5，生产账户，Ollama MiMo 9B，Off。未更改常驻预设、核心指令或权限。
+
+**Delivery.** The [daily guide](DAILY-USE.md) applies W04 to session choices. MiMo drafted and revised the Chinese text. Editorial review added examples, evidence requirements and translation. The production account used the existing local model. No persistent preset, policy or permission changes.
+
+| 检查 / Check | 结论与依据 / Finding |
+|---|---|
+| Desktop | 未完成。桌面控制连接超时，未发出本轮写作任务。保留 R12 证据。 / The control connection timed out before submission. No new Desktop task credit. |
+| Headless | PARTIAL 使用单次补丁复用已部署 Light 的提示前缀、文件配置、技能和本机计数 MCP。实际看到 10 工具，比 Desktop 样本少 `load_workspace_dependencies`。 / A per-run composition exposed ten tools, missing one Desktop helper. |
+| 执行 / Execution | PASS 限本任务。首轮 3,369 输入 tokens，64K。4 次请求，137.38 秒。`read → write → read`，回执 ID 匹配，目标路径与正文逐行回读一致。无目录查询、技能重读或额外写入。 / Four requests. Calls and readbacks matched, with no unrelated tool use. |
+| 事实 / Accuracy | **FAIL** 初稿两处建议把禁工具审阅交给仍有 bash 的 Light，并把写作约束当日常规则。模型误报内容一致。 / The first draft twice sent a tool-free review to a shell-capable preset and generalized the authoring constraints. Its self-check missed both defects. |
+| 纠正 / Correction | PASS 限外部反馈后修正。显式指定原 Session ID，3 次请求，58.00 秒。`write → read`，修正正文和备忘。两次进程均正常退出。要求用一句话反馈，仍回复多行。 / Explicit resume corrected the document after feedback. Both exits were zero. The reply missed the one-sentence limit. |
+| 路由 / Routing | 续接请求头仍为 `pacs-local-direct`、MiMo、Off，未重复发出 `request/context`。原汇总器因缺此事件写入 local=false，保留原记录。 / The resumed header confirmed local routing. The summary flag depends on a context event absent here. No fresh window measurement. |
+| 自主性 / Autonomy | PARTIAL 备忘中列出恢复条件。工程侧指出冲突并重开原会话。未验证自行发现错误、自动唤醒、自动换预设或新后台执行。没有视觉依赖，未重复引导式操作。 / The draft contains review triggers. The operator identified the conflict and resumed the session. No automatic wake, independent correction, preset switching, new job or visual credit. |
+
+### GitHub MCP
+
+候选补丁与临时 credentials 组件配置解析通过。钥匙串精确查找返回 44，尚无可验证的独立引用。未执行认证 MCP 读取。保留 R12 匿名 401。GitHub CLI 读取基准提交的 W04，blob `99ad0bfb5025dac57b132933677de317510eb455` 与本地 Git 完全相同。未复制 CLI 凭据。
+
+The scoped overlay composed, but the exact Keychain lookup returned 44. Authenticated MCP remains untested. The CLI blob matched the local W04 at the pinned base. CLI credentials were not reused.
+
+### C12 · 回读与事实复核｜Readback and fact review · Candidate 0.1
+
+触发于有明确限制的文件交付。输入为授权路径、源材料、任务限制和执行回执。先用调用 ID 和路径核对实际写入，再将每条建议与原始限制逐项比对。记录冲突位置、证据和恢复条件。只在改变方法后修正，复核通过即停。结果须分别给出写入状态和内容结论。
+
+For constrained file work, take the approved paths, source, constraints and receipts. Match writes by ID and path, then test each recommendation against its source constraint. Record the conflict, evidence and resume condition. Correct only with a changed approach and stop after verification. Report write and content verdicts separately.
+
+正例为本轮修订回读。反例为本轮初稿。边界取 R12 粘贴回执与实际内容不符，失败取 R11 缺后台记录却宣称完成。仅留短备忘，不自动装载或改写 Skills。历史一致性否决继续有效。
+
+The revision is the positive case. The first draft is the negative case. R12 exposed a paste mismatch and R11 exposed an unsupported background claim. This memo remains a candidate. No automatic injection or skill rewrite. Overall conformance still fails.
+
+本机证据 / Local evidence · `PRIVATE_EVIDENCE_ROOT/round13/` · `WORKSPACE_ROOT/runs/CODEX-20261214-R13/`
+
+- Draft SHA-256 `db030516409739f2cf6c12e0fc66d8d1e1dca4937787f34a6baab65e8d002131`
+- Revised draft SHA-256 `8fb559cb8ec60cffd389ad3f59494db184d9959af6b3c151b4c27e9ff6ac5156`
+
 ## 2026-12-14 · R12 · W01 · PARTIAL integration / FAIL conformance
 
 **交付范围。** 以 `67ad01c` 为基准，在原 macOS 账户和官方 0.2.2-rc.5 上完成 [W01](../../../workflows/W01-software-delivery.md) 的一次实际交付。模型仍为本机 Ollama MiMo 9B，64K，Off。CODE 已提交。LOCAL_TEST 11/11。CI 未执行。PROD 只验证下表所列路径。DEVICE 只覆盖 TextEdit 指定文档。保留 R11 误报后台执行的一致性否决。

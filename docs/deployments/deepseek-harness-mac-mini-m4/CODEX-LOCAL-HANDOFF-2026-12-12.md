@@ -2,9 +2,15 @@
 
 **日期 / Date:** 2026-12-12 (UTC+08:00)  
 **阶段 / Phase:** 基础部署完成，日常运行 / Base deployment complete, routine operation.
-**状态 / Status:** R12 native integration partial / conformance failed / Issue #6 open.
+**状态 / Status:** R13 W04 partial / conformance failed / Issue #6 open.
 **接手者 / Implementer:** Codex running locally on the user's Mac mini M4. Requested model: ChatGPT 6.3 Astra (user preference; exact availability and identifier must be verified in the installed Codex model picker). Do not silently change models.  
 **唯一日常分支 / Sole working branch:** main.
+
+## R13 · W04 · 2026-12-14
+
+[日常指南](../../../adapters/platforms/deepseek-harness/DAILY-USE.md) 分开选择工具与推理档位。Headless 首稿回读成功但给出了错误的禁工具建议。外部反馈后在原会话修正。整体一致性仍为 FAIL。
+
+[Daily guide](../../../adapters/platforms/deepseek-harness/DAILY-USE.md) separates tool selection from reasoning. The first Headless draft passed file readback but misrouted a tool-free review. Explicit feedback and session resume corrected it. [Evidence](../../../adapters/platforms/deepseek-harness/test-results.md)
 
 ## R12 · PACS Light · 2026-12-14
 
@@ -242,6 +248,6 @@ GitHub: read latest main, update [current status](README.md), append [deployment
 
 ## 7. 启动提示｜Start instruction
 
-先检查工作区保护与 `PRIVATE_EVIDENCE_ROOT/round12/checked.json`。按需选择 PACS Light。严格禁止其他工具的任务应选用已限制工具的 Headless 组合。后台完成仍需同一 ID 的注册、终态和输出。Computer Use 已关闭，微信保持现状。
+先检查工作区保护与 `PRIVATE_EVIDENCE_ROOT/round13/checked.json`。按需选择 PACS Light。严格禁止其他工具的任务应选用已限制工具的 Headless 组合。后台完成仍需同一 ID 的注册、终态和输出。Computer Use 已关闭，微信保持现状。
 
-Check the guard and private R12 evidence. Use the optional light preset for routine work. For tool-restricted reviews, use a Headless composition exposing only the authorized tool. Match background registration, terminal state and output by ID. Computer Use is off. WeChat is unchanged.
+Check the guard and private R13 evidence. Use the optional light preset for routine work. For tool-restricted reviews, use a Headless composition exposing only the authorized tool. Match background registration, terminal state and output by ID. Computer Use is off. WeChat is unchanged.

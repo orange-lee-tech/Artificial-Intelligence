@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Changed
+- [R13](adapters/platforms/deepseek-harness/DAILY-USE.md) 发布 W04 日常指南，保留初稿事实错误与同会话纠正记录。 / Publish daily mode guidance and document a correction after explicit feedback.
 - [R12](adapters/platforms/deepseek-harness/test-results.md) 增加可选 Desktop 预设，修复 MCP 阻塞读取，记录 W01 交付。 / Add an optional Desktop preset, bound MCP I/O and record W01 results.
 - [R11](adapters/platforms/deepseek-harness/test-results.md) 接入项目技能与 DSH 只读 MCP，记录原生任务证据和失败。 / Integrate project skills and read-only DSH MCP, retaining failed trials.
 - [R10](docs/deployments/deepseek-harness-mac-mini-m4/PRODUCTION-READINESS-2026-12-12.md) 转入日常运行，修复消息关联并记录按需加载与升档边界。 / Move to routine operation, fix message correlation and record limits of deferred schemas and escalation.

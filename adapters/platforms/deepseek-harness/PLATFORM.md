@@ -5,6 +5,8 @@
 Local integration is partial. Conformance failed.
 项目优先级：第一批
 
+[日常模式选择 / Daily preset guide](DAILY-USE.md)
+
 ## 官方机制
 DeepSeek Harness 是 DeepSeek AI 开源的 Agent Harness，采用 everything-is-a-plugin 架构。公开文档提供 Skill Provider/Registry/Loader、Subagent、Workflow、工具、MCP 和人类审批等能力。项目 README 当前标记为 Developer Preview，明确提示可能出现兼容性破坏变更。
 
@@ -37,6 +39,10 @@ Skill 文件系统 Provider 支持目录形式 <name>/SKILL.md 或平铺 <name>.
 Keep the manifest and template in one trusted local directory. Substitute the absolute path to the reviewed filter and save as `cordis.patch.yml`. Check the OpenClaw path. Install through the official Plugins page and select PACS Light per new session. Skip installation on the existing host.
 
 [GitHub 只读候选](github-read.candidate.yml) 单独放置，需要独立的最小范围凭据。未认证前不加载，不将其设为日常依赖。 / The GitHub read-only candidate requires a separate scoped credential. Leave it detached until authorized.
+
+本机 Headless 默认停用 credentials。仅在单次受控读取中通过启动补丁启用原厂本地凭据组件。保留模板引用，禁止把令牌写入补丁或复用 gh 登录。此配置不随 Light 加载。
+
+This Headless profile disables credentials by default. Enable the local provider only for a scoped invocation. Keep the template reference. Never embed a token in a patch or copy the gh login. Light stays independent.
 
 ## 官方来源
 - https://github.com/deepseek-ai/deepseek-harness
