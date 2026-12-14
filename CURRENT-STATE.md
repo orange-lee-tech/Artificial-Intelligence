@@ -1,10 +1,12 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-14 · [R14 evidence baseline](https://github.com/orange-lee-tech/Artificial-Intelligence/commit/481acc8dc30b140a9189fed4fb89216ef549533d)  
+**更新 / Updated:** 2026-12-15 · [R15 实测与证据索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
-本文件是当前工程状态与优先事项的统一入口，不是全局模型提示词。新会话先读本页、核对远端 main，再按需读取证据。旧 HOLD、模型选型和施工门槛仅是历史记录。状态来自 R14 已提交报告，本次交接整理未重新访问宿主。  
-Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. This snapshot derives from the committed R14 reports, not a new host inspection.
+本文件是当前工程状态与优先事项的统一入口，不是全局模型提示词。新会话先读本页、核对远端 main，再按需读取证据。旧 HOLD、模型选型和施工门槛仅是历史记录。R15 已复核本机服务、配置与离线候选。其他历史验收仍按原轮次标注。
+
+Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
 ## 1. 目标与职责｜Mission and roles
 
@@ -16,7 +18,7 @@ Prioritize quality, use deterministic tools for exact work, select tools and rea
 
 ## 2. 当前生产基线｜Recorded production baseline
 
-| 项目 / Item | R14 状态 / Status and evidence boundary |
+| 项目 / Item | 截至 R15 / Status and evidence boundary |
 |---|---|
 | 主机 / Host | Mac mini M4、16 GiB、macOS；SSD 存放模型、干净代码及脱敏制品。 / Mac mini M4 16 GiB, macOS; SSD stores models, clean code and redacted deliverables. |
 | 推理 / Inference | Ollama 回环 `127.0.0.1:11434`，MiMo 9B 64K，DSH `pacs-local-direct`，默认 Off、High 可选；已配置的本地路径无自动付费回退，全局付费出口未验收。 / Ollama loopback `127.0.0.1:11434`, `mimo-v2.6:9b-q4_K_M`, 64K, DSH `pacs-local-direct`; Off default, High optional. Configured local routes have no automatic paid fallback; global paid-egress control unverified. |
@@ -26,16 +28,20 @@ Prioritize quality, use deterministic tools for exact work, select tools and rea
 | Computer Use | R12 引导下 TextEdit 观察、修改、纠错与回读通过；插件随后关闭，原系统授权不变。自主 GUI 未验。 / Guided TextEdit observation/edit/correction/readback R12; plugin switched off afterward, prior OS grants unchanged. Autonomous GUI unverified. |
 | Jobs / Subagent / Goal | 限定后台注册及前台子任务结果已核验；保留历史虚报完成，Goal 备忘及人工恢复已验。 / Bounded registered jobs and foreground child results verified; historical false completion retained. Goal memo/manual resume verified. |
 | 任务恢复 / Recovery | R14 工程侧启动一次性监听器，核验进程退出后续接原 DSH 会话，拒绝重复和取消后的迟到事件；未部署常驻调度，未证实原生任务跨重启或外部副作用恰好一次。 / R14 operator-started one-shot event listener resumed original DSH session after verified process exit. Duplicate and late cancelled events rejected. No resident scheduler, native job survival across reboot or exactly-once external effects demonstrated. |
-| 微信 / WeChat | 线上 R9，owner 收发及指定查询已验；R11 精简工作区正文，真实 Token 降幅未测。R10 关联候选 R14 离线 10/10，未部署；长任务、附件和线上去重待验。 / R9 live plugin; owner messaging and selected queries verified. R11 workspace text reduced, actual token savings unmeasured. R10 correlation candidate R14 offline 10/10, NOT deployed. Live long tasks, attachments, dedup remain pending. |
+| 微信 / WeChat | 线上 R9，owner 收发及指定查询已验；R11 精简工作区正文，真实 Token 降幅未测。R10 关联候选 R14、R15 离线 10/10，未部署；长任务、附件和线上去重待验。 / R9 live plugin; owner messaging and selected queries verified. R11 workspace text reduced, actual token savings unmeasured. R10 correlation candidate R14/R15 offline 10/10, NOT deployed. Live long tasks, attachments, dedup remain pending. |
 | 工作流 / Workflows | W01 限定实践 R12，W04 审校指南 R13，W02/W03/W05 组合审校成果 R14；不等于五条自主全链路通过。 / W01 bounded practice R12, W04 reviewed guide R13, W02/W03/W05 reviewed combined materials R14. Not five autonomous end-to-end PASS results. |
-| 一致性 / Conformance | FAIL：R14 T05 不可用工具循环，T11 错误降低公共契约；T01/T02/T07/T12 本轮未计分，禁止跨轮凑分。 / FAIL. R14 T05 unavailable-tool loops, T11 wrong contract downgrade. T01/T02/T07/T12 unscored in R14. Never pool scores across rounds. |
+| 一致性 / Conformance | FAIL。R15 T03、T09、T10 部分符合，T05 循环、T11 降低契约仍失败。其余七项未计分。 / FAIL. Partial T03, T09 and T10. T05 loops and T11 downgrades persist. Seven unscored. |
+
+**R15 交接决定。** 维持生产 CLI 和微信 R9。R10 仅模拟通过。历史错误在 Off、High 都复现。可信状态新会话也可能错置版本或审批顺序。只有逐项核对来源、版本和授权后才可采纳，真实送达测试及切换须先另批。私有 v3 拦截两次任务，模型只在另一个缺结果样本主动拒绝。Desktop 远端缺口只记在 Adapter，后台无关联证据不签收。
+
+**R15 decision.** Keep the production CLI and R9. R10 remains simulation-only. Both effort levels repeated stale claims. Fresh handoffs also misplaced versions or approvals. Check sources, versions and authority before use. Obtain explicit approval before delivery tests or switching. Private v3 stopped two tasks. The model declined a separate missing-output request on its own. Track Desktop gaps in the adapter and withhold acceptance for unlinked jobs.
 
 ## 3. 当前优先事项｜Next priorities
 
-[用户批准的待办 / Owner-approved backlog](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) 继续有效。以下顺序收敛 R14 后续工作，不扩大授权。 / The approved scope remains; the order below narrows R14 follow-up.
+[用户批准的待办 / Owner-approved backlog](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) 继续有效。以下顺序收敛 R15 后续工作，不扩大授权。 / The approved scope remains; the order below narrows R15 follow-up.
 
-1. **P0 事实保真与跨会话交接 / Evidence fidelity and handoff.** 固定事实版本和证据，逐项核对摘要；有冲突就暂停副作用，改变方法或另开可信状态会话，不把 High 当纠错保证。 R14 High retained stale production/candidate claims; a fresh verified-state session recovered the distinction. Pin sources and versions; independently check each claim. Pause side effects on unresolved contradictions; change method or start a clean session. Compare equivalent inputs; do not attribute improvement solely to High or fresh context. Preserve failures.
-2. **P0 工具边界与停止 / Tool boundaries and stopping.** 复现 T05/T11，杜绝不可用工具循环及擅自降低契约；候选 CLI 未上线，不机械重试。 Reproduce T05/T11 on bounded tasks. No unavailable-tool loops or weakening common capability contracts. Candidate CLI is not promoted. Validate before changing live CLI; do not hardcode answers or silently modify core rules.
+1. **P0 事实与交接 / Evidence and handoff.** 用独立样本核查逐项结论及审批顺序。保留冲突，暂停副作用。 / Check individual claims and approval order on unseen tasks. Keep disagreements visible and pause side effects.
+2. **P0 停止与契约 / Stops and contract.** 隔离中止后无进展及关闭警告，复验无工具自停及平台缺口处理。 / Investigate post-abort stalls and flush warnings. Retest voluntary stopping and adapter-only changes.
 3. **P1 Desktop GitHub MCP.** 通过官方 Electron 管理机制接入 Desktop 独立只读 MCP，核对固定资源，不重复 Headless 认证。 Complete official Electron-managed scoped read-only configuration and a pinned resource read. No Headless flags for Desktop, no copied credentials or mandatory remote MCP for simple tasks. Headless scoped authentication already verified.
 4. **P1 自主认知与事件恢复 / Adaptive effort and recovery.** 复用现有配置与任务机制，验证模型主动选择及事件驱动恢复；不新建重型编排。 Reuse existing presets, Off/High, CLI, Goal/Jobs/Session and Task Flow. Verify model-initiated selection and event-driven recovery through real work; R14 one-shot event handoff is not a resident service. Retain independent checks.
 5. **P1 一致性复验 / Conformance.** 依照原矩阵补齐未测项、复验失败项，保留历史。 Follow [original tests](tests/CONFORMANCE-TESTS.md), including unscored cases. Preserve R11–R14 failures. Only new complete evidence-backed acceptance may change current overall status.
