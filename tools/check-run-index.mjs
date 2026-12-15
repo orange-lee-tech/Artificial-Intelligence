@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 
 function checkRunIndex(markdown, round) {
-  if (!/^R\d+$/.test(round)) throw new Error("Expected round ID, e.g. R15");
+  if (!/^(?:R\d+|WP-\d{8})$/.test(round)) throw new Error("Expected section ID, e.g. R15 or WP-20261215");
   const lines = markdown.split(/\r?\n/);
   const sections = lines.map((line,i)=>({line,i})).filter(x=>/^##\s+/.test(x.line));
   const matching = sections.filter(x=>new RegExp(`(?:^|\\s)${round}(?:\\s|$)`).test(x.line));
@@ -44,7 +44,7 @@ function checkRunIndex(markdown, round) {
 
 try {
   const [path, round, ...extra] = process.argv.slice(2);
-  if (!path || !round || extra.length) throw new Error("Usage: node tools/check-run-index.mjs <report.md> <Rnn>");
+  if (!path || !round || extra.length) throw new Error("Usage: node tools/check-run-index.mjs <report.md> <Rnn|WP-YYYYMMDD>");
   console.log(JSON.stringify(checkRunIndex(readFileSync(path, "utf8"), round), null, 2));
 } catch (error) {
   console.error(error.message);

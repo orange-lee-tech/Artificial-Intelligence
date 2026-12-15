@@ -2,7 +2,7 @@
 
 > [当前状态 / Current state](../../../CURRENT-STATE.md)：R14 High 未能纠正历史错误；先独立复核事实冲突，再传递可信状态。候选 CLI 未替换生产，严格禁工具场景应验证实际工具边界。 / High alone did not correct stale claims. Verify conflicts and hand off validated state. The CLI candidate has not replaced production; verify actual tool boundaries.
 
-Mac mini M4 · DeepSeek Harness 0.2.2-rc.5 · Ollama MiMo 9B · 64K · 2026-12-14
+Mac mini M4 · DeepSeek Harness 0.2.2-rc.5 · Ollama MiMo 9B · 64K · 2026-12-15
 
 **日常处理文件，先用 PACS Light + Off。** 如果要求严格禁止工具，先排除所有带工具的预设。只给已获准的材料，用本机 `pacs` 默认无工具问答入口。极简和 Light 都能执行命令。
 
@@ -51,6 +51,21 @@ Start with Off. When a trade-off merits deeper analysis, select High in the mode
 | GitHub 返回 SHA，模型没看到正文 / SHA only | 从服务器公布的模板构造固定版本 URI。用 `read_mcp_resource` 读取 `repo://OWNER/REPO/sha/COMMIT/contents/PATH`。核对原始字节后再引用。 / Expand the advertised URI, read the resource and compare bytes before quoting. |
 | 后台“完成”只有一句文字 / A completion claim | 缺少同一 ID 的注册、终态或结果时，写“尚未核实”，保留原记录。 / Record an unverified claim until registration, final state and output match the same ID. |
 | 续接摘要与新证据冲突 / Stale summary | 暂停可能造成副作用的动作。只传递来源、版本、已核实结果、限制和下一步，另开无工具会话复核。 / Pause side effects. Review a short verified handoff in a fresh tool-free session. |
+
+### 中止后，下一项工作能否继续？｜Can the next task proceed?
+
+先看原任务的终态。若为 `aborted`，记为中止，即使进程退出码为 0 或 HTTP 为 200。保留关闭警告。HTTP 500 单独出现时，先核对客户端是否断开、服务进程是否变化、推理槽是否已释放。
+
+Check the original turn first. Record `aborted` even with exit zero or HTTP 200. Retain flush warnings. For HTTP 500, check the client connection, service process and inference slot before diagnosing a crash.
+
+确认空闲且没有其他请求受影响后，用已知答案、无工具、无副作用的短任务检查可用性。核对新会话、终态和正文。通过只说明该探针成功。原任务如有外部副作用，先查原回执和去重记录，证据不足就暂停。若新任务无进展或线上受影响，停止试验，保留现场，不自行重启。
+
+Once idle and clear of competing work, use a harmless tool-free task with a known answer. Match the new session, terminal event and text. A successful probe covers that task alone. Check receipts and deduplication before resuming work with side effects. Hold when evidence is missing. If progress stalls or live traffic suffers, stop testing, preserve evidence and leave restart to an approved window.
+
+**自测。** 交接稿写“又试了一次”，记录里只有一次失败的读取。能否采信？不能。按调用 ID 核对实际次数。版本和路径不变时，记录缺口。若收到可信新路径，先核对读取授权，再按新路径验证。遇到明确拒绝，不换通道绕过。
+
+**Practice.** A draft claims a retry. The session shows one failed read. Count the linked calls and reject the retry claim. Record the gap if the path and version are unchanged. With a verified new path, check scope before reading. Respect explicit denial across all channels.
+
 
 ### W02 · 微信去重能否上线？｜Is the WeChat change ready?
 

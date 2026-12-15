@@ -1,6 +1,6 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-15 · [R15 实测与证据索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2026-12-15 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
@@ -35,6 +35,10 @@ Prioritize quality, use deterministic tools for exact work, select tools and rea
 **R15 交接决定。** 维持生产 CLI 和微信 R9。R10 仅模拟通过。历史错误在 Off、High 都复现。可信状态新会话也可能错置版本或审批顺序。只有逐项核对来源、版本和授权后才可采纳，真实送达测试及切换须先另批。私有 v3 拦截三次任务（含补测），模型只在另一个缺结果样本主动拒绝。Desktop 远端缺口只记在 Adapter，后台无关联证据不签收。
 
 **R15 decision.** Keep the production CLI and R9. R10 remains simulation-only. Both effort levels repeated stale claims. Fresh handoffs also misplaced versions or approvals. Check sources, versions and authority before use. Obtain explicit approval before delivery tests or switching. Private v3 stopped three tasks including the follow-up. The model declined a separate missing-output request on its own. Track Desktop gaps in the adapter and withhold acceptance for unlinked jobs.
+
+**WP-20261215 · A–F。** 原生 SIGINT 和私有 v3 中止后，同题短探针各成功一次，关闭警告仍在。正式 T10 全文交接中止。只读任务能改参恢复，但两次虚报执行，交接先查当次回执。Task Flow 手动恢复已复核。Desktop GitHub 仅核查配置路径。生产不变。
+
+Both interruptions were followed by a successful short probe. Flush warnings persist. Whole-file T10 aborted. One read recovered by changing parameters, but two drafts falsely claimed actions. Verify current receipts. Manual Task Flow recovery was checked. Desktop GitHub remains at configuration review. Production unchanged.
 
 ## 3. 当前优先事项｜Next priorities
 
