@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 · R15 review and engineering governance
+
+- R15 报告与补记归档：基础部署 COMPLETE、DSH PARTIAL、一致性 FAIL；无生产切换。 / Archive R15 and its addendum; base COMPLETE, DSH PARTIAL, conformance FAIL, no production cutover.
+- [宪章 v0.2.0](docs/01-CONSTITUTION.md)、[架构](docs/04-ARCHITECTURE.md) 与 [统一施工计划](docs/PACS-ENGINEERING-PLAN.md) 收敛十项待办及所有者的模块化、兼容演进、有序并发与工具适应性要求；原契约及正式测试不变。 / Consolidate the ten items and owner direction on modularity, compatible evolution, concurrency and tool adaptation; original contract and formal tests unchanged.
+- 增加公开离线运行索引检查器；只核验表格统计，不宣称实机或原始证据验收。 / Add an offline public run-index checker for table statistics, not runtime or raw evidence acceptance.
+
 ## 2026-12-14 · R14 handoff consolidation
 
 - 统一 [当前状态入口](CURRENT-STATE.md)，旧交接保留固定历史快照。仅文档整理，无宿主变更或新运行时验收。 / Consolidate current-state entry and retain pinned historical handoff. Documentation only, no host changes or new runtime acceptance.

@@ -1,8 +1,8 @@
 # 仓库协作约定｜Repository Working Agreement
 
-版本：1.0｜适用仓库：orange-lee-tech/Artificial-Intelligence
+版本：1.1｜适用仓库：orange-lee-tech/Artificial-Intelligence
 
-Version: 1.0 | Repository: orange-lee-tech/Artificial-Intelligence
+Version: 1.1 | Repository: orange-lee-tech/Artificial-Intelligence
 
 ## 1. 默认工作分支｜Default Working Branch
 
@@ -39,6 +39,9 @@ If remote `main` has changed, reassess the edit against the latest version. Neve
 
 同一时间尽量保持单一主写入者。并行 Agent 可以承担只读研究、审计或独立任务，但不得无协调地同时写入同一文件或移动同一分支。
 Prefer a single primary writer at a time. Parallel agents may perform read-only research, audits, or independent tasks, but must not modify the same files or move the same branch without coordination.
+
+Codex 是本机施工和 main 的日常主写入者。所有者明确委托时，ChatGPT 可承担独立公开文档、测试夹具或离线脚本的单批写入；先锁定基线、目标文件和范围，按预期 SHA 进行非强制更新并回读验证，完成后交回 Codex。该交接不授予生产、私有凭据、外发或其他 A3 权限；发现并发变更则重新核对，不覆盖。
+Codex is the normal main writer and local implementer. When explicitly delegated by the owner, ChatGPT may write one bounded batch of public documentation, fixtures or offline tools. Pin the baseline, paths and scope, use an expected-SHA non-forced update, verify by rereading, and hand writing responsibility back to Codex. This does not grant production, private credential, outbound or other A3 authority. Reconcile concurrent changes rather than overwrite them.
 
 如果提交时发现 `main` 已被其他提交推进，应重新读取最新内容、整合变更并重新审查；不得强制推送。
 If another commit advances `main` during an update, fetch the latest content, reconcile the changes, and review again. Never force-push.

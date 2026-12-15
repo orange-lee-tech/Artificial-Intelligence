@@ -10,8 +10,8 @@ Start here and check main, then load only relevant evidence. This is not a globa
 
 ## 1. 目标与职责｜Mission and roles
 
-PACS 迁移的是工作能力而非长提示词。DSH 为本地主工作环境，MiMo 为本地推理核心，OpenClaw/微信为远程入口。ChatGPT 负责架构与独立审查，Codex 负责本机施工和 main 的日常主写入，MiMo 承担适合的真实任务。  
-PACS transfers capabilities rather than giant prompts. DSH is the primary local harness, MiMo the inference core, OpenClaw/WeChat the remote entry. ChatGPT architects and reviews, Codex implements and normally writes main, MiMo executes suitable tasks.
+PACS 迁移的是工作能力而非长提示词。DSH 为本地主工作环境，MiMo 为本地推理核心，OpenClaw/微信为远程入口。ChatGPT 负责架构、独立审查和可在云端验证的公开资产施工，Codex 负责本机施工和 main 的日常主写入，MiMo 承担适合的真实任务。  
+PACS transfers capabilities rather than giant prompts. DSH is the primary local harness, MiMo the inference core, OpenClaw/WeChat the remote entry. ChatGPT architects, independently reviews and implements verifiable public assets in the cloud; Codex implements locally and normally writes main; MiMo executes suitable tasks.
 
 质量优先，简单任务快速解决，复杂任务允许以时间换质量；确定性计算优先可靠程序；工具和推理档位按需选择。区分进展、等待和无进展；等待时释放推理资源，16 GiB 主机默认串行推理。重视真实观察、独立验收、短备忘及可信状态交接。  
 Prioritize quality, use deterministic tools for exact work, select tools and reasoning on demand. Distinguish progress from waiting/stalls, release inference while waiting, and default to serial inference on the 16 GiB host. Prefer observation, independent checks and concise verified handoffs.
@@ -38,15 +38,18 @@ Prioritize quality, use deterministic tools for exact work, select tools and rea
 
 ## 3. 当前优先事项｜Next priorities
 
-[用户批准的待办 / Owner-approved backlog](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) 继续有效。以下顺序收敛 R15 后续工作，不扩大授权。 / The approved scope remains; the order below narrows R15 follow-up.
+[所有者批准的十项范围](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) 继续有效；R15 后所有者补充模块化、结构先验、适应性、按需激活及有序并发要求，已合并到 [宪章 v0.2.0](docs/01-CONSTITUTION.md)、[架构](docs/04-ARCHITECTURE.md) 和 [统一施工计划](docs/PACS-ENGINEERING-PLAN.md)。计划是当前工作包及 Codex 施工入口，不改变本节之前的运行状态，不降低原验收门槛。
 
-1. **P0 事实与交接 / Evidence and handoff.** 用独立样本核查逐项结论及审批顺序。保留冲突，暂停副作用。 / Check individual claims and approval order on unseen tasks. Keep disagreements visible and pause side effects.
-2. **P0 停止与契约 / Stops and contract.** 隔离中止后无进展及关闭警告，复验无工具自停及平台缺口处理。 / Investigate post-abort stalls and flush warnings. Retest voluntary stopping and adapter-only changes.
-3. **P1 Desktop GitHub MCP.** 通过官方 Electron 管理机制接入 Desktop 独立只读 MCP，核对固定资源，不重复 Headless 认证。 Complete official Electron-managed scoped read-only configuration and a pinned resource read. No Headless flags for Desktop, no copied credentials or mandatory remote MCP for simple tasks. Headless scoped authentication already verified.
-4. **P1 自主认知与事件恢复 / Adaptive effort and recovery.** 复用现有配置与任务机制，验证模型主动选择及事件驱动恢复；不新建重型编排。 Reuse existing presets, Off/High, CLI, Goal/Jobs/Session and Task Flow. Verify model-initiated selection and event-driven recovery through real work; R14 one-shot event handoff is not a resident service. Retain independent checks.
-5. **P1 一致性复验 / Conformance.** 依照原矩阵补齐未测项、复验失败项，保留历史。 Follow [original tests](tests/CONFORMANCE-TESTS.md), including unscored cases. Preserve R11–R14 failures. Only new complete evidence-backed acceptance may change current overall status.
-6. **P2 维护与微信 / Maintenance and WeChat.** 保持 R9，按实际需要安排已获准的维护与实发，确认窗口再重启。 Keep R9 live. Review R10 candidate and arrange approved live tests if needed. Confirm a maintenance window for service recovery; no surprise restart. Active notices, attachments and long tasks remain pending.
-7. **P3 跨平台 / Cross-platform.** DSH 成熟后再逐项推进其他平台，账户实测前不升级状态。 Claude, Trae, WorkBuddy and Doubao remain NOT_TESTED; migrate after DSH maturity using account-level evidence.
+The [ten owner-approved items](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) remain in scope. Post-R15 owner direction on modularity, prior design, adaptation, on-demand activation and coordinated concurrency is consolidated in the [Constitution v0.2.0](docs/01-CONSTITUTION.md), [architecture](docs/04-ARCHITECTURE.md) and [active engineering plan](docs/PACS-ENGINEERING-PLAN.md). The plan is the work-package and Codex entry point; it changes no runtime status or original acceptance gates.
+
+- P0：中止后可用性、关闭警告；独立事实、交接、工具调整、停止与公共契约复验。 / Post-abort availability and flush warnings; independent evidence, handoff, tool adaptation, stopping and contract tests.
+- P1：Desktop GitHub MCP、原生自适应认知与任务恢复、真实工作流、完整一致性复验。独立准备可并行，不等待全部 P0 结案；涉及共享运行状态时协调。 / Desktop GitHub MCP, native adaptive effort and recovery, real workflows and full conformance. Independent preparation may overlap P0; coordinate shared runtime changes.
+- P2：生产恢复维护和微信高级能力，实际重启、切换、外发按原审批。 / Production recovery and advanced WeChat features; restarts, cutover and outbound actions retain separate approvals.
+- P3：DSH 成熟后逐平台迁移；其他平台账户级状态仍 NOT_TESTED。 / Migrate platforms after DSH maturity; other accounts remain NOT_TESTED.
+
+不把探索失败或局部缺口变成全项目阻塞；不把局部跑通当作整体通过。Codex 按计划最小施工，ChatGPT 提供可独立完成的公开资产与审查。
+
+Do not turn exploratory failures or local gaps into global blockers, or treat a scoped success as global acceptance. Codex implements the minimum necessary work; ChatGPT contributes independent public assets and review.
 
 ## 4. 边界与历史资产｜Boundaries and deferred assets
 
