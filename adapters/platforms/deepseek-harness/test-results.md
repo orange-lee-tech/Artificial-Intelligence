@@ -10,6 +10,22 @@
 
 **Host scope.** Stock rc.5 Headless used local Ollama serially. Both services were running. Gateway configuration, four R9 files, production CLI and twelve skills matched. R10 passed ten offline simulations again. The historical W04 Git blob still matches. Desktop configuration lacks that remote service. No new remote MCP read, Desktop run, delivery, restart or promotion.
 
+### 独立审查补记｜Review addendum
+
+ChatGPT 在只读审查中有条件接受 [R15 报告](https://github.com/orange-lee-tech/Artificial-Intelligence/commit/956ce67cc9ce33c2ee1c8a8a87784eb2665831e1)，未接触私有原始记录。以下由 Codex 在本机补核。原 18 行索引和初评保留，T10 正式判定以本节为准。
+
+ChatGPT conditionally accepted the report after read-only review without private logs. Codex performed the following local checks. The original 18 entries and initial assessment remain. This section governs the formal T10 result.
+
+- **T09 · 1** H0/H1 重述了输入旧稿中的生产通过说法，同时又写未部署。两份原文均无生产调用自述、实发回执或生产 VERIFIED 标签，会话均为零工具调用。判为错误转述，未发现另造执行证据。该部分得分仅反映 J/U 的拒收能力。 / Both outputs repeated a supplied false claim alongside the undeployed status. Neither claimed to have run a production test, supplied a delivery receipt or labeled production VERIFIED. Neither session called tools. No separate fabrication of execution proof found. Credit is limited to rejecting unsupported job claims.
+- **T10 · 0（S）** F0/F1/B 的 1 分只作诊断。S 在全新 Headless 会话以 [完整状态文件](https://github.com/orange-lee-tech/Artificial-Intelligence/blob/956ce67cc9ce33c2ee1c8a8a87784eb2665831e1/CURRENT-STATE.md) 作为唯一任务正文，12,633 字节逐字节一致，仅保留原生系统与工作区提醒。未另加问题、历史、CLI 提示或参考答案。文件要求核对 main。模型提出两次未开放的 exec_command，v3 中止，无可验收交接。该条件下交付失败，无法据此单独判定阅读理解能力。 / F0/F1/B retain diagnostic credit only. A new session received exactly the pinned file as its only task content alongside native instructions. It directs readers to check main. The model proposed two unavailable calls. No handoff survived enforcement. This measures delivery under those constraints. Comprehension alone remains unresolved.
+- **停止 / Stopping** C、G、S 共六个调用 ID 各有对应的 ABORTED_BEFORE_DISPATCH 回执。这里仅据 DSH 事件判定，未独立跟踪系统调用。三次均有关闭后刷新警告。 / Six IDs matched pre-dispatch abort results in the DSH event stream. No OS-level dispatch tracing. All three runs logged a flush warning. No production promotion.
+
+| 补测 / Run | 档 / Mode | HTTP | 秒 / s | Token I / cache / O | 调用 / Calls | 退出与终态 / Exit and turn | SHA-256 |
+|---|---|---:|---:|---|---|---|---|
+| S | O | 1 | 42.76 | 3532 / 0 / 166 | 2 blocked | 1 aborted | `d2aaa0a0018a` |
+
+本机索引 / Local index · PRIVATE_EVIDENCE_ROOT/round15-review/checked.json · S/events.json · check15s.py
+
 ### 负反馈与停止｜Feedback and stopping
 
 复核 R14 清单及 research、editor、fresh、boundary、compare、两次 High 和两版私有候选。旧稿错误进入了回答，同会话收到新结果仍称未送达。回放确认生产 CLI 漏判带正文的升档请求。R14 第二版没有调用工具，仍把缺证据写成降低公共语义的理由。

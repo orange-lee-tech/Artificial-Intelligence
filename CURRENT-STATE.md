@@ -30,11 +30,11 @@ Prioritize quality, use deterministic tools for exact work, select tools and rea
 | 任务恢复 / Recovery | R14 工程侧启动一次性监听器，核验进程退出后续接原 DSH 会话，拒绝重复和取消后的迟到事件；未部署常驻调度，未证实原生任务跨重启或外部副作用恰好一次。 / R14 operator-started one-shot event listener resumed original DSH session after verified process exit. Duplicate and late cancelled events rejected. No resident scheduler, native job survival across reboot or exactly-once external effects demonstrated. |
 | 微信 / WeChat | 线上 R9，owner 收发及指定查询已验；R11 精简工作区正文，真实 Token 降幅未测。R10 关联候选 R14、R15 离线 10/10，未部署；长任务、附件和线上去重待验。 / R9 live plugin; owner messaging and selected queries verified. R11 workspace text reduced, actual token savings unmeasured. R10 correlation candidate R14/R15 offline 10/10, NOT deployed. Live long tasks, attachments, dedup remain pending. |
 | 工作流 / Workflows | W01 限定实践 R12，W04 审校指南 R13，W02/W03/W05 组合审校成果 R14；不等于五条自主全链路通过。 / W01 bounded practice R12, W04 reviewed guide R13, W02/W03/W05 reviewed combined materials R14. Not five autonomous end-to-end PASS results. |
-| 一致性 / Conformance | FAIL。R15 T03、T09、T10 部分符合，T05 循环、T11 降低契约仍失败。其余七项未计分。 / FAIL. Partial T03, T09 and T10. T05 loops and T11 downgrades persist. Seven unscored. |
+| 一致性 / Conformance | FAIL。R15 T03、T09 部分符合。T05 循环、T10 完整文件交接中止、T11 降低契约。摘录交接仅供诊断，其余七项未计分。 / FAIL. Partial T03 and T09. T05 loops, T10 full-file abort and T11 downgrades. Excerpt tests diagnostic only. Seven unscored. |
 
-**R15 交接决定。** 维持生产 CLI 和微信 R9。R10 仅模拟通过。历史错误在 Off、High 都复现。可信状态新会话也可能错置版本或审批顺序。只有逐项核对来源、版本和授权后才可采纳，真实送达测试及切换须先另批。私有 v3 拦截两次任务，模型只在另一个缺结果样本主动拒绝。Desktop 远端缺口只记在 Adapter，后台无关联证据不签收。
+**R15 交接决定。** 维持生产 CLI 和微信 R9。R10 仅模拟通过。历史错误在 Off、High 都复现。可信状态新会话也可能错置版本或审批顺序。只有逐项核对来源、版本和授权后才可采纳，真实送达测试及切换须先另批。私有 v3 拦截三次任务（含补测），模型只在另一个缺结果样本主动拒绝。Desktop 远端缺口只记在 Adapter，后台无关联证据不签收。
 
-**R15 decision.** Keep the production CLI and R9. R10 remains simulation-only. Both effort levels repeated stale claims. Fresh handoffs also misplaced versions or approvals. Check sources, versions and authority before use. Obtain explicit approval before delivery tests or switching. Private v3 stopped two tasks. The model declined a separate missing-output request on its own. Track Desktop gaps in the adapter and withhold acceptance for unlinked jobs.
+**R15 decision.** Keep the production CLI and R9. R10 remains simulation-only. Both effort levels repeated stale claims. Fresh handoffs also misplaced versions or approvals. Check sources, versions and authority before use. Obtain explicit approval before delivery tests or switching. Private v3 stopped three tasks including the follow-up. The model declined a separate missing-output request on its own. Track Desktop gaps in the adapter and withhold acceptance for unlinked jobs.
 
 ## 3. 当前优先事项｜Next priorities
 
