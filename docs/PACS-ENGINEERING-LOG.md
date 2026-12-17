@@ -181,3 +181,30 @@ Memory pressure stopped the initial source attempt and reviews of Rp1, BN-0-2, B
 辨读中三道 BR 零次题均报一次。实做仅审稿时，首批字段组正确、散文组虚报，留出题方向反转。样本无法支持固定格式优先。优先在生成前分列历史回执、旧稿主张、本轮动作及主体，验收时独立核对次数、重试关系和证据归属。下一步先确认端口归属、服务容量、输出和压缩预算，再考虑长测。短测遇越界、资源压力或用户工作即让出。任何运行环境调整另行审批。
 
 All three zero-current BR reading cases reported one. In live review-only tasks, fields beat prose initially and the held-out pair reversed that result. No format preference established. Separate historical evidence, draft claims, current actions and actors before generation. Verify counts, retry relationships and attribution independently. Resolve port ownership, service capacity, output and compaction budgets before long tests. Yield on scope violations, pressure or user work. Runtime changes require separate authorization.
+
+## 2026-12-17 · 交接复核与下一批施工单｜Handoff review and next local brief
+
+依据 [5d75ab5 的本机记录](https://github.com/orange-lee-tech/Artificial-Intelligence/blob/5d75ab563ba7a1838cb61778c39edb9d9d4968e4/docs/PACS-ENGINEERING-LOG.md#L80)。日志 SHA-256 与交接值一致。以下为公开记录复核与待做设计，未复验私有文件，未调整运行环境。  
+The linked log matches the handoff SHA-256. This entry reviews public evidence and specifies future work. No private recheck or runtime change.
+
+**证据边界。** 六道 BR 辨读题的首答次数全为 1。恒答 1 也能在本轮一次组取得 3/3，不能由此推出归属正确。实做只审稿且有首答的四例中，Rs0、Hp0 次数正确，Rp0、Hs0 虚报。Rm0 无首答，单记违规提议和派发前拦截。复核时系统头变化，不能据此估计单独增加中性提醒的效果。  
+All six BR reading counts were one. A constant-one rule also scores 3/3 on current-one items. In live review-only cases with answers, Rs0 and Hp0 had correct counts, Rp0 and Hs0 overclaimed. Score Rm0 separately as a forbidden proposal blocked before dispatch. A changed system header confounds neutral review.
+
+### P0 · 本机 Codex 先只读取证｜Observe first
+
+1. 核对 main、工作树、工作区守卫。以同一时间窗核对监听者、父进程与启动来源、失败启动项的目标端点和错误时间、现有模型加载日志、实际槽位与容量。区分历史和当前。若模型已卸载，记录最后可证容量及时间，不为查容量主动加载。不要公开完整进程参数、环境变量或私人路径。  
+   Check main, worktree and workspace guard. Correlate listener, parent, launch source, failing job endpoint and timestamps with model load, slot and capacity evidence. Separate past and present. If unloaded, report last known capacity and time. Do not load a model or publish raw arguments, environment or private paths.
+2. 分开验证服务容量和 DSH 预算。现有 4,096 槽无法兑现 8,192 输出上限，未见截断不代表配置匹配。即使恢复 65,536，原压缩压力预算仍为 −8,192。用现有配置和原厂预算函数离线列候选，记录输入、输出、预留、保留尾部、阈值与拒绝原因。不得以正压力预算代替函数验收。  
+   Separate capacity from policy. A 4,096 slot cannot honor an 8,192 output allowance. Returning to 65,536 alone leaves pressure at −8,192. Evaluate candidates offline with the native function, recording input, output, reserve, tail, thresholds and errors. Positive arithmetic is insufficient.
+3. 对齐五次内存压力中止、四次 HTTP 500 与正常对照的时间线，区分客户端停止、服务响应、槽位释放及内存恢复。未确认因果前不归因。交付单一服务归属方案、回退步骤和验证条件。不要停止应用、重启、改配置、切换服务或开启长测。  
+   Correlate five pressure stops, four HTTP 500s and normal controls. Separate client stop, server response, slot release and memory recovery without assuming causality. Propose one service owner, rollback and validation. No app termination, restart, configuration changes, cutover or long runs.
+
+### B2 · 可并行离线准备的最小对照｜Offline preparation
+
+交叉历史 read 次数 H∈{0,1,2} 与本轮次数 C∈{0,1,2}，九格均明确记录完整，固定主体、任务、目标、事件格式与消息角色。每条调用使用唯一 ID，非读取事件填充空位。另加历史一次且本轮记录缺尾、无可见本轮调用的样本，期望“未知”。保留一套换名、换序的新材料。评分键与题面隔离。  
+Cross historical H and current C counts 0, 1 and 2 in nine complete cells. Fix actors, task, target, format and roles. Use unique IDs and non-read fillers. Add a missing-tail case with one historical read and no visible current read, expecting unknown. Hold out renamed and reordered material. Separate keys from prompts.
+
+要求先报本轮次数，再列支持它的调用 ID 与归属。首答分别对照 C、恒 1、H、H+C 四种预测，统计次数与 ID 同时正确的格数。若只在 C=0 失败，再配对比较“完整且无记录”与“明确空列表”。显式告知零次只计外部事实辅助。先准备材料，不把这些预测当成已证根因。  
+Ask for current count first, then supporting IDs and attribution. Compare first answers with C, constant one, H and H+C. Require correct count and IDs jointly. If only C=0 fails, compare complete logs with no relevant entries against explicit empty lists. Supplying zero is assisted reporting. These are hypotheses, not causal findings.
+
+**交接**　先完成只读诊断和离线材料，结果按批追加。保持现行验收与权限边界。 / Local Codex resumes with diagnostics and offline preparation. Append results without changing acceptance or authority.
