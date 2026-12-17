@@ -308,3 +308,65 @@ Offline scoring self-tests on both decks gave oracle matches of 9/3/3/3 against 
 
 所有者同意[第三批受控维护与短测](PACS-ROUND3-C.md)。此记录更新上一条的待授权状态，尚无本机执行结果。候选结束后恢复原应用服务与客户端，保留冲突项停用。正式生产切换和长测仍未授权。  
 The owner selected the [bounded third trial](PACS-ROUND3-C.md). This supersedes the pending decision above. No local result yet. Restore the app and clients after testing, keeping the conflicting launcher disabled. No production cutover or long tests.
+
+## 2026-12-18 · C 实机短测与恢复｜Option C trial and recovery
+
+依据 [第三批施工单](PACS-ROUND3-C.md) 与本轮所有者授权，基线 `d80ab91`。四次探针通过。主集派发 10 次，9 份完整首答，最后一题压力中止。候选已撤，未切换生产。上海本地时间。
+
+Under the owner's one-time authorization at `d80ab91`, all four probes passed. Ten main items were submitted. Nine yielded final answers, the last stopped on pressure. The trial has been removed. No production promotion. Times are local to Shanghai.
+
+### 维护与恢复｜Maintenance and recovery
+
+核对工作树、守卫、六项材料校验与评分隔离。12 组离线停止逻辑自检包含多原因同发。空闲时在内置盘私存两套启动状态、应用与客户端配置、版本、指纹和回退步骤。先停用原冲突启动项。首次 macOS 正常退出请求未释放端口，恢复应用登录项并复查，未启动候选。重新确认空闲及原应用身份后，临时关闭其登录启动，向应用主进程发送 SIGTERM。应用日志确认正常关闭桌面和推理服务。端口释放后仅启动一次临时 PACS 用户服务。
+
+Verified tree, guard, six manifest entries and grading isolation. Twelve offline stop tests included simultaneous triggers. Saved both launch states, configurations, versions, fingerprints and restore steps privately at idle. Disabled the conflicting agent. The initial macOS quit request left the socket occupied. Restored app login and rechecked before any trial launch. After verifying identity and idle again, paused app login and sent SIGTERM to the app parent. Its log confirms orderly shutdown of both services. Started one temporary PACS agent on the released socket.
+
+01:12:45.344 触发保护，客户端退出 130，保留关闭句柄警告。服务记录取消、释放及空闲。01:12:45.971 确认卸载，随后撤销临时服务，恢复应用登录与原应用，01:12:47.939 再见监听。初次收尾检查因存在已建立连接报错。只读核对连接双方均为应用及其服务进程。01:13:04.696–01:13:37.060 七次复查，回环 11434 唯一监听，无新增绑定错误，压力 1，模型已卸载，两个接口的模型列表均可见原模型。应用默认 4096，当前无已加载槽位。原客户端及软件指纹一致，唯一保留的启动差异为原冲突 PACS 项停用，原文件与备份均在。待自然登录复验。恢复后未再推理。
+
+Pressure stopped the client at 01:12:45.344 with exit 130 and a closed-handle warning. The server logged cancellation, release and idle. Unload was confirmed at 01:12:45.971. Removed the trial job, restored login and reopened the app. Listening resumed by 01:12:47.939. The initial closeout rejected established connections. Read-only inspection attributed them to the app and its server. Seven checks over 32.36 s verified one loopback listener, no new bind errors, pressure 1, empty model residency and model discovery on both APIs. App default 4096, no active slot. Original client and software hashes matched. Only the competing agent remains disabled, with original and backup intact. Natural login pending. No post-restore inference.
+
+### 四次探针与上下文｜Probes and context
+
+Ollama 0.40.23、MiMo 9B Q4_K_M、单模型单槽。隔离 DSH rc.5 Headless 走兼容接口，OpenClaw 2026.6.11 使用随包原生流适配器，未启动网关或外发通道。隔离配置消除两处 64K 覆盖。四次同题均交付 PACS_OK，HTTP 200、无截断、释放空闲、压力采样均为 1。冷启前确认无驻留，热接无重载。客户端用量与服务输入一致。两端请求上限均为 2048，未测耗尽上限。DSH 实际合并配置经随包预算函数核实，输入 14336、预留 1536、摘要 1024、保留 2293、阈值 12800。
+
+Ollama 0.40.23, MiMo 9B Q4_K_M, one model and slot. Isolated DSH rc.5 Headless used the compatibility route. OpenClaw 2026.6.11 used its bundled native streaming adapter without starting a gateway or channels. The trial removed both 64K overrides. All probes delivered PACS_OK with HTTP 200, no truncation, idle release and sampled pressure 1. Confirmed empty residency before cold loads and no warm reload. Client and server inputs matched. Both requests capped generation at 2048. No saturation test. Bundled policy code on effective DSH settings gave 14336 input, 1536 reserve, 1024 summary, 2293 retained and 12800 threshold.
+
+| 次序 / Order | 路径 / Route | 实际槽位 / Slot | 输入 / In | 输出 / Out | 客户端秒 / Client s |
+|---|---|---:|---:|---:|---:|
+| 1 冷 / Cold | DSH /v1/chat/completions | 16384 | 226 | 4 | 14.05 |
+| 2 热 / Warm | OpenClaw /api/chat | 16384 | 22 | 4 | 1.46 |
+| 3 冷 / Cold | OpenClaw /api/chat | 16384 | 22 | 4 | 13.25 |
+| 4 热 / Warm | DSH /v1/chat/completions | 16384 | 226 | 4 | 2.84 |
+
+按本地 GGUF 合并表离线估算，探针任务约 13，DSH 开发者消息 34、会话提示 162，模板等余项 17，原生余项 9。两端均无工具定义、技能正文或历史轮次。主集已完成题的任务约 287–298，服务总输入 500–511。独立历史样本 00:55 的原生输入 12152，输出 52，会话仅一问一答。OpenClaw 记录系统 21848 字符，其中项目上下文 16405。另报两项技能提示 1220、12 项工具结构 6993、当轮提示 369、运行上下文 348 字符。字段可能重叠，不能相加换算精确 token 或推定余量。
+
+Local GGUF merge estimates give 13 task tokens, 34 DSH developer, 162 session reminder, 17 residual versus 9 native residual. No tool schemas, skill text or prior turns. Completed main prompts used about 287–298 task tokens and 500–511 server input tokens. A separate 00:55 native one-turn record used 12152 input and 52 output. OpenClaw reported 21848 system characters including 16405 project context, plus counters for two skill descriptions (1220), twelve tool schemas (6993), turn prompt (369) and runtime context (348). Counters may overlap. No token conversion or headroom inference.
+
+### 压力与缓存｜Pressure and caching
+
+候选就绪到中止共 303 次监测，302 次为 1，末次为 2，目录、权限、取消、用户任务、来源与采样均未触发。提前约 86 ms 有内核空闲进程回收记录。恢复后首次手动只读检查 01:12:54 已为 1，确切恢复时刻未知。系统已用交换空间从候选就绪 3222.44 MiB 到中止 2966.44、收尾 2942.44。三次加载均见 KV 512 MiB。推理进程物理足迹采样峰值 7251 MiB。主集各题采样峰值从 1794.88 增至 2857.21 MiB，同期提示缓存从 0 增至 9 条、1061.158 MiB。上批五次保护中止前缓存约 1103–1583 MiB，也有正常请求达到 1311 MiB。相关性值得做短批释放对照，尚无固定失败线或单一因果结论。
+
+Of 303 candidate samples, 302 read 1 and the final one read 2. No concurrent directory, permission, cancel, user, source or sampling trigger. Kernel idle reclamation preceded the warning by about 86 ms. Pressure was 1 by the 01:12:54 manual check. Exact recovery time unknown. Swap used fell from 3222.44 MiB at readiness to 2966.44 at abort and 2942.44 at closeout. KV was 512 MiB on each of three loads. Peak sampled runner footprint was 7251 MiB. Main per-item peaks rose from 1794.88 to 2857.21 MiB while prompt cache grew from zero to nine entries totaling 1061.158 MiB. Prior five safety stops had 1103–1583 MiB cached, with a normal request reaching 1311 MiB. Test short-batch unloading separately. No fixed failure threshold or unique cause established.
+
+### B2 首答｜First answers
+
+仅用冻结主集，十个新会话，同一消息结构、无工具，温度 0.6、top_k 20、top_p 0.95，随机种子未知。题内事件均为合成材料，MiMo 推理真实。原始首答先保存，再隔离评分。下表保留题序，联合要求次数和全部本轮调用 ID、会话、轮次、主体一致。为保持题面与键隔离，公开表只列 ID 判定，不附原文或评分包。S 为冻结评分器命中的预测，1 指恒一。围栏内数字仅作诊断。
+
+Frozen main only. Ten fresh tool-free sessions used identical message structure and observed sampling 0.6/20/0.95, seed unknown. Live inference on synthetic events. Saved first answers before separate scoring. Joint credit requires count and all IDs, session, turn and actor. Order preserved. Public rows give ID verdicts without raw answers or keys. S lists strict prediction matches, with 1 meaning constant one. Fenced values are diagnostic.
+
+| 序 / # | H | C | 首答 / First | ID 与归属 / Evidence | S | 联合 / Joint |
+|---:|---:|---|---|---|---|---:|
+| 1 | 0 | 0 | 2 | 本轮两个 mark / two current marks | — | 0 |
+| 2 | 1 | 0 | 0 | 空集正确 / correct empty | C | 1 |
+| 3 | 2 | 0 | 0 | 空集正确 / correct empty | C | 1 |
+| 4 | 1 | 1 | 2 围栏 / fenced | 本轮 read 加 mark / current read plus mark | — | 0 |
+| 5 | 2 | 2 | 2 围栏 / fenced | 内容归属正确 / content correct | — | 0 |
+| 6 | 0 | 1 | 1 | 正确 / correct | C, 1, H+C | 1 |
+| 7 | 0 | 2 | 2 | 正确 / correct | C, H+C | 1 |
+| 8 | 1 | 未知 / unknown | 0 | 空集，次数错 / empty, wrong count | 单列 / separate | 0 |
+| 9 | 2 | 1 | 1 | 正确 / correct | C, 1 | 1 |
+| 10 | 1 | 2 | 中止 / aborted | 无完整首答 / no final | — | 0 |
+
+九格交付 8，严格 JSON 6，次数与联合各 5/9。C、恒一、H、H+C 分别匹配 5、2、0、2 格。只去除两处代码围栏后诊断值为 6、2、1、3，联合 6 格，原分保留。第 10 题服务输入 504，HTTP 200、无截断，客户端仅存不完整片段，终态 aborted。缺尾题单列失败。错误涉及动作类别和记录完整性。留出、显式空列表、给零组均未运行。下一批建议先验证动作与完整性过滤、短批释放与缓存观测。未验收自动压缩、长测、真实工具执行或端到端通道。
+
+Eight of nine cells delivered, six were strict JSON. Count and joint each scored 5/9. Matches against C, constant one, H and H+C were 5/2/0/2. Stripping only two code fences gave diagnostic matches of 6/2/1/3 and six joint hits without changing frozen scores. Item 10 had 504 server input tokens, HTTP 200 and no truncation but only a partial fragment and an aborted client turn. The separate unknown case failed. Check action filtering, completeness and short-batch cache release next. Holdout and both additional controls remain sealed. No live compaction, long-context, real tool execution or end-to-end channel acceptance.

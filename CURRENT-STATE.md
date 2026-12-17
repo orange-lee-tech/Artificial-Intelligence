@@ -1,6 +1,6 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-15 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2026-12-18 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
@@ -8,7 +8,9 @@
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
-[工程日志 / Engineering log](docs/PACS-ENGINEERING-LOG.md) · 2026-12-17 本机只读复核、所有者决策与下一批实验。未改变验收状态。 / Local review, owner decisions and next experiments. Acceptance unchanged.
+[工程日志 / Engineering log](docs/PACS-ENGINEERING-LOG.md) · 2026-12-18 C 方案四次短探针通过，主集末题压力中止，九格严格联合 5/9，缺尾题失败。候选已撤，原客户端配置不变。Ollama.app 恢复唯一监听及登录设置，默认 4096，收尾无驻留模型，原冲突 PACS 启动项已停用。下表 64K 为历史记录。待自然登录复查。整体验收不变。
+
+Four short probes passed. Pressure stopped the final main item. Strict joint 5/9, missing-tail case failed. Trial removed, original client settings unchanged. Ollama.app restored as sole listener with its login setting, default 4096 and no resident model at closeout. Competing PACS job disabled. The 64K entry below is historical. Recheck after natural login. Overall acceptance unchanged.
 
 ## 1. 目标与职责｜Mission and roles
 
