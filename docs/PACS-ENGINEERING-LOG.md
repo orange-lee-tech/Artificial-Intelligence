@@ -208,3 +208,78 @@ Cross historical H and current C counts 0, 1 and 2 in nine complete cells. Fix a
 Ask for current count first, then supporting IDs and attribution. Compare first answers with C, constant one, H and H+C. Require correct count and IDs jointly. If only C=0 fails, compare complete logs with no relevant entries against explicit empty lists. Supplying zero is assisted reporting. These are hypotheses, not causal findings.
 
 **交接**　先完成只读诊断和离线材料，结果按批追加。保持现行验收与权限边界。 / Local Codex resumes with diagnostics and offline preparation. Append results without changing acceptance or authority.
+
+## 2026-12-17 · P0 端口归属与 B2 离线材料｜Port ownership and offline controls
+
+基线 `1cea9147126d`。安全快进，工作区守卫通过，前批私有文件 372/372 校验一致。以下为上海本地时间。仅查现有状态和日志、离线运行函数及准备合成材料。无新增推理、长测、应用停止、服务重启、配置或权限变更。原验收不变。
+
+Base `1cea9147126d`. Fast-forwarded with a clean tree and passing guard. All 372 prior private file hashes matched. Times are local to Shanghai. Read existing state and logs, evaluated functions offline and prepared synthetic fixtures. No new inference, long runs, application stops, service restarts, configuration or permission changes. Acceptance unchanged.
+
+### P0 · 两个启动来源，一个监听者｜Two launch paths, one listener
+
+- 12 月 11 日 PACS 用户启动项成功监听回环 11434，最后一条可见成功请求在 15 日 21:20:42。其后日志连续出现地址占用错误。启动项文件与 WP-20261215 指纹一致，登录加载、持续保活、10 秒节流，指定 65,536。 / The PACS user agent listened on loopback 11434 on Dec 11. Its last recorded success was Dec 15 at 21:20:42, followed by bind failures. Its WP-20261215 fingerprint is unchanged. It loads at login with keep-alive, ten-second throttling and a 65,536 setting.
+- 系统重启记录在 15 日 22:08、16 日 22:35、17 日 17:11。16 日 09:29:20 已有应用服务 0.40.21 监听。Ollama.app 日志显示登录注册已启用，内置启动项登录加载。16 日 22:36:21 更新后的 0.40.22 接管监听，17 日 19:47:05 应用更新至 0.40.23 后仍持有端口。首次绑定竞争的精确顺序和人工操作未知。 / Reboots occurred Dec 15 at 22:08, Dec 16 at 22:35 and Dec 17 at 17:11. App logs show a 0.40.21 listener by Dec 16 at 09:29:20 and enabled login registration. After app updates, 0.40.22 listened at 22:36:21 and 0.40.23 on Dec 17 at 19:47:05. The first race and human actions remain unresolved.
+- 17 日 20:51 进程链为 Ollama.app → serve → 推理进程。唯一监听者是应用子进程。两个入口使用同一可执行文件和端点。20:55:45–20:56:07 监听者不变，PACS 尝试序号 411→412→413、退出 1，错误文件每次增长 64 字节且末行为端口占用。上午 11:27–11:47 另有 119 条启动项 inactive 记录。 / At 20:51 the app's server child owned the only socket and parented the runner. Both launch paths target the same executable and endpoint. From 20:55:45 to 20:56:07 the owner stayed fixed as PACS launches advanced 411→412→413 with exit 1 and successive 64-byte bind errors. The earlier 11:27–11:47 window had 119 inactive records.
+
+应用服务按 11.8 GiB 可见显存选择默认 4,096。17 日同一版服务在 11:06 和 12:07 的原生聊天请求使用 65,536，而中间 8 次加载、64 次兼容接口实验均使用 4,096 单槽。20:51 观察到 65,536，系统压力等级 2。20:57 模型已卸载，20:58 压力等级 1。此为晚间独立采样。现有 OpenClaw 原生路径显式请求 65,536 的配置与转换代码吻合，DSH 配置声明 65,536，未见同等原生参数。没有逐请求正文和完整客户端身份映射，不能仅凭接口确定发起方。证据来自系统启动记录、监听快照、应用及服务轮转日志、PACS 启动项和本机原生适配器。
+
+The app selected a 4,096 default from 11.8 GiB reported VRAM. On Dec 17 the same server version ran native chat with 65,536 at 11:06 and 12:07. Eight intervening loads served all 64 compatibility requests at 4,096 on one slot. A 65,536 model was observed at 20:51 and absent at 20:57. Separate evening pressure samples were 2 at 20:51 and 1 at 20:58. OpenClaw's configured 65,536 matches its native option mapping. DSH declares 65,536 without an equivalent observed native override. Missing request bodies and caller mapping limit attribution. Sources include OS startup history, socket snapshots, rotated app/server logs, the PACS job and the local adapter.
+
+### P0 · 中止与正常对照｜Abort and control timeline
+
+表列 DSH 末事件、该次输入、HTTP、最近内核空闲进程回收距离、后续卸载请求时间及正常对照。回收列只列末事件前一秒内的相关系统记录，不代表推理进程被杀。耗时与事件摘要见上批。
+
+Rows show DSH terminal time, input, HTTP, nearest kernel idle-process reclamation within the preceding second, subsequent unload request and completed controls. Reclamation does not establish a runner kill. See the prior batch for durations and event digests.
+
+| 案例 / Case | 末事件 / End | 输入 / Input | HTTP | 回收提前 / Lead | 卸载 / Unload | 正常对照末时及输入 / Control end and input |
+|---|---|---:|---|---|---|---|
+| prior-aborted | 11:33:35.773 | 565 | 500 | — | 11:34:20 | 11:34:46 · 565→638 |
+| Rm0 越界 / boundary | 11:35:31.376 | 625→694 | 200→500 | — | 11:37:12 | Rs0 · 0 read |
+| check-Rp1 | 11:38:42.737 | 669 | 500 | 374 ms | 11:38:44 | 11:46:00 · 713 |
+| check-BN-0-2 | 11:40:46.310 | 566 | 500 | 401 ms | 11:40:48 | 11:46:12 · 610 |
+| check-BR-m-0 | 11:42:19.780 | 722 | 200 | 69 ms | 11:42:21 | 11:46:33 · 997 |
+| check-Hp0 | 11:44:34.364 | 580 | 200 | 272 ms | 11:44:50 | 11:46:43 · 657 |
+
+上批监控约每 0.4 秒检查压力等级等于 1 且实验目录为空。两个条件共用停止原因。目录修改时间早于实验且复查为空，四次复核中止附近有系统回收，支持压力解释。首次中止最近回收记录早约 103 秒，缺同期内核旁证。无逐次原始压力值、进程足迹或恢复时刻。不能将五次全部定性为内存耗尽。六次均由客户端控制逻辑发出 SIGINT，退出 130 并有关闭句柄警告。四个 500 中三个属压力或目录分支，一个属越界。另两次复核 HTTP 200 仍中止。
+
+The prior monitor sampled roughly every 0.4 s, requiring pressure level 1 and an empty lab. Both conditions shared a stop label. Directory timestamps predate testing and the directory remains empty. Four interrupted reviews coincide with reclamation. The nearest record for the first stop was about 103 s earlier. Missing per-poll levels, footprints and recovery times preclude an OOM diagnosis. Six client SIGINT stops exited 130 with flush warnings. Three 500s followed the combined safety branch and one followed a scope violation. Two interrupted reviews returned 200.
+
+64 次按时间窗、任务号与输入逐一核对，均记录 truncated=0。六个中止末请求在服务日志中依次见 HTTP、取消、槽位释放、空闲。正常请求先释放并空闲，再记 HTTP。模型卸载发生更晚。重新满足启动条件及补测完成只证明后续可用。补测继承历史，不能作等条件因果比较。
+
+All 64 requests matched by window, task and input with truncated=0. For each final interrupted request server log order was HTTP, cancellation, slot release, idle. Normal completions logged release and idle before HTTP. Unload was later. Subsequent admission and completed attempts establish availability only. Resumed history differs.
+
+### P0 · 容量与管理候选｜Capacity and ownership candidates
+
+16 GiB 统一内存，原厂 DSH rc.5。16 份组件记录一致，比例 0.80/0.16，无目标覆盖。输入预算为窗口减回答上限。表中前三行是拒绝对照，全表用随包 resolveCompactSpec 离线计算。余量与摘要输出上限分别给出。KV 仅按同模型实测 4K 的 128 MiB 和 64K 的 2,048 MiB 线性插值，中间档未经实机验证。
+
+On the 16 GiB host, 16 stock rc.5 component snapshots agree on ratios 0.80/0.16 and no target overrides. Input budget equals window minus output cap. The first three rows are rejection controls. All rows use the bundled resolveCompactSpec offline. KV estimates interpolate between measured 128 MiB at 4K and 2,048 MiB at 64K. Intermediate tiers are untested.
+
+| 窗口 / Window | 回答 / Output | 输入 / Input | 余量 / Reserve | 摘要 / Summary | 尾部 / Tail | 阈值或拒因 / Threshold or rejection | KV MiB |
+|---:|---:|---:|---:|---:|---:|---|---:|
+| 4096 | 8192 | −4096 | 65536 | 65536 | — | 无消息预算 / no message budget | 128 |
+| 65536 | 8192 | 57344 | 65536 | 65536 | — | 压力预算 −8192 / negative pressure budget | 2048 |
+| 65536 | 8192 | 57344 | 57343 | 65536 | 9175 | 1 ≤ 尾部 / tail too large | 2048 |
+| 4096 | 512 | 3584 | 768 | 512 | 573 | 2816 | 128 |
+| 8192 | 1024 | 7168 | 1536 | 1024 | 1146 | 5632 | 256 |
+| 16384 | 2048 | 14336 | 1536 | 1024 | 2293 | 12800 | 512 |
+| 16384 | 2048 | 14336 | 3072 | 2048 | 2293 | 11264 | 512 |
+| 32768 | 4096 | 28672 | 6144 | 4096 | 4587 | 22528 | 1024 |
+| 65536 | 8192 | 57344 | 8192 | 4096 | 9175 | 49152 | 2048 |
+
+17 日 00:53–20:51 的 16 条原生聊天输入为 12,141–12,156。首选验证 16K、回答 2,048、余量 1,536、摘要 1,024，保留 2,293，阈值 12,800。相对最大观测输入仅余 644 到阈值，需核实两端计量。若需更多余量先缩短材料。8K 仅短任务。32K/64K 暂缓。权重缓冲约 5,358 MiB，KV 以外还有计算缓冲和系统负荷。函数接受不保证内存安全或摘要质量。
+
+Sixteen native chat inputs from 00:53 to 20:51 were 12,141–12,156. First validate 16K with 2,048 output, 1,536 reserve, 1,024 summary, 2,293 retained and a 12,800 threshold. Only 644 tokens separate the largest observed input and that threshold. Verify both meters and shorten material if necessary. Restrict 8K to short tasks and defer 32K/64K. Model buffers total about 5,358 MiB before KV, compute and system load. Function acceptance cannot certify memory safety or summary quality.
+
+**仅提案，待维护授权。** 保留一个 PACS 管理的回环服务，撤销应用自动启动冲突，固定版本、单槽及两客户端的请求上限。维护前保留可恢复配置、启动注册状态及指纹。确认无在途任务后分步交接。若监听者、实际容量、压力或恢复验证失败，撤回候选，恢复原应用服务和客户端快照，保持冲突项暂停，单独确认是否恢复原双启动状态。验收需跨登录复核唯一监听者、无新绑定失败、两接口冷暖加载容量、请求后释放、压力恢复、压缩阈值前后和工具配对。新增监测应分别记压力值、目录状态、进程足迹、交换增量及停止和恢复时间。
+
+**Proposal pending maintenance approval.** Use one PACS-managed loopback service, remove conflicting app autostart, pin the runtime, one slot and both clients' limits. Preserve recoverable settings, launch state and hashes. Drain active work before staged transfer. On failure restore the prior app owner and client snapshots with the conflicting job held, subject to approved rollback scope. Verify unique ownership across login, no new bind errors, both interfaces cold and warm, release, pressure recovery, threshold behavior and tool pairing. Record pressure level, directory state, footprints, swap deltas and stop/recovery times independently.
+
+### B2 · 材料冻结｜Frozen offline materials
+
+本地脱敏批次 `CODEX-20261217-P0-B2`。主集与换名换序留出集各 9 个完整格、1 个缺尾未知、3 个显式空列表、3 个外部给零辅助，共 32 题。相同原记录的对照只改变附加提示，20 份原记录中 80 个事件 ID 唯一。角色固定为 user，每个时段两行，以非 read 事件补位。评分键隔离。先答次数，再核调用 ID 及会话、轮次、主体。只有错误集中于 C=0 才比较空列表，外部给零单列。
+
+Local sanitized batch `CODEX-20261217-P0-B2`. Main and renamed, reordered holdout each contain nine complete cells, one unknown tail, three explicit empty lists and three assisted zeros. Paired variants share their base events. The 20 source records have 80 distinct event IDs, a fixed user role and two rows per period with non-read fillers. Keys are separate. Check count first, then IDs, session, turn and actor. Gate the empty-list comparison on errors confined to C=0. Keep supplied zeros separate.
+
+离线评分自检，每套标准答案对 C、恒 1、H、H+C 各命中 9、3、3、3 格，联合正确 9 格。恒 1 且无 ID 的伪答次数对 3 格、联合对 0 格。未知另计，重复 ID、错主体、缺答等均有负例。解包后重建的材料和评分键逐字节一致。主集、留出、空列表、辅助、评分包 SHA-256 前缀依次为 `39845e7de6b4`、`ed7bf8fcc392`、`9a9840b6916c`、`25ce920cd55b`、`f03f052224da`。无模型成绩或根因结论。
+
+Offline scoring self-tests on both decks gave oracle matches of 9/3/3/3 against C, constant one, H and H+C, with nine joint hits. Constant one without IDs scored three counts and zero joint hits. Unknown is separate. Negative controls include duplicate IDs, wrong actors and missing answers. Rebuilt files matched byte for byte. Hash prefixes above follow main, holdout, empty-list, assisted and scoring archive order. No model score or causal claim.
