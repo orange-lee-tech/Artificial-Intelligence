@@ -68,3 +68,11 @@ Before dispatch process authenticated feedback by task, revision and unique even
 
 **交接**　下一位写入者先读 main、此条目和相关原始依据。按 B1 → B2 短对照推进，D 可并行准备离线样本。新增结果逐批追加，不覆盖本轮失败。文档提交后由本机 Codex 恢复日常主写入。  
 **Handoff** — Read current main, this entry and supporting evidence. Proceed from B1 to short B2 probes. Prepare D fixtures independently. Append batch results without overwriting failures. Local Codex resumes routine writing after this documentation commit.
+
+## 2026-12-17 · B1/B2 · 离线首批｜Offline batch 1
+
+基线 `b449789d69b9`。新增 [本机施工单](PACS-B1-B2.md)、[离线工具](../tools/pacs-b1-b2.mjs) 与 [测试](../tools/pacs-b1-b2.test.mjs)。云端 Node 24.24.0 合成测试 21/21 通过。四案模拟计数、拒绝分流、缺尾与归属异常、预算边界和十份阅读探针已检查。默认预算演算 −8192，不代表实际配置。  
+Baseline `b449789d69b9`. See the local brief, offline tool and tests above. Cloud Node 24.24.0 passed 21/21 synthetic checks covering projected counts, denials, incomplete and mixed events, budget boundaries and ten reading probes. Default arithmetic gives −8192, effective settings unknown.
+
+决定拆分模拟记录辨读和真实执行自述，避免把读题成功计为自主执行。未访问私有日志、修改私有脚本、调用 MiMo、切换配置或实发。下一步由本机 Codex 核实投影及配置，运行短对照，按证据追加。  
+Separate simulated comprehension from live action reporting. No private log access, private script edits, MiMo calls, configuration changes or live messages. Local Codex resumes writing after verifying projections and settings, then appends short-control results.
