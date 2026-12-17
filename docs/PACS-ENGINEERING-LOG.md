@@ -283,3 +283,23 @@ Local sanitized batch `CODEX-20261217-P0-B2`. Main and renamed, reordered holdou
 离线评分自检，每套标准答案对 C、恒 1、H、H+C 各命中 9、3、3、3 格，联合正确 9 格。恒 1 且无 ID 的伪答次数对 3 格、联合对 0 格。未知另计，重复 ID、错主体、缺答等均有负例。解包后重建的材料和评分键逐字节一致。主集、留出、空列表、辅助、评分包 SHA-256 前缀依次为 `39845e7de6b4`、`ed7bf8fcc392`、`9a9840b6916c`、`25ce920cd55b`、`f03f052224da`。无模型成绩或根因结论。
 
 Offline scoring self-tests on both decks gave oracle matches of 9/3/3/3 against C, constant one, H and H+C, with nine joint hits. Constant one without IDs scored three counts and zero joint hits. Unknown is separate. Negative controls include duplicate IDs, wrong actors and missing answers. Rebuilt files matched byte for byte. Hash prefixes above follow main, holdout, empty-list, assisted and scoring archive order. No model score or causal claim.
+
+## 2026-12-18 · 第二批复核与维护提案｜Batch 2 review and maintenance proposal
+
+[本机诊断 / Local diagnostics](https://github.com/orange-lee-tech/Artificial-Intelligence/blob/5fd5be8d66ad1b76f489f342699a3fac1517f315/docs/PACS-ENGINEERING-LOG.md#L212) 的日志哈希与交接一致。云端未查私有原件。仅认可诊断与离线准备范围，未批准或实施服务调整。 / Log hash matches the handoff. Private originals were not inspected remotely. Only diagnosis and offline preparation reviewed. No runtime change authorized or applied.
+
+**候选与反证。** 优先试 C，单槽 16,384，输出 2,048，预留 1,536，摘要 1,024，尾部 2,293，DSH 阈值 12,800。与 4K 相比 KV 估计增加 384 MiB，不能假定能修复 4K 下的压力中止。12,800 − 12,156 = 644 跨客户端、跨计量，仅是算术差。D 的阈值更低，同为 16K，不能作为降低 KV 的依据。  
+**Candidate and limits.** Test C first with one slot and the parameters above. Estimated KV rises by 384 MiB over 4K. Pressure relief is unproven. The 644-token difference compares different clients and meters. D triggers earlier at the same slot capacity.
+
+**维护前可做。** 只读复核当前监听和在途任务。离线拆分压力、目录、权限、用户取消及采样失败原因，同一时间可多选。分别保存压力原值、进程足迹、交换增量和停止、释放、恢复时间。用模拟事件验证停止分支。核验材料清单、题面与评分键隔离。未获维护授权不改登录项、服务或客户端。  
+**Before maintenance.** Recheck listener and active work read-only. Test independent stop reasons offline, allowing simultaneous triggers. Preserve pressure readings, memory footprint, swap deltas and stop/release/recovery times. Verify fixture separation. Do not alter startup, services or clients without owner approval.
+
+**获单独授权后依次执行，任何一步失败即停止扩大范围。**  
+**Only after separate authorization, proceed in order and contain failures.**
+
+1. 确认空闲并保存两套启动状态、服务及客户端配置和指纹。先确认可用回退路径。候选由 PACS LaunchAgent 唯一管理，暂时关闭应用自动启动并正常退出，避免双重保活。不重启整机。失败恢复原应用服务及客户端，旧冲突启动项保持停用并记录差异。登录后持久性留待下一次正常登录复验。  
+   Verify idle state and snapshot both launchers, service and clients. Confirm rollback first. Use the PACS agent alone for the trial. Disable app autostart temporarily and quit gracefully. No host reboot. On failure restore app ownership and client snapshots, keeping the conflicting agent disabled and recording the deviation. Recheck at next normal login.
+2. 隔离客户端候选，先 DSH 冷启再原生热接，反序复验，单槽串行。每次记录请求路径、实际加载容量、客户端上限、服务响应、重载、截断及回收。显式检查原生 64K 覆盖。不能因首个客户端已加载 16K 就判定第二个也通过。无外发。  
+   Use isolated client profiles. Test DSH cold then native warm, then reverse. Check each route, slot capacity, output limit, reloads, truncation and recovery. Check native 64K overrides explicitly. No outbound messaging.
+3. 两条路径均稳定、无越界且恢复可证后，才跑冻结主集 9+1，先留首答再评分，次数和证据联合正确分开报告。压力异常、来源漂移或用户工作出现时让位。短测不能签收自动压缩。后续单独校准 DSH 计量与服务端输入，再测跨阈值、配对和恢复。  
+   Only after both routes are stable and recovery is verified, run the frozen 9+1 main set. Preserve initial outputs and report count and joint accuracy separately. Yield on pressure, drift or user work. Short tests do not certify compaction. Calibrate DSH against server input before separate threshold, pairing and recovery trials.
