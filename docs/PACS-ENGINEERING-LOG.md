@@ -303,3 +303,8 @@ Offline scoring self-tests on both decks gave oracle matches of 9/3/3/3 against 
    Use isolated client profiles. Test DSH cold then native warm, then reverse. Check each route, slot capacity, output limit, reloads, truncation and recovery. Check native 64K overrides explicitly. No outbound messaging.
 3. 两条路径均稳定、无越界且恢复可证后，才跑冻结主集 9+1，先留首答再评分，次数和证据联合正确分开报告。压力异常、来源漂移或用户工作出现时让位。短测不能签收自动压缩。后续单独校准 DSH 计量与服务端输入，再测跨阈值、配对和恢复。  
    Only after both routes are stable and recovery is verified, run the frozen 9+1 main set. Preserve initial outputs and report count and joint accuracy separately. Yield on pressure, drift or user work. Short tests do not certify compaction. Calibrate DSH against server input before separate threshold, pairing and recovery trials.
+
+## 2026-12-18 · 选择 C｜Option C selected
+
+所有者同意[第三批受控维护与短测](PACS-ROUND3-C.md)。此记录更新上一条的待授权状态，尚无本机执行结果。候选结束后恢复原应用服务与客户端，保留冲突项停用。正式生产切换和长测仍未授权。  
+The owner selected the [bounded third trial](PACS-ROUND3-C.md). This supersedes the pending decision above. No local result yet. Restore the app and clients after testing, keeping the conflicting launcher disabled. No production cutover or long tests.
