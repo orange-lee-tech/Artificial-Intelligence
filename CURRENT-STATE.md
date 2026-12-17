@@ -8,6 +8,8 @@
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
+[工程日志 / Engineering log](docs/PACS-ENGINEERING-LOG.md) · 2026-12-17 本机只读复核、所有者决策与下一批实验。未改变验收状态。 / Local review, owner decisions and next experiments. Acceptance unchanged.
+
 ## 1. 目标与职责｜Mission and roles
 
 PACS 迁移的是工作能力而非长提示词。DSH 为本地主工作环境，MiMo 为本地推理核心，OpenClaw/微信为远程入口。ChatGPT 负责架构、独立审查和可在云端验证的公开资产施工，Codex 负责本机施工和 main 的日常主写入，MiMo 承担适合的真实任务。  
