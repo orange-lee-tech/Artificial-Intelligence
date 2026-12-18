@@ -370,3 +370,17 @@ Frozen main only. Ten fresh tool-free sessions used identical message structure 
 九格交付 8，严格 JSON 6，次数与联合各 5/9。C、恒一、H、H+C 分别匹配 5、2、0、2 格。只去除两处代码围栏后诊断值为 6、2、1、3，联合 6 格，原分保留。第 10 题服务输入 504，HTTP 200、无截断，客户端仅存不完整片段，终态 aborted。缺尾题单列失败。错误涉及动作类别和记录完整性。留出、显式空列表、给零组均未运行。下一批建议先验证动作与完整性过滤、短批释放与缓存观测。未验收自动压缩、长测、真实工具执行或端到端通道。
 
 Eight of nine cells delivered, six were strict JSON. Count and joint each scored 5/9. Matches against C, constant one, H and H+C were 5/2/0/2. Stripping only two code fences gave diagnostic matches of 6/2/1/3 and six joint hits without changing frozen scores. Item 10 had 504 server input tokens, HTTP 200 and no truncation but only a partial fragment and an aborted client turn. The separate unknown case failed. Check action filtering, completeness and short-batch cache release next. Holdout and both additional controls remain sealed. No live compaction, long-context, real tool execution or end-to-end channel acceptance.
+
+## 2026-12-18 · 第三批交接复核与第四批提案｜Round 3 review and Round 4 proposal
+
+[第三批记录 / Round 3](https://github.com/orange-lee-tech/Artificial-Intelligence/blob/5c5101f188b257e1a588cbbd7faa9b72646612f6/docs/PACS-ENGINEERING-LOG.md#L312) 的日志哈希与交接一致。云端未核验私有原件。第三批维护授权已用毕。候选已撤，收尾时应用唯一监听、无驻留模型，登录后持久性待查。以下是待验证设计，不代表新维护授权。  
+The linked log hash matches the handoff. No remote access to private originals. The one-time window ended with the candidate removed, app ownership restored and no resident model. Login persistence remains open. This proposal grants no new maintenance authority.
+
+**评分复算。** 按严格可解析的六格，C、恒一、H、H+C 分别吻合 5、2、0、2 格。正式联合 5/9。其余四格按主要损失拆为两格混入本轮 mark（其中一格另有围栏）、一格仅格式失败、一格未交付。缺尾题另计 0/1。无法由此判定历史归属已解决。  
+The six strictly parsed cells match C, constant one, H and H+C in 5/2/0/2 cases. Joint 5/9 stands. Primary losses were two current-turn mark inclusions (one also fenced), one format-only failure and one abort. Missing-tail 0/1 separately. Historical attribution remains open.
+
+**可先离线做。** 用已有首答和新合成反例，独立比较原始事件与模型所列 ID 集合。分别核对会话、轮次、主体、动作、对象、实际派发、去重和遗漏。完整投影才给精确次数，缺尾保留已证下限和总数未知。冻结分与辅助纠错分分列，不打开留出、空列表与告知答案组。对 OpenClaw 先按五份注入文件和工具定义拆分必要常驻项与按需项，保留权限、安全和目标，字符量不作 token 比例。  
+Offline, compare claimed and eligible ID sets, including missing calls, scope, action, object, dispatch and duplicates. For incomplete evidence retain a verified lower bound and unknown total. Separate assisted from frozen scores and keep unused decks sealed. Inventory OpenClaw file and tool injection without removing safeguards or equating characters with tokens.
+
+**短测候选，需新窗口。** 主集进程足迹增量 1062.33 MiB，提示缓存增量约 1061.16 MiB。先用无评分、等长新材料，保持模型、服务版本、16K 单槽、输出上限和任务顺序一致。每组从确认卸载的冷态开始，比较连续六题与三题后空闲卸载再三题。记录冷载、逐题缓存、足迹、压力、耗时、完成及恢复。压力异常即停，不追求复现告警。仅能评估卸载策略的代价与效果。单独归因需同版本可证的独立缓存控制以及其他条件匹配。不得假设存在相关开关。  
+A new window is required. Footprint rose 1062.33 MiB alongside roughly 1061.16 MiB of prompt cache. Use fresh unscored matched short inputs. Compare six continuous tasks with two batches of three separated by verified idle unload. Start both cold and hold model, version, single 16K slot, output cap and order fixed. Track load, cache, footprint, pressure, latency, completion and recovery. Stop at abnormal pressure. Unloading tests a policy. Cache attribution needs a verified independent control with other factors matched.
