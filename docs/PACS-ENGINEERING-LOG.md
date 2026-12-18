@@ -384,3 +384,8 @@ Offline, compare claimed and eligible ID sets, including missing calls, scope, a
 
 **短测候选，需新窗口。** 主集进程足迹增量 1062.33 MiB，提示缓存增量约 1061.16 MiB。先用无评分、等长新材料，保持模型、服务版本、16K 单槽、输出上限和任务顺序一致。每组从确认卸载的冷态开始，比较连续六题与三题后空闲卸载再三题。记录冷载、逐题缓存、足迹、压力、耗时、完成及恢复。压力异常即停，不追求复现告警。仅能评估卸载策略的代价与效果。单独归因需同版本可证的独立缓存控制以及其他条件匹配。不得假设存在相关开关。  
 A new window is required. Footprint rose 1062.33 MiB alongside roughly 1061.16 MiB of prompt cache. Use fresh unscored matched short inputs. Compare six continuous tasks with two batches of three separated by verified idle unload. Start both cold and hold model, version, single 16K slot, output cap and order fixed. Track load, cache, footprint, pressure, latency, completion and recovery. Stop at abnormal pressure. Unloading tests a policy. Cache attribution needs a verified independent control with other factors matched.
+
+## 2026-12-18 · 第四批 C｜Round 4 option C
+
+所有者批准[第四批施工单](PACS-ROUND4-C.md)的三条实验路线及验证通过后的本地生产切换。上一批候选已撤。本条仅登记新授权和工程判据，尚无第四批本机执行结果。正式组合须验证跨过此前第十题中止位置；不满足或切换复验失败则恢复。  
+The owner selected [round 4 C](PACS-ROUND4-C.md), including conditional local production promotion. The round 3 trial was removed. This entry records scope and engineering criteria only. No round 4 execution result yet. Qualify the final combination through the prior tenth-task stop point and recover on failed qualification or post-cutover checks.
