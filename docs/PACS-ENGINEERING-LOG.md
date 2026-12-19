@@ -448,3 +448,11 @@ One live full-agent chat on a routine short question. A 27778-character system m
 **最终已回退，未正式切换。** 通过项为唯一监听、原厂 DSH 预算、四次冷热、两组资源证据及恢复。分批组有一题答错，完整代理输出预算与交付均不合格。最终组合十题未启动，未上线人工释放、工作区精简、影子裁决或任何候选设置。原冲突项继续停用，原应用恢复登录自启并唯一监听，0.40.23 默认 4096、无驻留模型。两个模型列表接口、22 项指纹、压力 1、三个以上重试周期无新增冲突均通过。自然登录持久性未验。建议先离线核清代理估算与实际渲染差额，分开记录主请求与本地摘要的权限、容量及交付，再另窗评估。未验收长期稳定、真实压缩质量或整体一致性。
 
 **Rolled back before production promotion.** Ownership, DSH policy, probes, resource measurements and recovery passed. One split-arm answer was wrong. Full-agent output room and delivery failed. No ten-task final qualification, promotion or post-cutover test. No change to production content, release policy or adjudication. The competing job remains disabled. App login and sole listener restored, 0.40.23 default 4096, no loaded model. Both discovery endpoints, 22 hashes, pressure 1 and over three retry intervals without new bind failures verified. Natural login unverified. Reconcile estimated versus rendered tokens offline and separately guard main and summary requests, then re-evaluate in a future window. No long-term, compaction-quality or general conformance acceptance.
+
+## 2026-12-19 · 第四批复核与微信事件调查｜Round 4 review and WeChat triage
+
+[第四批](https://github.com/orange-lee-tech/Artificial-Intelligence/blob/0aac36f1b75223c59edce9a675dec303626d2539/docs/PACS-ENGINEERING-LOG.md#L393) 日志哈希与报告一致，未核私有原件。已回退。默认代理试验的摘要在发送前被拦截，微信入口另有配置。定时任务投递异常独立调查。  
+Round 4 log hash matched. No private evidence recheck. Rolled back. The default-agent trial blocked a summary before dispatch. The WeChat route has distinct settings. Investigate scheduler delivery independently.
+
+新增[只读调查单](PACS-WECHAT-INCIDENT-REVIEW.md)。截图提示审批超时、上下文溢出及反复压缩提示。优先核实停止指令路由、在途任务及未来触发。当前状态、故障归因及影响范围待本机取证。暂停以新维护替代取证。  
+The [read-only brief](PACS-WECHAT-INCIDENT-REVIEW.md) prioritizes stop routing, active work and future triggers after observed approval timeouts, overflow and repeated compaction notices. Live state, cause and scope remain unverified. Preserve evidence before maintenance.
