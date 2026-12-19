@@ -456,3 +456,21 @@ Round 4 log hash matched. No private evidence recheck. Rolled back. The default-
 
 新增[只读调查单](PACS-WECHAT-INCIDENT-REVIEW.md)。截图提示审批超时、上下文溢出及反复压缩提示。优先核实停止指令路由、在途任务及未来触发。当前状态、故障归因及影响范围待本机取证。暂停以新维护替代取证。  
 The [read-only brief](PACS-WECHAT-INCIDENT-REVIEW.md) prioritizes stop routing, active work and future triggers after observed approval timeouts, overflow and repeated compaction notices. Live state, cause and scope remain unverified. Preserve evidence before maintenance.
+
+## 2026-12-19 · 微信事件只读调查结果｜Read-only WeChat incident findings
+
+按[专项调查单](PACS-WECHAT-INCIDENT-REVIEW.md)核对本机通道缓存、会话、轨迹、网关日志、任务与投递表、配置和安装源码。12 月 15 日的目标查询未交付。19 日下午和晚间复查均无相关在途任务、子代理、流程、网关子进程、待投递或计划重跑证据。两项审批已过期，派生任务均失败结束。原会话保留，后续新消息仍可能触发同一故障。进程内全部瞬时状态和终端已读未知。未重放、发消息、调用模型或改动运行环境，未进入第五批。
+
+Local channel records, session traces, gateway logs, task and delivery tables, configuration and installed code corroborated the [incident review](PACS-WECHAT-INCIDENT-REVIEW.md). The December 15 query remained unanswered. Afternoon and evening checks on December 19 found no related active work, delegates, flows, gateway children, queued delivery or scheduled replay. Both approvals expired and their follow-ups ended in failure. New messages could encounter the preserved state. Volatile state coverage and device read receipts remain incomplete. No replay, outbound test, model invocation, runtime change or Round 5 work by investigators.
+
+**查询与容量。** 原始分支 355 个工具回执中，2 次校验失败，2 次严格内联审查超时，351 次有退出码，其中 321 次检索结果相同。截短重写副本未重复计数。微信独立代理首轮输入 16,431，末轮 65,530 加 6 达到 65,536。服务端历史槽位和逐包上限缺日志。阈值压缩后，两项审批后续请求遇到预检失败，另有会话文件变化异常。没有可靠的插件来源与下载地址交付。
+
+**Query and capacity.** Of 355 original tool results, two failed validation, two required inline program review and expired, and 351 had exit codes. One lookup returned identical content 321 times. Rewritten entries were excluded. The dedicated agent started at 16,431 input tokens and ended at 65,530 plus 6. Historical server slot and request caps remain unverified. Both approval follow-ups encountered precheck failures after threshold compaction. A session file change also surfaced. No verified inventory and download links were delivered.
+
+**控制与恢复。** 三次后续意图均有入站和普通代理编译记录，未命中完整短语中止分支。原查询和审批后续均已结束。首次附带记忆整理。365 是整理后的历史项数。8,200 为最近整理轮用量，16,008 为压缩后历史估算。同口径复算 16,040 降至 16,008，保留起点未变。四次开始通知仅对应一次新摘要写入，重试及两次新入站均未通过预检。源码支持已压缩尾节点阻止重复压缩的解释，缺原始异常。通用预留提示不足以支持调参。
+
+**Control and recovery.** Three inbound intents entered normal agent compilation without matching the exact abort control. The original query and approval follow-ups had ended. A memory flush accompanied the first intent. The 365 count represented prepared history entries. The last flush usage of 8,200 and the post-compaction estimate of 16,008 used different scopes. Comparable estimates fell from 16,040 to 16,008 with an unchanged retention boundary. Four start notices led to one persisted summary. Its retry and two new turns failed precheck. A compacted leaf could block further work under the installed code. The underlying exception is unavailable. The generic reserve hint does not justify tuning.
+
+**独立调度。** 小时任务连续 1,345 条错误可逐条核对，跨模型连接、资源、工作区及投递阶段。与微信查询有约 84 秒重叠，无因果证据。复查间自然新增 5 次生成后鉴权失败，连续错误增至 1,350，独立通道待处理由 44 增至 49。建议另批单项止损、控制优先、受限清单查询、重复结果中止及同口径恢复验收。原件、定位和指纹仅存本机。
+
+**Independent scheduling.** A contiguous suffix of 1,345 errors covered model connectivity, resource, workspace and delivery failures. About 84 seconds overlapped the query, without demonstrated causation. Five subsequent scheduled generations failed delivery authentication, raising the count to 1,350 and pending deliveries on the separate channel from 44 to 49. Consider targeted containment, priority controls, scoped inventory access, repeat detection and comparable recovery metrics under separate authorization. Originals, locators and fingerprints remain local.
