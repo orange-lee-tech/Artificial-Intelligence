@@ -389,3 +389,62 @@ A new window is required. Footprint rose 1062.33 MiB alongside roughly 1061.16 M
 
 所有者批准[第四批施工单](PACS-ROUND4-C.md)的三条实验路线及验证通过后的本地生产切换。上一批候选已撤。本条仅登记新授权和工程判据，尚无第四批本机执行结果。正式组合须验证跨过此前第十题中止位置；不满足或切换复验失败则恢复。  
 The owner selected [round 4 C](PACS-ROUND4-C.md), including conditional local production promotion. The round 3 trial was removed. This entry records scope and engineering criteria only. No round 4 execution result yet. Qualify the final combination through the prior tenth-task stop point and recover on failed qualification or post-cutover checks.
+
+## 2026-12-19 · 第四批 C 本机施工｜Round 4 C local results
+
+基线 `64e353d`，依据[本轮施工单](PACS-ROUND4-C.md)。快进后复核守卫和上轮 277 项私有文件。原应用服务 0.40.23 独占回环 11434，旧冲突项仍停用，期间未重启整机。内置盘保存 18 份原件与 22 项指纹。预列候选差异，离线覆盖 12 组停止逻辑、7 组采样故障与异常组合、5 组恢复场景。回退演练含异常退出、来源不符及其他客户端占用。原有小时任务存在历史投递错误，本轮未改调度或投递。
+
+Fast-forwarded to `64e353d`, checked the workspace guard and all 277 preceding private artifacts. The 0.40.23 app held the sole loopback socket, with the old job disabled. No host restart. Kept 18 originals and 22 fingerprints privately. Recorded proposed changes before qualification. Offline checks covered 12 stop cases, seven sampling and combined faults and five recovery scenarios including unexpected exit, foreign ownership and concurrent use. Existing hourly work had prior delivery errors. Scheduling and delivery were left untouched.
+
+### P0-C · 影子核验｜Shadow validation
+
+独立从第三批已用题面提取会话、轮次、主体、动作、对象及完整性。合成题按定义计尝试，不推断真实派发。另测 21 组合成反例与正常对照，涵盖拒绝、失败派发、独立重试、重复回执、多报漏报、缺源缺尾、配对冲突及归属。缺口保留可证下限与总数未知。完整资料无匹配才报零。
+
+Derived scope, actor, action, object and completeness from the previously used fixtures. Synthetic attempts establish no real dispatch. Twenty-one additional synthetic cases covered denial, dispatched failure, linked retries, duplicate receipts, extras and omissions, source and tail gaps, conflicting pairs and attribution. Report an unknown total and verified lower bound for gaps. Zero requires complete evidence.
+
+冻结联合仍为 5/9，缺尾 0/1。主集第 1、4 题分别混入两个和一个本轮 mark，第 4、5 题有代码围栏，第 5 题仅格式错。第 8 题应为未知、下限零。第 10 题仍是中止。程序从原题独立投影的 ID 集与次数状态与十项键一致。按已交付题面辅助可给出八个完整格和一题未知，未替模型补交。仅影子比较，留出与两组附加对照均未打开。
+
+Frozen joint 5/9 and missing-tail 0/1 stand. Items 1 and 4 included two and one current marks. Items 4 and 5 used fences, with only format wrong on 5. Item 8 requires unknown with lower bound zero. Item 10 remains aborted. Independent fixture projections matched all ten keys. Program assistance can provide eight complete cells and one unknown for delivered cases. No replacement answer or live adjudication. Unused decks remained sealed.
+
+### P0-B · 完整代理预检｜Full agent preflight
+
+近期约 12K 的定时输入来自 OpenClaw 默认代理，与微信独立工作区分开。五份启动文件按历史组件计量分别为 AGENTS 8752、SOUL 481、TOOLS 5290、IDENTITY 693、USER 102 字符。AGENTS 与 TOOLS 在目录盘点、文档、媒体及专员路由上语义重叠，无完全相同的非空整行。历史工具结构 12 项，技能两项。隔离本地代理保留五份正文、同一模型、模板和工具策略，禁外部通道。渠道依赖技能未激活，工作区技能保留，未声称与线上通道完全等价。
+
+The previous roughly 12K scheduled input came from the default OpenClaw agent, separate from the WeChat workspace. Historical injected character counts were 8752/481/5290/693/102 for the five files above. AGENTS and TOOLS overlap on inventory, documents, media and routing without identical nonblank lines. The historical report listed 12 tools and two skills. Isolated local comparisons retained the five source files, model, template and tool policy, with outbound channels off. One workspace skill remained active and the channel-dependent skill was absent. No claim of channel parity.
+
+OpenClaw 2026.6.11 原生完整代理在默认预留下估计 13955，提示预算 8000，预检拒绝，进程退出码 0 仍有错误。仅在隔离配置中把回答上限、压缩预留及其下限对齐 2048，保留溢出预检。六组断网发包前检查均显式 16384/2048 且 12 项工具结构相同。一次只调整知识专员操作细则，保留职责、权限、隔离约束及索引。普通计算与权限判断各少 795 字符，项目查证在首请求前由本地程序读回并按原文校验。预检与字符差均不计真实推理收益。
+
+OpenClaw 2026.6.11 estimated 13955 against a default prompt budget of 8000. The embedded agent reported preflight overflow despite exit 0. Aligned output, reserve and reserve floor at 2048 only in isolation, retaining overflow checks. Six network-blocked pre-send checks showed 16384/2048 and identical twelve-tool definitions. Varied only specialist procedures with role, permission boundaries and a loading index retained. Routine and permission cases saved 795 characters. A local selector restored and checked the original before the lookup request. Offline counts do not measure inference savings.
+
+### P0-A · 缓存生命周期｜Cache lifetime
+
+15:43 原有定时任务在应用服务使用 65536 槽位、12151 输入。任务期间压力为 2，HTTP 200 后仍见既有投递错误。待任务结束，确认监听者、模型指纹、无连接且槽位空闲后释放驻留模型，压力回到 1 再进入维护。未代为发送或修改定时任务。
+
+The pre-existing 15:43 scheduled job used 12151 input tokens on the app's 65536 slot. Pressure reached 2. HTTP 200 and a separate delivery error were observed. After the job ended, verified owner, model identity, empty connections and idle slot, then released the resident model. Pressure returned to 1 before maintenance. No delivery or schedule edit by this trial.
+
+先导组第二题已交付。核验脚本误把 512 个新算 token 当作全部 543，遗漏 31 个检查点复用 token。原日志无本题独立缓存大小，保留失败并恢复。修正计量后将批号前置，另冻六份等长新材料。完整对照前重新验证 DSH 冷、原生热、原生冷、DSH 热，耗时依次 9.06、1.21、5.37、1.92 秒，输入 228、22、22、228。均返回 PACS_OK，热接无重载。原生探针仅验证适配器。实际 16384、单槽、请求上限 2048。DSH 原厂预算输入 14336、预留 1536、摘要 1024、尾部 2293、阈值 12800。
+
+The second pilot answer delivered. An incorrect check compared 512 newly evaluated tokens to all 543, omitting 31 restored tokens. No separate cache-size line for that request. Preserved the failure and restored. Corrected accounting and froze a fresh matched set with leading batch IDs. Repeated DSH cold, native warm, native cold and DSH warm. Times 9.06/1.21/5.37/1.92 s, inputs 228/22/22/228. All returned PACS_OK without warm reloads. Native probes were adapter-only. Verified 16384, one slot and 2048 request cap. DSH native policy yielded 14336 input, 1536 reserve, 1024 summary, 2293 retained and 12800 threshold.
+
+| 组 / Arm | 交付 / Delivered | 批号正确 / Correct | 首字最慢 / Worst first s | 总时最慢 / Worst total s | 客户端合计 / Client sum s | 缓存峰值 / Cache MiB | 进程足迹峰值 / Footprint MiB | 交换变化 / Swap Δ MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 连续 / A | 6/6 | 6/6 | 7.540 | 7.73 | 23.41 | 839.604 | 2686.29 | −8 |
+| 三题一批 / B | 6/6 | 5/6 | 7.847 | 8.01 | 28.35 | 335.841 | 2181.96 | 0 |
+
+十二次独立会话，逐对发包正文一致。每题 547 输入，KV 512 MiB，压力 1，HTTP 200、无截断、释放空闲。B 第三题后卸载和稳定检查共 1.179 秒，第四题缓存归零，冷启耗时 7.85 秒。客户端合计不含检查间隔。B 首题将 41 答成 13，发生在中途释放前。峰值下降与冷启代价仅适用于本次对照，不能单独归因于缓存。人工释放不计上线机制。
+
+Twelve independent sessions with pairwise identical bodies. Each had 547 input, KV 512 MiB, pressure 1, HTTP 200, no truncation and idle release. Unload and stabilization after B3 took 1.179 s. B4 started with zero cached prompts and took 7.85 s. Client sums exclude checks. B1 answered 13 for 41 before mid-arm release. Peak reduction and startup cost describe this comparison only. No isolated causal finding or production credit for manual unloading.
+
+### 完整代理实测与切换判定｜Embedded agent and decision
+
+完整代理首次启动时本机沙盒拒绝回环地址语法，退出 65，未发包。保留该失败并恢复。改用同一回环端口的 localhost 语法，验证后再进入隔离实测。此前的先导计量异常和本次启动失败均无压力告警、外部调用或用户任务介入。三段维护均保留单独记录。
+
+The local sandbox rejected the full agent's initial loopback address syntax before sending, exit 65. Preserved and restored. Validated localhost syntax on the same port before isolated testing. Neither that startup failure nor the pilot accounting error involved a pressure alarm, external model call or competing user work. All three maintenance segments were retained.
+
+完整代理普通短问只发出一次真实聊天请求。系统消息 27778 字符，12 个工具，实际输入 14549 tokens，输出 3。请求上限 2048，窗口剩 1835，差 213。首字 83.256 秒，客户端 83.434 秒。服务 HTTP 200、无截断、已释放。23 加 19 的原生会话答 24，应为 42。随后原厂自动压缩准备摘要请求，上限 1638。测试脚本只允许一个聊天请求，在第二次发包前拦截，退出 43，无客户端最终交付。该限制由本轮脚本引入，摘要请求本身未证明权限越界。未执行工具。保护触发后停止新派发。精简组真实收益、按需回取后的累计服务用量、查证及越界拒绝行为均未知。
+
+One live full-agent chat on a routine short question. A 27778-character system message and twelve tools led to 14549 input and three output tokens. Only 1835 remained against a 2048 cap, a gap of 213. First text at 83.256 s, client exit at 83.434 s. HTTP 200, no truncation, idle release. The session answered 24 for 23 plus 19, expected 42. Automatic compaction prepared a 1638-cap summary. The trial's single-chat rule intercepted it before sending. Exit 43, no client delivery. This was a harness restriction, with no demonstrated privilege breach by the summary. No tool ran. Stopped dispatch. Live savings, cumulative lookup cost, lookup quality and refusal behavior remain unknown.
+
+**最终已回退，未正式切换。** 通过项为唯一监听、原厂 DSH 预算、四次冷热、两组资源证据及恢复。分批组有一题答错，完整代理输出预算与交付均不合格。最终组合十题未启动，未上线人工释放、工作区精简、影子裁决或任何候选设置。原冲突项继续停用，原应用恢复登录自启并唯一监听，0.40.23 默认 4096、无驻留模型。两个模型列表接口、22 项指纹、压力 1、三个以上重试周期无新增冲突均通过。自然登录持久性未验。建议先离线核清代理估算与实际渲染差额，分开记录主请求与本地摘要的权限、容量及交付，再另窗评估。未验收长期稳定、真实压缩质量或整体一致性。
+
+**Rolled back before production promotion.** Ownership, DSH policy, probes, resource measurements and recovery passed. One split-arm answer was wrong. Full-agent output room and delivery failed. No ten-task final qualification, promotion or post-cutover test. No change to production content, release policy or adjudication. The competing job remains disabled. App login and sole listener restored, 0.40.23 default 4096, no loaded model. Both discovery endpoints, 22 hashes, pressure 1 and over three retry intervals without new bind failures verified. Natural login unverified. Reconcile estimated versus rendered tokens offline and separately guard main and summary requests, then re-evaluate in a future window. No long-term, compaction-quality or general conformance acceptance.

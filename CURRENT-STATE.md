@@ -1,6 +1,6 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-18 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2026-12-19 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
@@ -8,9 +8,9 @@
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
-[工程日志 / Engineering log](docs/PACS-ENGINEERING-LOG.md) · 2026-12-18 C 方案四次短探针通过，主集末题压力中止，九格严格联合 5/9，缺尾题失败。候选已撤，原客户端配置不变。Ollama.app 恢复唯一监听及登录设置，默认 4096，收尾无驻留模型，原冲突 PACS 启动项已停用。下表 64K 为历史记录。待自然登录复查。整体验收不变。
+[工程日志 / Engineering log](docs/PACS-ENGINEERING-LOG.md) · 2026-12-19 第四批 C 已回退，未正式切换。16K 冷热探针与分批释放对照已完成。完整代理短问输入 14549，余量不足 2048，答案错误，测试脚本拦截后续摘要，无最终交付。最终十题未启动。原客户端不变，Ollama.app 唯一监听、登录设置已恢复，默认 4096，收尾无驻留模型。旧冲突项仍停用。下表 64K 为历史记录。待自然登录复查。整体验收不变。
 
-Four short probes passed. Pressure stopped the final main item. Strict joint 5/9, missing-tail case failed. Trial removed, original client settings unchanged. Ollama.app restored as sole listener with its login setting, default 4096 and no resident model at closeout. Competing PACS job disabled. The 64K entry below is historical. Recheck after natural login. Overall acceptance unchanged.
+Round 4 C rolled back before promotion. Completed 16K probes and unload comparison. The full-agent short question used 14549 input tokens, leaving less than 2048. The answer was incorrect and the harness blocked follow-up summarization before client delivery. No final ten-task run. Original clients unchanged. Ollama.app restored as sole listener with original login setting, default 4096 and no resident model. Competing job remains disabled. The 64K row below is historical. Natural login pending. Overall acceptance unchanged.
 
 ## 1. 目标与职责｜Mission and roles
 
