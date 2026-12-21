@@ -486,3 +486,14 @@ Based on the linked December 19 findings only. No new host inspection. Comparabl
 2. 复用现有身份核验与控制入口，在会话装配前处理明确暂停、停止和只读状态。区分无在途、已请求、已终止、未确认。含糊目标只澄清，不扩大到全局；引用和否定句不得误触发。用满窗口、无在途、活动子任务、重复消息、跨任务及否定句离线验收。 / Route authenticated controls before context assembly. Distinguish idle, requested, terminated and unknown. Test overflow, idle, active children, duplicates, unrelated work, quotations and negations offline.
 3. 插件清单先用受限本机元数据。分开安装、启用、来源和可验证下载地址。相同目标、等效查询、结果指纹与证据无增量时停止该查询分支，保留部分结果。明确排除有进度分页、状态轮询及对象版本变化。 / Use scoped inventory metadata. Separate installation, activation, provenance and verified links. Stop no-progress lookup branches while preserving partial results. Exempt advancing pagination, legitimate polling and changed objects.
 4. 压缩按相同计量检查请求能否重新通过预检，分别记录开始、摘要落盘、重试、交付。没有新增可压缩内容且预算仍不足时退出重复恢复，保留原会话与必要事实。独立控制入口仍可用。 / Recheck the actual budget with comparable measurements. Separate start, persistence, retry and delivery. Halt futile recovery without destroying history. Keep controls available.
+
+## 2026-12-21 · 补充调查与第五批边界建议｜Follow-up and proposed round 5 scope
+
+复核所有者补交的 12 月 19 日调查输出，未访问私有原件或刷新主机状态。原查询及审批后续均在首条终止消息前结束。既有快速停止分支按规范化完整短语匹配，未识别三条自然语言意图。其后有记忆整理活动，没有写入成功证据。先复用原生中止分支，在记忆整理前分流状态查询、暂停与终止。无在途时应如实回复已结束，不能认领取消。  
+Reviewed the supplied December 19 investigation output, without private records or fresh host checks. The query and follow-ups had ended before the first stop message. Exact normalized phrase matching missed the three intents. Memory processing followed without proven persistence. Reuse native cancellation where applicable and route status, pause and stop before memory work. Report prior completion without claiming a cancellation.
+
+安装版本的常规循环检测据报默认关闭，未见显式启用。先离线核对原生策略覆盖及误报，复测重复结果、变化参数、合法分页和有进展轮询。压缩前后非摘要部分均约 15,287，先检查保留边界是否能移动和预检是否恢复。  
+Generic loop detection was reportedly off by default without an observed override. Evaluate native coverage and false positives offline, including changed arguments, pagination and advancing polls. Non-summary history stayed near 15,287. Check whether retention advances and preflight recovers.
+
+独立周期任务的生成、重试与投递分别治理。建议先刷新状态，经所有者授权仅暂停该任务并验证下一到期点，保留队列与失败证据，不恢复鉴权或重投。第五批未启动。  
+Treat scheduled generation, retries and delivery separately. Refresh state first. With owner approval pause only the identified job and verify the next due window. Preserve queue and failures without reauthentication or replay. Round 5 has not started.
