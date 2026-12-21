@@ -497,3 +497,8 @@ Generic loop detection was reportedly off by default without an observed overrid
 
 独立周期任务的生成、重试与投递分别治理。建议先刷新状态，经所有者授权仅暂停该任务并验证下一到期点，保留队列与失败证据，不恢复鉴权或重投。第五批未启动。  
 Treat scheduled generation, retries and delivery separately. Refresh state first. With owner approval pause only the identified job and verify the next due window. Preserve queue and failures without reauthentication or replay. Round 5 has not started.
+
+## 2026-12-21 · 第五批 1B / 2C｜Round 5 decisions
+
+所有者选择单独暂停 QQ 小时问候、保留配置和队列，四条路线仅隔离施工。[施工单 / Brief](PACS-ROUND5.md)。云端 Node 24.24.0 离线判断示例 33/33 项通过。无生产连接，未核实本机暂停、队列或下一到期点。由本机 Codex 先核对唯一目标并回读后另记结果。  
+Owner selected a single scheduled-job pause with configuration and queue retained, plus four isolated tracks. Cloud Node 24.24.0 passed 33/33 offline example tests. No production connection. Local Codex must verify the target, pause state, queue and next due window separately.
