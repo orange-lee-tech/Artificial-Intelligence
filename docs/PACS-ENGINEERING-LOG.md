@@ -474,3 +474,15 @@ Local channel records, session traces, gateway logs, task and delivery tables, c
 **独立调度。** 小时任务连续 1,345 条错误可逐条核对，跨模型连接、资源、工作区及投递阶段。与微信查询有约 84 秒重叠，无因果证据。复查间自然新增 5 次生成后鉴权失败，连续错误增至 1,350，独立通道待处理由 44 增至 49。建议另批单项止损、控制优先、受限清单查询、重复结果中止及同口径恢复验收。原件、定位和指纹仅存本机。
 
 **Independent scheduling.** A contiguous suffix of 1,345 errors covered model connectivity, resource, workspace and delivery failures. About 84 seconds overlapped the query, without demonstrated causation. Five subsequent scheduled generations failed delivery authentication, raising the count to 1,350 and pending deliveries on the separate channel from 44 to 49. Consider targeted containment, priority controls, scoped inventory access, repeat detection and comparable recovery metrics under separate authorization. Originals, locators and fingerprints remain local.
+
+## 2026-12-21 · 微信事件复核与控制设计草案｜Incident review and proposed controls
+
+依据[12 月 19 日调查](https://github.com/orange-lee-tech/Artificial-Intelligence/blob/e30fd1535dc31cdf8685dd2cf6d66a8624011454/docs/PACS-ENGINEERING-LOG.md#L460)，未复查本机原件或当前状态。更正：8,200 和 16,008 口径不同；同口径减少 32（约 0.20%）。未证明压缩后翻倍，也未证明停止消息取消了原任务。351 条有退出码的回执中 321 条检索内容相同（约 91.5%），不等于 321 条相同命令或连续重试。  
+Based on the linked December 19 findings only. No new host inspection. Comparable history estimates fell by 32 (~0.20%). Different counters do not show doubling. The messages did not establish cancellation. Identical results in 321 of 351 exit-coded records (~91.5%) do not establish identical commands or consecutive retries.
+
+**建议顺序，非执行授权 / Proposed order, no authorization to act**
+
+1. 单独复查小时任务的身份、目的、最近成功、触发计划、失败阶段和待投递队列能否独立重试。先保护队列，避免恢复鉴权时批量补发。暂停单项调度与冻结其历史投递是两种操作，分别评估影响并获批。 / Verify scheduler identity, purpose, last success, next run, failure stages and independent retries. Assess and authorize schedule pause and backlog containment separately. Prevent surprise replay before restoring authentication.
+2. 复用现有身份核验与控制入口，在会话装配前处理明确暂停、停止和只读状态。区分无在途、已请求、已终止、未确认。含糊目标只澄清，不扩大到全局；引用和否定句不得误触发。用满窗口、无在途、活动子任务、重复消息、跨任务及否定句离线验收。 / Route authenticated controls before context assembly. Distinguish idle, requested, terminated and unknown. Test overflow, idle, active children, duplicates, unrelated work, quotations and negations offline.
+3. 插件清单先用受限本机元数据。分开安装、启用、来源和可验证下载地址。相同目标、等效查询、结果指纹与证据无增量时停止该查询分支，保留部分结果。明确排除有进度分页、状态轮询及对象版本变化。 / Use scoped inventory metadata. Separate installation, activation, provenance and verified links. Stop no-progress lookup branches while preserving partial results. Exempt advancing pagination, legitimate polling and changed objects.
+4. 压缩按相同计量检查请求能否重新通过预检，分别记录开始、摘要落盘、重试、交付。没有新增可压缩内容且预算仍不足时退出重复恢复，保留原会话与必要事实。独立控制入口仍可用。 / Recheck the actual budget with comparable measurements. Separate start, persistence, retry and delivery. Halt futile recovery without destroying history. Keep controls available.
