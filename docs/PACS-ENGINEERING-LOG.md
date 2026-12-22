@@ -525,3 +525,20 @@ Owner selected a single scheduled-job pause with configuration and queue retaine
 **失败与后续。** 首轮 68/69，纠正新旧样本时序断言。新增反例再暴露七处缺陷，修复子任务状态、待确认分流、否定与引用、跨状态折叠、计量引用复用及锁回值冲突。脱敏样本两端别名类型不一致曾导致配对失败，修正后独立复核 240 对。首轮失败及隔离启动错误留本机。后续先验证原生会话级中止的影响范围、跨进程修订与取消回执，再独立验证真实服务预算及释放竞争。重连及旧投递另行治理。
 
 **Failures and next steps.** Initial 68/69. Corrected a reversed freshness expectation. Seven new counterexamples led to fixes for child state, pending controls, negation and quotes, folding across transitions, reused measurements and inconsistent lock returns. Aligned alias types in the sanitized fixture and rechecked 240 pairs. Preserved initial failures and isolation launch errors locally. Verify native session cancellation scope, cross-process revisions and receipts before live budget and release-race checks. Handle reconnections and historical delivery separately.
+
+## 2026-12-22 第五批独立复核与第六批建议 | Round 5 independent review and proposed Round 6
+
+**范围。** 基线 bc18ef2，独立环境 Node.js 24.24.0 复跑两套第五批测试，115/115 通过。以下为额外的内存夹具观察，不计入原测试数。未访问本机私有证据，未复验原生服务或生产状态。QQ 单任务止损沿用本机报告，连接器及旧投递仍单列。整体一致性 FAIL。
+
+**Scope.** Both Round 5 suites at bc18ef2 passed independently on Node.js 24.24.0 (115/115). Extra in-memory probes below are separate. No private host evidence, native service or production verification here. The QQ job pause relies on the local report. Connector and backlog remain separate. Conformance remains FAIL.
+
+1. **暂停后终止。** 单个运行任务、无子任务、完整授权证据。修订 0 发送暂停 p，修订 1 发送终止 c，返回 pending(p)。确认 p 后状态为 paused，原样重投 c 得到 duplicate。未生成终止请求。建议保存更强意图，迟到的暂停回执不得覆盖终止，重复消息不得重复派发。
+   **Stop during pause.** With one verified running task and no children, pause p at rev 0 then stop c at rev 1 yields pending(p). Confirming p yields paused. Replaying c yields duplicate. No stop request was produced. Retain the stronger intent across late pause receipts and deduplicate dispatch.
+2. **重建。** 在上述暂停回执到达前，将公开 snapshot 传给新 TaskControls。相同修订的普通消息在原实例返回 pending，新实例通过 route 调用普通回调。公开快照不能单独用于恢复。建议持久化未决请求、目标集合、修订与去重记录，恢复证据不全时仅允许核查和安全控制。
+   **Reconstruction.** Before the pause receipt, a new TaskControls from the public snapshot reaches the ordinary callback via route while the original returns pending for the same message. Snapshot alone is insufficient. Persist pending requests, targets, revision and deduplication state. Restrict uncertain recovery to inspection and safe controls.
+3. **预算范围。** BranchProgress 取 budget=4、limit=3，六次同目标同结果、位置 0、无新事实，事件与修订递增。固定 turn 第四次 budget-stop，每次改变 turn 则六次均 continue 且 completed=1。该预算按轮隔离。建议同一任务目标版本另计跨轮总量，派发前检查，保留有效翻页及其他任务对照。
+   **Budget scope.** With budget=4 and limit=3, six equal observations at position zero with no new facts and increasing events and revisions stop at four within one turn. Changing turn each time yields six continues with completed=1. Consider a pre-dispatch cumulative cap per task and objective version across turns. Test valid pagination and unrelated tasks as controls.
+
+**第六批建议，未执行。** 先将三例固化为回归测试，再在隔离环境接入安装版 A/B 接口，覆盖满窗口、同会话无关任务、子任务回执缺失及重启恢复。严格区分请求、派发与确认。QQ 仅只读核对历史队列，保持禁用，不触发重投。生产接入另行决定。
+
+**Proposed Round 6, not executed.** Turn the probes into regressions before isolated A/B integration with installed interfaces. Cover full windows, unrelated work in the same session, missing child receipts and restart recovery. Separate request, dispatch and confirmation. Inspect QQ backlog read-only with the job disabled and no replay. Production integration remains undecided.
