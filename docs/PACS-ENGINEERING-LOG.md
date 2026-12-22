@@ -502,3 +502,26 @@ Treat scheduled generation, retries and delivery separately. Refresh state first
 
 所有者选择单独暂停 QQ 小时问候、保留配置和队列，四条路线仅隔离施工。[施工单 / Brief](PACS-ROUND5.md)。云端 Node 24.24.0 离线判断示例 33/33 项通过。无生产连接，未核实本机暂停、队列或下一到期点。由本机 Codex 先核对唯一目标并回读后另记结果。  
 Owner selected a single scheduled-job pause with configuration and queue retained, plus four isolated tracks. Cloud Node 24.24.0 passed 33/33 offline example tests. No production connection. Local Codex must verify the target, pause state, queue and next due window separately.
+
+## 2026-12-22 · 第五批 1B / 2C 本机结果｜Round 5 local results
+
+[施工单 / Brief](PACS-ROUND5.md) · 基线 / Base 51ab0fc · 2026-12-21 至 / to 2026-12-22 UTC+08:00
+
+**1B 单项暂停已生效。** 以此前 1,362 条运行记录的整体指纹关联稳定任务标识，复核唯一代理、渠道、问候用途及小时周期。私有备份并复核修订和空闲状态后，21 日 18:47 只通过原生接口禁用该任务一次。独立库读取及网关列表均确认禁用，无在途及下次时间。原到期点 19:43:28.940，22 日 10:10 再核对已跨过到期点和调度检查周期。两次读取间目标运行仍为 1,376 条，连续错误仍为 1,359。全体运行历史、另一任务、主配置和全部 1,366 条投递记录一致，含 7 条待处理。当地 18:48 起连续服务日志没有新增推理请求。连接器仍有独立断连重试。未冻结、清除或重投队列，未恢复鉴权，未重新启用任务。
+
+**1B pause verified.** Matched the prior digest of 1,362 runs to a stable job ID and checked the agent, channel, greeting purpose and hourly interval. Backed up privately, rechecked revision and idle state, then disabled only that job once at 18:47 on Dec 21 through the supported interface. Separate storage and gateway reads confirmed disabled, no active run and no next run. Rechecked at 10:10 on Dec 22 after the original 19:43:28.940 deadline and scheduler interval. Counts held at 1,376 runs and 1,359 consecutive errors. All history, the other job, main configuration and 1,366 delivery records matched, including seven pending. Continuous local service logs since 18:48 showed no new inference requests. Connector retries continued independently. No queue freeze, purge, replay, reauthentication or reactivation.
+
+**2C 隔离实现。** 新增[候选](../tools/pacs-round5-isolated.mjs)与[测试](../tools/pacs-round5-isolated.test.mjs)。本机 Node 22.22.3 运行原示例 33/33 和新增 82/82。另在断网环境以脱敏结构、模拟时钟及替身调用安装版 OpenClaw 2026.6.11 的原生判断函数。无生产接线、微信实发、主动推理、资源卸载或服务重启。维持第四批回退及整体一致性 FAIL。
+
+**2C isolated implementation.** Added [candidates](../tools/pacs-round5-isolated.mjs) and [tests](../tools/pacs-round5-isolated.test.mjs). Node 22.22.3 passed the original 33/33 and 82/82 additional checks. Separately exercised installed OpenClaw 2026.6.11 decision functions offline with redacted shapes, a simulated clock and doubles. No live wiring, WeChat send, model invocation by the investigation, unload or service restart. Round 4 rollback and overall conformance FAIL stand.
+
+| 方向 / Track | 证据与边界 / Evidence and limits |
+|---|---|
+| A 控制 / Control | 三个意图 × 六种任务状态，装配、记忆整理、推理和派发替身均零调用。原生短语保留原语义，自然语言暂停单独处理。等待子任务回执，晚到审批不能复活终态。 / Three intents across six states bypassed assembly, flush, inference and dispatch. Native phrases keep their semantics. Natural-language pause is distinct. Require child receipts and reject late revival. |
+| B 循环 / Progress | 默认检测未阻断。隔离启用后，原样重复第 21 次前、交替第 20 次前达到严重级。仅改展示参数可漏过。合成夹具中补充判断在第 4 个结果后仅停止该分支。 / Defaults did not block. With isolated opt-in, exact repeats reached critical before call 21 and alternation before call 20. Presentation changes escaped detection. The supplemental fixture stopped only its branch after result four. |
+| C 上下文 / Context | 微信 365 项结构复算 45,922 对 45,536。另一个含工具定义的模拟请求，按同一估算由 54,538 降至 18,029，保留 4 对及 236 条引用。零收益、仍超预算、证据缺尾、同修订重入均不放行。默认代理旧 16K 对照的实测输出余量仍差 213。 / WeChat reconstruction estimated 45,922 against 45,536. A separate schema-inclusive simulation fell from 54,538 to 18,029 on one meter with four pairs and 236 references. No pass for zero gain, overflow, missing tails or same-revision reentry. Prior default-agent 16K measurements still lacked 213 tokens of output room. |
+| D 资源 / Resources | 锁内重查 1,024 组模拟状态，仅全满足者给出一个释放建议。抢占撤回，无实际释放，无固定题数阈值。 / Of 1,024 simulated lock checks only the all-clear case recommended release. Preemption withdrew it. No release or fixed task-count threshold. |
+
+**失败与后续。** 首轮 68/69，纠正新旧样本时序断言。新增反例再暴露七处缺陷，修复子任务状态、待确认分流、否定与引用、跨状态折叠、计量引用复用及锁回值冲突。脱敏样本两端别名类型不一致曾导致配对失败，修正后独立复核 240 对。首轮失败及隔离启动错误留本机。后续先验证原生会话级中止的影响范围、跨进程修订与取消回执，再独立验证真实服务预算及释放竞争。重连及旧投递另行治理。
+
+**Failures and next steps.** Initial 68/69. Corrected a reversed freshness expectation. Seven new counterexamples led to fixes for child state, pending controls, negation and quotes, folding across transitions, reused measurements and inconsistent lock returns. Aligned alias types in the sanitized fixture and rechecked 240 pairs. Preserved initial failures and isolation launch errors locally. Verify native session cancellation scope, cross-process revisions and receipts before live budget and release-race checks. Handle reconnections and historical delivery separately.

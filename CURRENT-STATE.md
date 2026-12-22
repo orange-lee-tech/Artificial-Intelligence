@@ -1,12 +1,16 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-19 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2026-12-22 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
 本文件是当前工程状态与优先事项的统一入口，不是全局模型提示词。新会话先读本页、核对远端 main，再按需读取证据。旧 HOLD、模型选型和施工门槛仅是历史记录。R15 已复核本机服务、配置与离线候选。其他历史验收仍按原轮次标注。
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
+
+[第五批 / Round 5](docs/PACS-ROUND5.md) · 2026-12-22 已验证 QQ 小时问候单项暂停。原到期点后无新增任务运行、推理或投递，7 条待处理投递仍保留，连接器独立重试未停。微信控制、循环检测、上下文恢复及资源释放仅完成隔离验证，未上线。原会话及生产推理配置未改，整体验收不变。[工程记录 / Results](docs/PACS-ENGINEERING-LOG.md)
+
+Verified the single hourly QQ greeting pause across the original due window. No new run, inference or delivery observed. Seven pending deliveries remain and connector retries continue. WeChat controls, loop detection, context recovery and resource release were tested only in isolation. Original session and production inference settings unchanged. No change to overall acceptance.
 
 [工程日志 / Engineering log](docs/PACS-ENGINEERING-LOG.md) · 2026-12-19 第四批 C 已回退，未正式切换。16K 冷热探针与分批释放对照已完成。完整代理短问输入 14549，余量不足 2048，答案错误，测试脚本拦截后续摘要，无最终交付。最终十题未启动。原客户端不变，Ollama.app 唯一监听、登录设置已恢复，默认 4096，收尾无驻留模型。旧冲突项仍停用。下表 64K 为历史记录。待自然登录复查。整体验收不变。
 
