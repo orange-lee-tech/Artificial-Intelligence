@@ -542,3 +542,17 @@ Owner selected a single scheduled-job pause with configuration and queue retaine
 **第六批建议，未执行。** 先将三例固化为回归测试，再在隔离环境接入安装版 A/B 接口，覆盖满窗口、同会话无关任务、子任务回执缺失及重启恢复。严格区分请求、派发与确认。QQ 仅只读核对历史队列，保持禁用，不触发重投。生产接入另行决定。
 
 **Proposed Round 6, not executed.** Turn the probes into regressions before isolated A/B integration with installed interfaces. Cover full windows, unrelated work in the same session, missing child receipts and restart recovery. Separate request, dispatch and confirmation. Inspect QQ backlog read-only with the job disabled and no replay. Production integration remains undecided.
+
+## 2026-12-24 第六批 1C、2C 云端隔离施工｜Round 6 isolated implementation
+
+基线 5497be5。所有者选择终止优先于暂停、暂停优先于普通工作，控制意图持久化，已终止任务仅经人类明确重启进入新版本。允许隔离集成、QQ 只读调查及恢复与资源实验。生产保持不变。[本机施工单 / Local work order](PACS-ROUND6.md)
+
+At 5497be5 the owner selected persistent stop over pause over normal work, with explicit human restart into a new generation. Scope covers isolated integration, read-only QQ review, recovery and resource experiments. No production change.
+
+Node 24.24.0 原有 115 项通过。原候选上暂停升级、快照恢复、跨轮累计三个期望均失败。修订 TaskControls 快照、去重、升级与终态路由，保留默认分轮观察，新增可选 crossTurn 模式及 SQLite 任务级预占。跨轮测试在修复后显式开启该模式。新增 12 项，三套共 127/127 连续三轮通过，交付前复跑同结果。覆盖迟到回执、子进程重开、缺子回执、人类重启夹具、双工作线程竞争最后一个名额、损坏检查点、合成上下文磁盘回读及模拟锁内撤回释放建议。
+
+On Node 24.24.0 all 115 baseline tests passed. The three added expectations failed initially. Updated snapshots, deduplication, escalation and terminal routing. Kept per-turn defaults and opted the cross-turn regression into crossTurn. Added SQLite task reservations. All 127 tests (12 new) passed three consecutive runs plus final rerun. Includes late and missing receipts, child-process reopen, simulated human restart, concurrent workers competing for one slot, corrupt checkpoint, synthetic context disk roundtrip and simulated release withdrawal.
+
+预占不证明执行。身份和回执为夹具输入。尚未验证安装版入口、终止与派发之间的竞争、旧副本回滚、真实摘要与资源、QQ 现状或外发。未改生产，整体 FAIL。交还本机 Codex 主写权。
+
+Reservations do not establish execution. Identity and receipts are fixtures. Installed ingress, dispatch races, stale rollback, real summaries and resources, current QQ state and delivery remain unverified. No production change. Overall FAIL. Local Codex resumes primary writing.

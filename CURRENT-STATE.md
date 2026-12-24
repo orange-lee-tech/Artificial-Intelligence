@@ -1,12 +1,16 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-22 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2026-12-24 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
 本文件是当前工程状态与优先事项的统一入口，不是全局模型提示词。新会话先读本页、核对远端 main，再按需读取证据。旧 HOLD、模型选型和施工门槛仅是历史记录。R15 已复核本机服务、配置与离线候选。其他历史验收仍按原轮次标注。
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
+
+[第六批 / Round 6](docs/PACS-ROUND6.md) · 2026-12-24 1C、2C 云端隔离测试 127/127。控制升级、快照恢复和跨轮预占已有候选。本机原生适配、QQ 只读复核、真实上下文与资源实验待验。未上线。
+
+Round 6 isolated tests passed 127/127. Escalation, snapshot recovery and cumulative reservations remain candidates. Native integration, QQ inspection and live context and resource checks pending. No rollout.
 
 [第五批 / Round 5](docs/PACS-ROUND5.md) · 2026-12-22 已验证 QQ 小时问候单项暂停。原到期点后无新增任务运行、推理或投递，7 条待处理投递仍保留，连接器独立重试未停。微信控制、循环检测、上下文恢复及资源释放仅完成隔离验证，未上线。原会话及生产推理配置未改，整体验收不变。[工程记录 / Results](docs/PACS-ENGINEERING-LOG.md)
 

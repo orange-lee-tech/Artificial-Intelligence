@@ -1,5 +1,6 @@
 // Isolated, in-memory candidates. Only plain fixture data crosses this boundary.
 // No channel, command dispatch, storage, model, scheduler or unload operations.
+import { createHash } from 'node:crypto';
 import { control, lookup, recovery, resource } from './pacs-round5.mjs';
 
 const id = x => typeof x === 'string' && x.trim().length > 0;
@@ -24,15 +25,37 @@ export class TaskControls {
       throw new TypeError('Missing scope, revision or native matcher');
     this.#state = structuredClone(snapshot);
     this.#native = nativeAbort;
+    const { journal } = this.#state;
+    if (journal !== undefined) {
+      const { pending, events } = journal;
+      if (!Array.isArray(events) || !events.every(row => Array.isArray(row) &&
+          row.length === 2 && row.every(id)) || !uniqueIds(events.map(row => row[0])))
+        throw new Error('Invalid event journal');
+      this.#events = new Map(events);
+      if (pending !== null) {
+        if (!this.#events.has(pending.event) || !['paused','cancelled'].includes(pending.result) ||
+            !active.has(snapshot.status) || !uniqueIds(pending.targets) ||
+            key(pending.targets) !== key([snapshot.task,...snapshot.children]))
+          throw new Error('Invalid pending control');
+        this.#pending = pending;
+      }
+      delete this.#state.journal;
+    }
   }
-  get snapshot() { return structuredClone(this.#state); }
+  get snapshot() {
+    const copy = structuredClone(this.#state);
+    if (this.#events.size) copy.journal = structuredClone({
+      events: [...this.#events], pending: this.#pending ?? null
+    });
+    return copy;
+  }
 
   receive(e) {
     const s = this.#state;
     if (e.ownerVerified !== true || !scoped(e) || !same(s, e)) return reply('deny');
     if (!id(e.event) || !id(e.evidence) || !count(e.rev)) return reply('unknown');
-    const signature = key([e.kind, e.text, e.rev, e.parent, e.approval, e.request, e.result,
-      e.confirmed, e.evidence, e.complete, e.settled]);
+    const signature = createHash('sha256').update(key([e.kind, e.text, e.rev, e.parent, e.approval, e.request, e.result,
+      e.confirmed, e.evidence, e.complete, e.settled])).digest('hex');
     if (this.#events.has(e.event))
       return reply(this.#events.get(e.event) === signature ? 'duplicate' : 'event-conflict');
     if (s.rev !== e.rev) return reply('stale');
@@ -85,9 +108,10 @@ export class TaskControls {
       pending: this.#pending?.event, evidence: s.evidence, rev: s.rev
     });
     if (intent === 'clarify') return reply(intent);
-    if (this.#pending) return reply('pending', { request: this.#pending.event });
-    if (intent === 'pass') return reply(s.status === 'paused' ? 'already-paused' : 'pass');
+    const escalate = this.#pending?.result === 'paused' && intent === 'stop-requested';
+    if (this.#pending && !escalate) return reply('pending', { request: this.#pending.event });
     if (terminal.has(s.status)) return reply('idle');
+    if (intent === 'pass') return reply(s.status === 'paused' ? 'already-paused' : 'pass');
     if (s.activeIds.length !== 1 || s.activeIds[0] !== s.task) return reply('unknown');
     const pause = intent === 'pause-requested';
     if (pause && s.status === 'paused') return reply('already-paused');
@@ -115,9 +139,10 @@ function semanticArgs(a) {
 
 export class BranchProgress {
   #history = new Map();
-  constructor({ budget, limit }) {
+  constructor({ budget, limit, crossTurn = false }) {
     if (!count(budget) || !budget || !count(limit) || !limit) throw new TypeError('Invalid limits');
     this.budget = budget;
+    this.crossTurn = crossTurn === true;
     this.limit = limit;
     Object.freeze(this);
   }
@@ -126,7 +151,8 @@ export class BranchProgress {
     if (!scoped(e) || ![e.branch, e.objective, e.target, e.action, e.event, e.result,
         e.evidence].every(id) || e.complete !== true || !params || !count(e.rev) ||
         !uniqueIds(e.newFacts) || !count(e.position)) return reply('inspect');
-    const k = key([...scope(e), e.branch, e.objective, e.target]);
+    const group = this.crossTurn ? [e.actor,e.session,e.task,e.version] : scope(e);
+    const k = key([...group, e.branch, e.objective, e.target]);
     const h = this.#history.get(k) ?? { calls: new Set(), facts: new Set(), patterns: new Set(),
       rev: -1, position: -1, repeats: 0 };
     if (h.stop) return reply(h.stop, { last: h.last });
