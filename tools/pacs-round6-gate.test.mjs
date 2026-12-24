@@ -188,3 +188,33 @@ test('wrong scope may not inspect the executor',t=>{
   const {send}=fixture(t,{inspect:()=>assert.fail('foreign scope')});
   assert.equal(send('owner',{...s,session:'other',event:'q',kind:'inspect'}),'deny');
 });
+
+test('R7 / in-flight work does not lock out independent control connection',t=>{
+  let during;
+  const f=fixture(t,{execute:()=>{during=f.send('owner',message);return success}});
+  assert.equal(f.send('planner',read),'reserved');
+  assert.equal(f.send('planner',enter),'success');
+  assert.equal(during,'stop-requested');
+  assert.equal(f.send('planner',{...read,rev:1,event:'new',seq:2}),'blocked');
+  assert.equal(f.inspect().ledger.snapshot.journal.pending.event,'m');
+});
+test('R7 / adjacent pause and stop with same observed revision',t=>{
+  const f=fixture(t);
+  assert.equal(f.send('owner',{...message,text:'暂停',event:'p'}),'pause-requested');
+  assert.equal(f.send('owner',{...message,version:'v2'}),'deny');
+  assert.equal(f.send('owner',{...message,rev:4}),'stale');
+  assert.equal(f.send('owner',message),'stop-requested');
+  assert.notEqual(f.send('owner',message),'stop-requested');
+  assert.equal(f.inspect().ledger.snapshot.rev,2);
+});
+test('R7 / entry rejection preserves sibling and consumes original reservation',t=>{
+  let count=0;
+  const f=fixture(t,{cap:2,detect:()=>++count===2?{stuck:true,level:'critical'}:{stuck:false}});
+  assert.equal(f.send('planner',read),'reserved');
+  assert.equal(f.send('planner',enter),'native-stop');
+  assert.equal(f.calls.length,0);
+  assert.equal(f.send('planner',{...read,event:'peer',branch:'peer',seq:2}),'reserved');
+  assert.equal(f.send('planner',{...enter,event:'entry',request:'peer'}),'success');
+  assert.equal(f.send('planner',{...read,event:'new',branch:'new',seq:3}),'budget-stop');
+  assert.equal(f.calls.length,1);
+});

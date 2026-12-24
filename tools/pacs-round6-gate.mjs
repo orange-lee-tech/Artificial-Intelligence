@@ -70,6 +70,7 @@ function observe(d) {
   const tracker=new BranchProgress({crossTurn:true,budget:d.budget,limit:3});
   const stopped=new Set(d.blocked);
   for (const {input,output} of d.work) {
+    if (output?.status==='rejected-before-dispatch') continue;
     if (!output || output.status==='unknown') return null;
     const decision=tracker.observe({...input,...output,rev:input.seq});
     if (decision.state.endsWith('-stop')) stopped.add(branch(input));
@@ -83,7 +84,7 @@ function check(d,e,detect) {
   const stopped=observe(d);
   if (!stopped) return 'inspect';
   if (stopped.has(branch(e))) return 'branch-stop';
-  const result=detect(structuredClone(d.work),structuredClone(e));
+  const result=detect(structuredClone(d.work.filter(w=>w.output?.status!=='rejected-before-dispatch')),structuredClone(e));
   if (result?.stuck===true && result.level==='critical') {
     d.blocked.push(branch(e));
     return 'native-stop';
@@ -109,7 +110,7 @@ export function gate(dir,{resolve,matcher,detect,execute,inspect}) {
       // when the primary ledger is unavailable.
       return state('scope-only',{visible:inspect(e),ledger});
     }
-    return transaction(dir,e.event,(all,d)=>{
+    const decision=transaction(dir,e.event,(all,d)=>{
       const s=d.snapshot;
       if (!scope.every(k=>s[k]===e[k]) ||
           (!['reserve','enter'].includes(e.kind) && e.turn!==s.turn)) return state('deny');
@@ -120,6 +121,11 @@ export function gate(dir,{resolve,matcher,detect,execute,inspect}) {
         if (e.kind==='message' && matcher(e.text) &&
             !/^\/?(?:stop|abort|halt|停止|停下来|暂停|pause|wait)[.!！?？。]*$/iu.test(e.text.trim()))
           return state('clarify');
+        // Only re-evaluate an adjacent, unambiguous stop on this same pending pause.
+        if (e.kind==='message' && pending(d)?.result==='paused' &&
+            Number.isSafeInteger(e.rev) && e.rev>=0 && e.rev+1===s.rev &&
+            /^(?:终止工作|停止当前工作|\/?stop)[。！!]*$/iu.test(e.text.trim()))
+          e.rev=s.rev;
         const r=scopedControl(writer,{...e,ownerVerified:true});
         d.snapshot=writer.snapshot;
         return r;
@@ -127,6 +133,8 @@ export function gate(dir,{resolve,matcher,detect,execute,inspect}) {
       if (e.rev!==s.rev) return state('stale');
       if (d.usedEvents.includes(e.event)) return state('duplicate');
       if (e.kind==='restart') {
+        if (d.work.some(w=>w.entered && (!w.output || w.output.status==='unknown')))
+          return state('inspect');
         if (s.status!=='cancelled' || pending(d) || e.from!==s.version || !id(e.to) ||
             !id(e.nextTurn) || e.nextTurn===s.turn || e.explicit!==true ||
             [d,...all.prior].some(x=>x.snapshot.version===e.to)) return state('deny');
@@ -158,15 +166,29 @@ export function gate(dir,{resolve,matcher,detect,execute,inspect}) {
         d.work.push({input:e});
         return state('reserved',{used:d.work.length});
       }
-      // Only the durable payload may reach the synchronous stub. Recheck in the
-      // same writer lock as entry, including stops after the reservation.
+      // Commit the entry claim before invoking the stub. An interrupted claim
+      // needs reconciliation and must never automatically execute again.
       const last=d.work.at(-1);
-      if (!last || last.input.event!==e.request || last.input.turn!==e.turn || last.output)
+      if (!last || last.input.event!==e.request || last.input.turn!==e.turn || last.entered || last.output)
         return state('deny');
       const decision=check({...d,work:d.work.slice(0,-1)},last.input,detect);
+      if (decision==='native-stop') last.output={status:'rejected-before-dispatch'};
       if (decision!=='continue') return state(decision);
       d.usedEvents.push(e.event);
-      const raw=execute(structuredClone(last.input));
+      last.entered=e.event;
+      return state('claimed',{input:structuredClone(last.input)});
+    });
+    if (decision.state!=='claimed') return decision;
+
+    // No database write lock during ordinary work. The executor must enforce
+    // cancellation at the actual side-effect boundary in any future live adapter.
+    let raw;
+    try { raw=execute(decision.input); }
+    catch { raw=null; }
+    return transaction(dir,e.event,(_,d)=>{
+      const last=d.work.at(-1);
+      if (!scope.every(k=>d.snapshot[k]===e[k]) || !last || last.entered!==e.event ||
+          last.input.event!==e.request || last.output) return state('inspect');
       const {status,result,position,newFacts,evidence}=raw ?? {};
       last.output=['success','failure'].includes(status) && id(result) && id(evidence) &&
         Number.isSafeInteger(position) && position>=0 && Array.isArray(newFacts) &&

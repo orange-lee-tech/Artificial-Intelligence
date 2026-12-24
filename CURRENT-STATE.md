@@ -8,6 +8,10 @@
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
+[第七批 / Round 7](docs/PACS-ROUND7.md) · 1B、2C、3C 已选。先只读检查正常办公负载。结束任何进程须明确同意。云端隔离 145/145，本机结果、QQ 单通道暂停与模型实测待验。
+
+Read-only workload assessment first. Explicit consent before any process termination. Isolated 145/145. Mac results, QQ pause and model trials pending.
+
 [第六批 / Round 6](docs/PACS-ROUND6.md) · 2026-12-24 1C、2C 本机隔离复验 142/142。安装版微信入口与循环检测已接替身，三处中断及执行前终止通过。脱敏检查点已回读。独立 MiMo 加载触发内存保护，退出异常，未获得真实下一轮回答或实测余量。QQ 小时任务仍禁用，7 条待处理与 1,359 条失败未变，连接器仍重试。下一步调查实验服务退出及资源条件。生产未切换，整体 FAIL。[工程记录 / Results](docs/PACS-ENGINEERING-LOG.md)
 
 Round 6 local isolated tests passed 142/142. Installed WeChat ingress and loop detection used stubs. Three interruptions and stop-before-entry passed. Sanitized checkpoints read back. Memory protection stopped private MiMo loading, followed by a shutdown panic. Next-turn delivery and measured headroom remain unverified. The QQ hourly job stays disabled with seven pending and 1,359 failed unchanged. Connector retries continue. Investigate lab shutdown and resources next. No rollout, overall FAIL.

@@ -604,3 +604,17 @@ Node 24.24.0 at b2a3361 passed all 142 repository tests across four Round 5/6 su
 **建议，未执行。** 控制一致性与加载退出调查并行。先核对实验二进制版本、资源基线、退出信号与原始堆栈。保留保护机制，资源条件满足后才评估单条短答。零次、未知和非零分开验收。QQ 保持原状。生产变更另议。
 
 **Proposal only.** Investigate control consistency and loader shutdown independently. Verify build, baseline resources, exit signals and stack first. Retain protection and consider one short trial only with sufficient headroom. Score zero, unknown and nonzero separately. Keep QQ unchanged. Production requires a separate decision.
+
+## 2026-12-24 第七批云端候选｜Round 7 isolated candidate
+
+所有者选 1B、2C、3C，任何结束进程须另获明确同意。先在日常负载下只读采样。[本机施工单 / Local work order](PACS-ROUND7.md)
+
+Owner selected 1B, 2C and 3C. Explicit consent is required before terminating processes. Sample normal workload first.
+
+基线 945af2b，Node 24.24.0。原 142 项通过，新增三例先失败。普通替身执行移出写事务，先登记入口、后对账。仅对相邻修订、同范围未决暂停的明确终止重新判定。入口原生严重阻断单列为派发前拒绝，保留预算。145/145 连续三轮通过，独立子进程在执行期间得到 stop-requested。不能据此认定执行器已停止。控制替身仍在事务内，写锁超时、提交到真实执行之间的竞态及旧副本回滚仍待核验。
+
+At 945af2b on Node 24.24.0, 142 tests passed and three new cases failed initially. Ordinary stub work now runs between a committed entry claim and reconciliation. Re-evaluate narrowly scoped adjacent stop requests on pending pause. Retain budget on native pre-dispatch rejection. All 145 passed three consecutive runs. A child process obtained stop-requested during work. Executor termination remains unproven. Control stub still runs under lock. Lock timeouts, claim-to-execution races and rollback remain open.
+
+只读脚本通过语法、非 Mac 拒绝和合成分组检查。未取得 Mac 实测，未结束用户进程，未暂停 QQ，未加载模型或修改生产。整体 FAIL。
+
+Sampler checked for shell syntax, non-Mac refusal and synthetic grouping only. No live Mac readings, user process terminations, QQ pause, model load or production changes. Overall FAIL.
