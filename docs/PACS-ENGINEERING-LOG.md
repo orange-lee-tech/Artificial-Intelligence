@@ -582,3 +582,25 @@ The hourly job remains disabled with no next run. Stable keys and row hashes mat
 **下一步 / Next**　先独立调查实验服务退出异常与空闲资源，另行验证真实短答和余量。接入前补齐跨存储回滚防护、可信终态对账及真实取消范围证明。保持生产与 QQ 队列原样。
 
 Investigate the lab shutdown failure and resource availability before a separate short-answer trial. Require independent rollback protection, trusted receipt reconciliation and verified cancellation scope before integration. Leave production and queues unchanged.
+
+## 2026-12-24 第六批交接复核与第七批建议｜Round 6 handoff review and Round 7 proposal
+
+独立环境 Node 24.24.0，基线 b2a3361，四套第五、六批仓库测试 142/142 通过。以下为临时合成探针，三轮对照一致，未计入 142 项。沿用 gate 测试的单任务和替身夹具。未核验 Mac 私有证据、服务、渠道或实际模型。生产不变，整体 FAIL。
+
+Node 24.24.0 at b2a3361 passed all 142 repository tests across four Round 5/6 suites. Additional temporary synthetic probes using the single-task gate fixtures agreed across three runs and are excluded from 142. No independent verification of Mac artifacts, services, channels or live model. No rollout. Overall FAIL.
+
+1. **执行中终止。** 在 enter 的同步 execute 内等待独立 Node 子进程向同一目录提交合法终止。子进程返回 inspect / ERR_SQLITE_ERROR，原执行返回 success，修订仍为 0，后续 seq=2 预占为 reserved。对照在 enter 返回后终止得到 stop-requested，随后 blocked。当前事务跨越同步执行，忙等待为 100 ms。真实入口是否保留并重试该指令未知。优先验证独立持久化收件、执行前复查及执行侧对账。未确认前禁止报告已停。
+
+   **Stop during execution.** A synchronous enter stub waited for a second Node process to submit a valid stop against the same directory. It returned inspect / ERR_SQLITE_ERROR. The original returned success at revision 0 and seq=2 reserved. After enter returned, the control case produced stop-requested then blocked. The write transaction spans the stub with a 100 ms busy timeout. Live ingress retry is unknown. Test durable independent intake, pre-entry checks and executor reconciliation before claiming termination.
+
+2. **跨批次修订。** 暂停与终止分别送达，均指向修订 0。暂停受理后终止为 stale，未决仍为暂停。终止绑定修订 1 时成功升级。保留过期保护，核对同一授权主体、会话、任务及代次后重新判定未决意图，不跨代次自动重放。
+
+   **Separate arrivals.** A pause and stop both targeting revision 0 left the pause pending and stop stale. A stop at revision 1 escalated correctly. Preserve stale checks and reconcile only after revalidating owner, session, task and generation. Never replay across generations.
+
+3. **入口二次拦截。** 检测替身在预占时放行，仅入口复查返回 critical。结果为 reserved、native-stop，随后同任务另一分支预占返回 inspect。未派发预占仍缺结果。应区分可证明的派发前拒绝与真实执行结果未知，分别验证预算、分支隔离及恢复。
+
+   **Entry recheck.** A detector allowing reservation and returning critical only on entry yielded reserved, native-stop and then inspect on a sibling branch. The undispatched reservation lacks an outcome. Separate proven pre-dispatch rejection from unknown execution and test accounting, branch isolation and recovery.
+
+**建议，未执行。** 控制一致性与加载退出调查并行。先核对实验二进制版本、资源基线、退出信号与原始堆栈。保留保护机制，资源条件满足后才评估单条短答。零次、未知和非零分开验收。QQ 保持原状。生产变更另议。
+
+**Proposal only.** Investigate control consistency and loader shutdown independently. Verify build, baseline resources, exit signals and stack first. Retain protection and consider one short trial only with sufficient headroom. Score zero, unknown and nonzero separately. Keep QQ unchanged. Production requires a separate decision.
