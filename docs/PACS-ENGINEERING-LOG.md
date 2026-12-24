@@ -618,3 +618,13 @@ At 945af2b on Node 24.24.0, 142 tests passed and three new cases failed initiall
 只读脚本通过语法、非 Mac 拒绝和合成分组检查。未取得 Mac 实测，未结束用户进程，未暂停 QQ，未加载模型或修改生产。整体 FAIL。
 
 Sampler checked for shell syntax, non-Mac refusal and synthetic grouping only. No live Mac readings, user process terminations, QQ pause, model load or production changes. Overall FAIL.
+
+## 2026-12-24 第七批第一阶段资源调查交接｜Round 7 workload handoff
+
+据本机报告，正常办公四次采样压力均为 1，交换使用稳定，无新增换出，未见并行模型 runner。第六批加载前系统报告可用约 3.9 GiB，Metal 报告 11.3 GiB，设备侧估算 5,098 MiB。三项口径有别，不能据此计算精确缺口或归因于某个应用。未独立核验私有轨迹。未完成真实模型交付，整体 FAIL。
+
+The local report records pressure level 1 across four office samples, stable swap use, no new swap-out and no concurrent model runner observed. Round 6 reported roughly 3.9 GiB system availability, 11.3 GiB Metal availability and 5,098 MiB estimated device demand. These metrics do not establish an exact deficit or identify a responsible app. Private traces were not independently checked. No live model delivery. Overall FAIL.
+
+所有者已自行退出一款备用浏览器和同步客户端。保留正在使用的浏览器和施工应用。先保持 Harness 开启，同口径复测，区分用户操作与实测结果。仅本批允许本机 Codex 判断是否正常退出 DeepSeek Harness，前提是确认无任务、会话已保存、无依赖中断且有可靠重开路径。如退出，单独复测并正常重开，核对界面、会话可访问性和原配置。恢复未验证前不得宣称可用。其他退出权限不变，本文不构成未来执行凭证。
+
+The owner closed a secondary browser and a sync client. Preserve the active browser and work app. Repeat measurements with Harness open first. For this run only, local Codex may decide whether to quit DeepSeek Harness normally after confirming idle state, saved sessions, no dependent work and a reliable reopening path. If closed, measure separately, reopen and verify UI, session access and configuration. Do not infer restoration without checks. Other exit restrictions stand. This record is not a future authorization token.
