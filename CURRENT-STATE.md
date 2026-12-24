@@ -8,9 +8,9 @@
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
-[第六批 / Round 6](docs/PACS-ROUND6.md) · 2026-12-24 1C、2C 云端隔离测试 127/127。控制升级、快照恢复和跨轮预占已有候选。本机原生适配、QQ 只读复核、真实上下文与资源实验待验。未上线。
+[第六批 / Round 6](docs/PACS-ROUND6.md) · 2026-12-24 1C、2C 本机隔离复验 142/142。安装版微信入口与循环检测已接替身，三处中断及执行前终止通过。脱敏检查点已回读。独立 MiMo 加载触发内存保护，退出异常，未获得真实下一轮回答或实测余量。QQ 小时任务仍禁用，7 条待处理与 1,359 条失败未变，连接器仍重试。下一步调查实验服务退出及资源条件。生产未切换，整体 FAIL。[工程记录 / Results](docs/PACS-ENGINEERING-LOG.md)
 
-Round 6 isolated tests passed 127/127. Escalation, snapshot recovery and cumulative reservations remain candidates. Native integration, QQ inspection and live context and resource checks pending. No rollout.
+Round 6 local isolated tests passed 142/142. Installed WeChat ingress and loop detection used stubs. Three interruptions and stop-before-entry passed. Sanitized checkpoints read back. Memory protection stopped private MiMo loading, followed by a shutdown panic. Next-turn delivery and measured headroom remain unverified. The QQ hourly job stays disabled with seven pending and 1,359 failed unchanged. Connector retries continue. Investigate lab shutdown and resources next. No rollout, overall FAIL.
 
 [第五批 / Round 5](docs/PACS-ROUND5.md) · 2026-12-22 已验证 QQ 小时问候单项暂停。原到期点后无新增任务运行、推理或投递，7 条待处理投递仍保留，连接器独立重试未停。微信控制、循环检测、上下文恢复及资源释放仅完成隔离验证，未上线。原会话及生产推理配置未改，整体验收不变。[工程记录 / Results](docs/PACS-ENGINEERING-LOG.md)
 

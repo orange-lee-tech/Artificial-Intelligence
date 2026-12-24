@@ -556,3 +556,29 @@ On Node 24.24.0 all 115 baseline tests passed. The three added expectations fail
 预占不证明执行。身份和回执为夹具输入。尚未验证安装版入口、终止与派发之间的竞争、旧副本回滚、真实摘要与资源、QQ 现状或外发。未改生产，整体 FAIL。交还本机 Codex 主写权。
 
 Reservations do not establish execution. Identity and receipts are fixtures. Installed ingress, dispatch races, stale rollback, real summaries and resources, current QQ state and delivery remain unverified. No production change. Overall FAIL. Local Codex resumes primary writing.
+
+## 2026-12-24 第六批 1C、2C 本机隔离复验｜Round 6 local verification
+
+**结论 / Decision**　整体 FAIL，未上线。基于 `576c932`，工作区守卫及第五批 21 项交接指纹通过。Node 22.22.3、OpenClaw 2026.6.11，原三套 127/127，新增 15 项回归，合计 142/142。只在私有夹具运行。保留失败、进程轨迹、逐项回读与中文报告。
+
+Overall FAIL, no rollout. Guard and 21 handoff digests checked. The three original suites passed 127/127 on Node 22.22.3 with OpenClaw 2026.6.11 installed. With 15 new regressions the total was 142/142. Raw failures, traces, readbacks and report remain private.
+
+**A 控制与中断**　复现并修正裸“暂停”被升级、未知动作预占、重启跨会话。缺库普通请求不建库。[隔离入口](../tools/pacs-round6-gate.mjs) 由夹具独立供给身份、来源、目标和轮次。安装版微信插件副本及安装版分派入口在断网沙箱运行，注入控制解析与替身收发。原生匹配器命中“暂停”，整会话取消路径拒用。满窗及无模型为故障注入，16 次授权输入均绕过普通装配、记忆、推理及无关派发，陌生身份无派发。终止须目标和所有子任务确认。控制落盘前、提交后、替身派发后分别中断子进程，全部阻止普通工作，执行侧仅末例有记录，未重派。旧库单独回滚被发现。库及见证同时回滚、真实人类认证和生产取消均未验。
+
+Reproduced and fixed pause escalation, unsupported reservations and cross-session restart. Missing ledgers stay absent on ordinary requests. The installed WeChat plugin copy and dispatcher used a sandbox, injected resolver, synthetic credentials and stub delivery. The matcher treats pause as abort. Session-wide cleanup was excluded. Sixteen authorized cases under simulated full-window or missing-model conditions bypassed ordinary assembly, memory, inference and unrelated dispatch. A foreign sender did not dispatch. Complete parent and child receipts are required. Three process interruptions blocked ordinary work. Only the post-dispatch case had executor evidence. No replay. A stale database alone was detected. Joint rollback of both stores, live identity and cancellation remain unverified.
+
+**B 执行入口**　安装版检测显式启用，任务版本内重建历史。跨分支重复第 21 次、交替第 20 次在预占前被原生严重阻断。同分支重复、交替、仅改显示参数分别执行 4、5、4 次后停止。翻页与新增事实各 25 次未误停。11 组共预占 112、替身派发 111、成功 106、失败 4、未知 1。六轮独立双写各只有一次预占，插入终止的三轮无执行，终止提交用时约 8.2–9.3 ms。预算 4 仅为夹具。
+
+With opt-in installed detection and generation-scoped history, critical stops preceded reservations 21 (repeat) and 20 (alternation). Branch feedback stopped repeats, alternation and presentation-only changes after 4, 5 and 4 calls. Paging and fresh evidence each reached 25. Across 11 fixtures there were 112 reservations, 111 stub dispatches, 106 successes, four failures and one unknown. Six two-writer races each admitted one reservation. Three intervening stops committed in about 8.2–9.3 ms and prevented all three executions. Four is only a test cap.
+
+**C / D 上下文与资源**　脱敏 365 条预检估算 45,922，预算 45,536。另组装 240 对工具记录并落盘回读，序列化 105,747 → 27,562 字节，预检估算 54,538 → 18,029，保留 4 对与 236 条引用。短样本另用 4,096 窗口、512 输出上限。首次隔离实例清单读取 HTTP 500。第二次本地 MiMo 加载时压力 1 → 2，立即中止，退出时实验进程空指针异常，随后压力恢复 1，原生产监听未变。无真实首答、服务端实测输入或输出余量。1,024 种模拟锁条件与 12 组数据库竞争各仅稳定对照允许建议，未执行释放。
+
+Native preflight estimated 45,922 against 45,536 on 365 sanitized messages. A separate 240-pair reconstruction fell from 105,747 to 27,562 serialized bytes and from 54,538 to 18,029 estimated tokens after checkpoint recovery, retaining four pairs and 236 references. Short fixtures requested 4,096/512. The first private instance returned HTTP 500 listing models. A second reached local MiMo loading, then pressure rose from 1 to 2. The guard stopped the trial. The lab service panicked during shutdown. Pressure returned to 1 and the production listener was unchanged. No real answer, measured input or headroom. Only stable controls permitted recommendations in 1,024 simulated and 12 database contention cases. No release executed.
+
+**E QQ 只读**　小时任务仍禁用，无下一次计划。第五批至本轮按稳定标识及全行指纹核对，7 条待处理和 1,359 条失败均未变，失败中 1,348 条含该任务标识。连接器和健康监视器仍重试。待处理均已过退避，状态为发送尝试已开始。当前适配器未声明未知发送核对能力，按启动恢复代码预计拒绝盲重投并转失败。无送达结论，未触发恢复。
+
+The hourly job remains disabled with no next run. Stable keys and row hashes matched all seven pending and 1,359 failed entries, including 1,348 failures bearing the job ID. Connector and health-monitor retries continue. Backoff has elapsed on all seven started attempts. The adapter lacks unknown-send reconciliation. Startup recovery would be expected to refuse blind replay and move these to failed. No delivery inference or recovery action.
+
+**下一步 / Next**　先独立调查实验服务退出异常与空闲资源，另行验证真实短答和余量。接入前补齐跨存储回滚防护、可信终态对账及真实取消范围证明。保持生产与 QQ 队列原样。
+
+Investigate the lab shutdown failure and resource availability before a separate short-answer trial. Require independent rollback protection, trusted receipt reconciliation and verified cancellation scope before integration. Leave production and queues unchanged.

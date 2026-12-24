@@ -1,6 +1,7 @@
 // Isolated synthetic fixtures only. No OpenClaw, channel or executor bindings.
 // The trusted harness supplies verified events and a fresh private lab path.
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { TaskControls } from './pacs-round5-isolated.mjs';
 
@@ -21,24 +22,43 @@ function unpack(row) {
   return JSON.parse(body);
 }
 
-// One current generation per owner/task. Keep older generations for audit.
-// A reservation is consumed before dispatch. It proves neither dispatch nor success.
+// The installed matcher treats a bare pause as an abort. Keep this override
+// local to Round 6 so the historical Round 5 behavior remains reproducible.
+export function scopedControl(writer, e) {
+  if (e.kind !== 'message' || typeof e.text !== 'string') return writer.receive(e);
+  const text = e.text.trim().replace(/[.!?！？…,，。；:：]+$/u, '').trim();
+  if (/^(暂停|pause|wait)$/iu.test(text))
+    return writer.receive({...e,text:'暂停当前工作'});
+  if (/暂停|\b(?:wait|pause)\b/iu.test(text) && !['暂停当前工作','暂停现在进行的工作'].includes(text))
+    return {state:'clarify'};
+  return writer.receive(e);
+}
+
+// Compatibility fixture. Only explicit initial provisioning may create a file.
+// Use the guarded harness for dispatch, rollback detection and authenticated events.
 export class LabLedger {
+  #path;
   #db;
   #native;
   constructor(path, nativeAbort) {
     if (!id(path) || typeof nativeAbort !== 'function') throw new TypeError('Invalid lab');
     this.#native = nativeAbort;
-    this.#db = new DatabaseSync(path);
+    this.#path = path;
+  }
+
+  #open() {
+    this.#db = new DatabaseSync(this.#path);
     this.#db.exec(`PRAGMA busy_timeout=3000; PRAGMA synchronous=FULL;
       CREATE TABLE IF NOT EXISTS generations (
         task TEXT, version TEXT, current INTEGER, body TEXT NOT NULL,
         PRIMARY KEY(task,version));
       CREATE UNIQUE INDEX IF NOT EXISTS one_live ON generations(task) WHERE current=1;`);
   }
-  close() { this.#db.close(); }
+  close() { this.#db?.close(); }
 
-  #transaction(fn) {
+  #transaction(fn, create = false) {
+    if (!existsSync(this.#path) && (!create || this.#db)) return unknown();
+    if (!this.#db) this.#open();
     const db = this.#db;
     db.exec('BEGIN IMMEDIATE');
     try {
@@ -62,7 +82,10 @@ export class LabLedger {
       const prior = db.prepare('SELECT body FROM generations WHERE task=? AND current=1').get(key(s));
       if (prior) {
         const old = unpack(prior).snapshot;
-        if (old.status !== 'cancelled' || old.journal?.pending !== null ||
+        if (old.session !== s.session || restart?.session !== old.session ||
+            restart?.turn !== old.turn || restart?.version !== old.version ||
+            db.prepare('SELECT 1 FROM generations WHERE task=? AND version=?').get(key(s),s.version) ||
+            old.status !== 'cancelled' || old.journal?.pending !== null ||
             restart?.kind !== 'human-restart' || restart.ownerVerified !== true ||
             !id(restart.evidence) || restart.actor !== s.actor || restart.task !== s.task ||
             restart.from !== old.version || restart.to !== s.version ||
@@ -72,7 +95,7 @@ export class LabLedger {
       const body = {snapshot:s, budget, reservations:[]};
       db.prepare('INSERT INTO generations VALUES(?,?,1,?)').run(key(s),s.version,pack(body));
       return {state:'ready'};
-    });
+    }, restart === undefined);
   }
 
   #update(e, fn) {
@@ -98,10 +121,11 @@ export class LabLedger {
 
   control(e) {
     // Control events are authenticated against the original task turn.
-    return this.#update(e, writer => writer.receive(e));
+    return this.#update(e, writer => scopedControl(writer,e));
   }
 
   reserve(e) {
+    if (e.kind !== 'inventory') return {state:'deny'};
     return this.#update(e, (writer,data) => {
       const s = writer.snapshot;
       if (!id(e.event) || !id(e.evidence) || e.complete !== true ||
