@@ -642,3 +642,13 @@ The owner closed a secondary browser and a sync client. Preserve the active brow
 **3C。** 本机四套 145/145。安装版入口及检测器配合替身，验证执行前拦截、执行中受理、部分回执拒绝、完整回执确认、相邻暂停升级及入口拒绝后兄弟分支执行。独立反例发现写锁及控制派发占锁会漏收终止，入口认领后仍有副作用窗口，提前终态与稍后成功可并存，两份存储同步回滚可重复派发。升级后重复终止被标为冲突。私有独立收件和执行记录对照阻止了指定样例的误派发，但需要显式重新判定，未解决所有存储同时回滚。仅隔离验证，未上线，真实模型交付未验，整体 FAIL。
 
 **3C.** Four suites passed 145/145. Installed components with stubs verified pre-entry blocking, in-flight intake, receipt scope, escalation and sibling isolation. Additional probes exposed lost stops under contention, a claim-to-effect gap, premature terminal receipts, duplicate execution after joint rollback and a duplicate escalation reported as conflict. A separate private intake and execution record blocked the tested effects with explicit reconciliation. Joint rollback of every store remains open. No rollout or live model delivery. Overall FAIL.
+
+## 2026-12-30 第七批 2C 单次隔离短答｜Round 7 single isolated attempt
+
+**保护中止，交付未验，整体 FAIL。** 在一次性授权下，复核独立端口、单槽、生产监听空闲及退出范围。四次基线压力均为 1，按同版主机公式估算可用均值 6,707 MiB，其中即时可用约 1,516 MiB。沿用第六批非零检查点，校验 MiMo V2.6 9B Q4_K_M 文本权重。直接运行 Ollama 0.40.24 随附的单个 llama-server，避开上次调度器退出竞争。私有沙箱、回环监听、mmap、不加载多模态投影、关闭预热，计划 4,096 上下文、192 输出。此路径不覆盖生产网关或调度器。
+
+**Guarded abort, delivery unverified, overall FAIL.** Four baseline readings showed normal pressure. Estimated available memory averaged 6,707 MiB including 1,516 MiB immediately available. Verified the text weights and prepared the prior nonzero checkpoint. One isolated bundled llama-server with memory mapping, one slot, no projector or warmup bypassed the scheduler shutdown path. The requested window and cap were 4,096 and 192. No production gateway or scheduler validation.
+
+为保护办公，本次另设压缩器占用较基线增加超过 512 MiB 即中止。加载 14.32 秒后，从 1,284.73 升至 1,921.06 MiB，触发时即时可用估算仅 65.28 MiB。88 个加载期样本中压力始终为 1，交换使用 419.75 MiB，换入换出均无增量。仅向直接创建的子进程发送一次 SIGINT，0.50 秒后回收，返回值 −2。退出后首样压缩占用 2,222.89 MiB，约 48 秒后为 1,968.34 MiB。实验进程与监听消失，原生产进程、监听和 OpenClaw 配置指纹一致。一次加载，零生成请求，零回答，无实测输入、输出或余量。未再次加载。映射文件可能计入可回收页，后续应结合即时余量及压缩增速判断，不能仅凭调度器预算放行。
+
+An additional office protection limit stopped loading after 14.32 seconds when compressor growth exceeded 512 MiB (1,284.73 to 1,921.06 MiB). Immediate headroom was about 65 MiB. All 88 loading samples showed normal OS pressure with unchanged swap usage and counters. One SIGINT to the verified child, reaped in 0.50 seconds (−2). Compression reached 2,222.89 MiB at first post-exit sampling and was 1,968.34 MiB about 48 seconds later. No trial listener or process remained. Production identity, listener and OpenClaw config digest matched. One load, zero generation requests or answers, no measured token counts or retry. Check immediate headroom and compression rate alongside reclaimable file pages.
