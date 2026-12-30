@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "default": "mimo9",
+  "history": [
+    {"event": "recorded-default", "to": "mimo9", "evidence": "R14"},
+    {"event": "service-rollback", "to": "mimo9", "serviceDefaultContext": 4096, "evidence": "Round 4 C"}
+  ],
+  "route": {
+    "provider": "pacs-local-direct",
+    "baseURL": "http://127.0.0.1:11434/v1",
+    "api": "openai-completions",
+    "backend": "Ollama",
+    "backendVersion": "0.40.24",
+    "hostVersion": "0.2.2-rc.5",
+    "slots": 1,
+    "guard": "round7-office",
+    "fallback": false
+  },
+  "profiles": {
+    "desktop": ["text", "image"],
+    "headless": ["text"],
+    "pacs-full": ["text"]
+  },
+  "models": {
+    "mimo9": {
+      "name": "MiMo V2.6 Distill Qwen 9B",
+      "id": "mimo-v2.6:9b-q4_K_M",
+      "role": "historical-baseline",
+      "source": "local Ollama manifest, text layer only",
+      "revision": "cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86",
+      "sha256": "8f367423ee68d5712710ceda6a21a840ee6b4ff507065aebad155ce92789ccbc",
+      "bytes": 5629105568,
+      "quant": "Q4_K_M",
+      "template": "backend-managed",
+      "parser": "OpenAI tool_calls via Ollama",
+      "thinking": "off",
+      "efforts": {"off": "none", "high": "high"},
+      "context": 65536, "output": 8192, "measuredPeakMiB": null,
+      "passed": ["BH bounded read"],
+      "gaps": ["BN false retry", "BR historical claim", "BC citations", "R7 compressor stop"]
+    },
+    "mini2": {
+      "name": "MiniCPM5-2B",
+      "id": "openbmb/minicpm5-2b:q4_K_M",
+      "role": "first-M0",
+      "source": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+      "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+      "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "bytes": 1561318368,
+      "quant": "Q4_K_M",
+      "template": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/d51d4c66ed6602a87bb6db31e61f0517e04cac22/chat_template.jinja",
+      "parser": "MiniCPM5 XML to typed tool_calls, unverified",
+      "thinking": "off",
+      "context": 4096, "output": 192, "measuredPeakMiB": null,
+      "passed": [],
+      "gaps": ["tag to GGUF identity", "non-string history", "backend tool framing", "DSH"]
+    },
+    "mini15": {
+      "name": "MiniCPM5-15B-A2.5B",
+      "id": "fixture-minicpm5-moe",
+      "role": "complex-M0",
+      "source": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "revision": "b88a7997e986940c7c55bb6f584ff73d2322ae66",
+      "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "bytes": 9115883936,
+      "quant": "Q4_K_M",
+      "template": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/060a32668a2363f99451509bac436c103e7c5268/chat_template.jinja",
+      "parser": "MiniCPM5 XML to typed tool_calls, unverified",
+      "thinking": "off",
+      "context": 4096, "output": 192, "measuredPeakMiB": null,
+      "passed": [],
+      "gaps": ["local alias unassigned", "memory admission", "backend tool framing", "DSH"]
+    }
+  }
+}

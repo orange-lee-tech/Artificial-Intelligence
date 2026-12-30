@@ -1,7 +1,13 @@
 # PACS 持续施工计划｜Active Engineering Plan
 
-版本 / Version: 1.0 · 2026-12-15  
+版本 / Version: 1.1 · 2026-12-30
 基线 / Baseline: [R15 review addendum](https://github.com/orange-lee-tech/Artificial-Intelligence/commit/239f831cc4711fa977716d861a00d36e63c325e8). 状态以 [CURRENT-STATE](../CURRENT-STATE.md) 为准。 / Runtime status comes from CURRENT-STATE.
+
+## 第八批执行顺序｜Round 8 precedence
+
+[第八批](PACS-ROUND8.md)优先于下方历史执行顺序。8C/8G 先保护终止、效果及验收。8A/8B 复用一个 DSH Host，先用替身，后续须验证同一真实实例及原生权限覆盖，再决定 iLink 接入。保留现有网关与队列。8D 使用[模型清单](../catalog/models.json)，8E/8F 到 M0 为止。下一步分别申请无模型宿主试验、2B 单槽试验、真实通信窗口。任一项获批不扩展至另两项。保留原资源规则和压缩器物理增量严格大于 512 MiB 的试验硬停。
+
+[Round 8](PACS-ROUND8.md) takes precedence over the earlier sequence below. Prioritize stopping, effect accounting and acceptance. Verify one live DSH instance and its permission coverage before deciding on iLink. Preserve the gateway and queues. Use the [registry](../catalog/models.json) through M0 only. Separate future grants for a model-free host test, a single-slot 2B trial and a live channel window. Retain all resource limits including the strict physical compressor increase above 512 MiB.
 
 ## 1. 目标与权威顺序｜Objective and authority
 
@@ -47,7 +53,7 @@ A/B have test priority but do not block C's read-only preparation, D's interface
 | E · 专业工作流 / Real workflows (P1/P2) | W01–W05 以真实低风险任务驱动，按需调用，不强制全 Skills；微信高级能力先候选/离线 / Real low-risk tasks with on-demand skills; WeChat advanced features candidate/offline first | 真实可用交付、来源、回读、独立审校；实发/生产另批 / Usable deliverable, sources, readback, independent audit; separate approval for live effects |
 | F · 治理与集成 / Governance and integration | 兼容接口、公开资产、静态脚本、原12项验收；维护及跨平台按批准范围 / Compatible interfaces, public assets, offline tooling, original 12 tests; maintenance and migration within approved scope | 可审计差异、回退、范围说明、实测等级；全套原门槛决定整体状态 / Auditable diff, rollback, scope, evidence tier; original full gate determines global status |
 
-## 4. 当前 Codex 施工指令｜Current Codex work order
+## 4. 既有工作包指令｜Earlier package instructions
 
 1. 先实际核对远端 main、当前工作区和 CURRENT-STATE；读取 A/B 相关 P8、R15 私有证据及本计划，按需读取 C05–C10、原契约和测试矩阵。不要重复安装、重建账户、切换 QA 环境或重做已验接入。 / Check remote main, local workspace and current state; read relevant P8/R15 private evidence and this plan; consult C05–C10, contract and matrix on demand. No repeated installation, account rebuild, QA switch or already accepted integration.
 2. A 先记录原生正常请求基线及真实终态，再用隔离的无副作用任务触发取消；观察本次进程、请求、资源释放、事件和关闭警告，紧接着提交等价合法任务。区分 500、客户端断开、模型无进展和服务崩溃；不得凭单一退出码判断。候选 v3 可作对照，不替换生产；出现可能干扰线上服务的迹象则暂停该试验、保留现场，其他包继续。需要系统级跟踪时使用已有低风险观测能力，不为此扩权。 / Establish a normal baseline, then cancel an isolated harmless task. Observe its process, request, resource release, events and flush warning; run an equivalent lawful task next. Distinguish HTTP 500, disconnect, stalls and crashes. Compare private v3 without promoting it; hold the experiment if it risks live service, preserve evidence and proceed with other work. Use existing low-risk observation, not expanded permissions.

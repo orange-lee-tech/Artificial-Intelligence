@@ -683,3 +683,29 @@ From a61100b and the supplied report, without private raw traces: samples 87 and
 下一步建议，未执行。优先验证停止请求在收件忙、确认丢失、重复投递和执行结果迟到时的持久化、去重及对账。区分停止新派发、在途结清和既有效果。全部本地状态可能共同回滚时，若无独立记录或执行端幂等保证，不自动重放。仅观察正常办公期符合准入条件的无模型窗口，匹配监测方式和时长，按窗口记录各级首次命中、持续时间及恢复。仅估计背景触发，不能据此推断模型误停率。保留原保护，真实模型授权仍为零。
 
 Proposed, not executed. Prioritize durable stop intake, deduplication and reconciliation under contention, lost acknowledgments, duplicate delivery and delayed outcomes. Distinguish blocking new dispatches, settling in-flight actions and existing effects. Avoid automatic replay after possible joint rollback without an independent record or executor idempotency. In eligible model-free office windows match monitoring and duration, measuring first crossings, persistence and recovery per window. Background crossings cannot establish model false-stop rates. Keep guards unchanged. No live model authorization.
+
+## 2026-12-30 第八批 · 独立收件、效果与 M0｜Round 8 · Intake, effects and M0
+
+**基线与权限。** 基于 `7d8e0038dd94ff971e4bb43b50d3814005fc9f47`，固定工作卷守卫通过。[施工记录、固定源码和复跑方法](PACS-ROUND8.md)。Mac mini M4 16 GiB，Desktop 0.2.2-rc.5、OpenClaw 2026.6.11、微信 2.4.10、Ollama 0.40.24。现有网关无探测回读微信运行、QQ 未运行。两项定时均禁用，投递表合计 pending 7、failed 1,359，仅核数量。回环服务列 MiMo 9B 和 Qwen3.5 4B，无驻留。只读调查和隔离候选，未触碰队列、登录、权限与生产配置。
+
+**Scope.** Pinned workspace guard passed. The existing gateway reported WeChat running and QQ inactive without probes. Two schedules disabled. Queue counts only, no delivery reconciliation. Local Ollama listed two models and no loaded runner. Read-only inventory and isolated fixtures. No queue, login, permission or production changes.
+
+**明确失败与修正。** 独立复跑附件 A 四组、B 临时库断言。安装版先保存游标，再等待配置和派发。追加同批、跨批停止、补充、审批和首条异常均复现等待或未处理风险。未证明平台永久漏投。固定 dsh-channels 源码方法在无代理和仅请求取消两种条件下均提前报停，延迟屏障在重新绑定后取消新代理。放弃直接安装。DSH 原生方法在保留旧收件后遇到 steer 会置唤醒标志，驱动退出时再次唤醒；未证明旧动作实际再执行。selectModel 已返回后模拟默认保存失败，故拆分四项验收。
+
+**Failures.** Reproduced both appendices with synthetic inputs. Installed polling could delay stops, corrections and answers, or save a cursor before interruption. Permanent upstream loss is unproven. Two dsh-channels stop paths reported success prematurely and later targeted a replacement. Pinned DSH methods retained old input and latched a wake after steering. No actual redispatch established. Session selection survived failed default persistence. Require four readbacks.
+
+**本机隔离通过。** Node 22.22.3、SQLite 3.53.1。原四套 145/145。扩展 Node 总计 202/202，含第八批 22 项；系统 Python 3.9.6 标准库 11/11。另跑固定摘要方法探针。两端替身共用同一任务，原生控制器仅接替身。测试覆盖收件写忙暂存、恢复、原始与应用修订、停前认领、暂停升级、旧代、子任务、问题绑定、回执丢失、无进展、结果未知与共同回滚。收紧单次审批时，三项夹具曾把 A 的审批套给 B，被新校验拒绝，已限定绑定并复跑。普通进程同步等待并持业务写锁时，另一进程的本机 CLI 可受理。20 次临时库顺序实验，持锁下送入停止至收件并封闭许可、释放业务锁至原许可被拦、完整替身回执至结清，分别为中位/最大 1.38/2.20、1.08/1.34、0.73/0.87 ms。无网络、模型和真实终止耗时。
+
+**Local isolation.** Original four suites 145/145, included in 202/202 Node checks with 22 new cases. System Python 11/11, plus pinned method probes. Staged intake, replay, revisions, preclaims, escalation, children, old generations, approvals, lost acknowledgements, stalls and rollback were exercised. Three tests initially misbound A’s approval to B. Corrected the fixtures without weakening validation. A separate CLI accepted a stop while the caller waited synchronously holding the business lock. Twenty sequential samples measured submit to seal, unlock through refusal, then settlement with synthetic terminal evidence. Figures above are median/maximum milliseconds, excluding channels and live cancellation.
+
+**效果边界。** 临时文件发布前插入终止，目标未生成。文件已链接后强制 SQL 回滚，文件存在，回执保持未知，拒绝重发。外部替身迟到成功按已有部分效果结清。重开仅收件、查询和对账，无自动恢复执行权。所有本地证据同步丢失或回退时无法证明真实结果，须保留独立执行证据。未验证断电、生产工具旁路和跨平台幂等。
+
+**Effects.** A pre-publication stop left no target. Faulting SQL after the hard link left a real private file, an unknown outcome and no replay. Late external success was counted as an effect. Reopening never restores execution authority. Simultaneous loss or rollback of every witness remains unknowable. Power loss, native bypasses and remote idempotency remain untested.
+
+**M0。** [模型清单](../catalog/models.json)与三份现场补丁选定字段比对无漂移，图像输入差异已显式记录。核对两份 GGUF 元数据及模板 blob，未下载权重。2B 模板直接插值与 15B JSON 序列化有别。拒绝非 JSON 布尔及嵌套值，拒绝 XML 文本充当实际派发。11 个题型只验评分器，未给候选打分。第七批原始数值表重算 4 个基线、启动点和 88 个加载点，排除退出后 9 点。16 KiB 页数与占用吻合，首次预警 70、限制 71、严格超过 512 MiB 硬停 88。前两级仅假设，硬保护不变。历史第四、六批字段不足，仍不能校准。
+
+**M0.** Selected fields matched all three profile projections with image input recorded separately. Verified metadata and template blobs only. Non-JSON values and text-only dispatch claims were rejected. Eleven task variants exercised the evaluator, with no model scores. The 16 KiB page replay used four baselines, prelaunch and 88 loading points, excluding nine recovery points. First warning, limit and hard stop were 70, 71 and 88. Early thresholds remain hypotheses. The strict compressor growth limit is unchanged and uncalibrated.
+
+**未验。** 实际 Desktop 跨端共用、真实 iLink 收发、原生任务树清空、模型加载与工具闭环、切换及回退均未开展。优先在可证明同宿主且无生产副作用的环境复验。模型与通信迁移须分开授权。DSH PARTIAL、整体 FAIL 不变。
+
+**Open.** No live shared Desktop task, iLink traffic, native task-tree drain, model load, tool round trip, switch or rollback. Next prove same-host identity without production effects. Model use and channel migration require separate authorization. DSH PARTIAL, overall FAIL.

@@ -8,6 +8,10 @@
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
+[第八批 / Round 8](docs/PACS-ROUND8.md) · 目标为 Desktop 所在 DSH Host 单独执行，微信仅收发。生产仍走 OpenClaw。独立持久收件、停止封锁、临时文件发布与回读、模型清单及 M0 评分器仅隔离通过。安装方法复现旧消息唤醒条件、提前报停和新绑定误取消。真实跨端、模型、切换均未验。第七批模型授权已用尽，保护不变。[工程日志 / Log](docs/PACS-ENGINEERING-LOG.md)
+
+Target one Desktop DSH host with WeChat transport only. OpenClaw remains live. Durable intake, stop fencing, private file publication/readback, registry and M0 evaluation are isolated candidates. Source probes reproduced a wake condition, premature confirmation and cancellation of a newer binding. No live cross-channel, model or cutover validation. Previous model authorization exhausted. Guards unchanged.
+
 [第七批 / Round 7](docs/PACS-ROUND7.md) · 本机隔离 145/145，额外探针暴露写锁漏收、执行前竞态、提前终态和双存储回滚风险。QQ 单账户已暂停并跨日回读，微信网关保持运行。资源对照已完成，Harness 保留。单次隔离 MiMo 加载触发本轮压缩增量保护，已退出，未发出生成请求，未重试，未上线，整体 FAIL。结束进程仍须明确同意。[复核记录](docs/PACS-ENGINEERING-LOG.md)
 
 Local isolated suites passed 145/145. Extra probes exposed lock contention, dispatch races, premature receipts and joint rollback. QQ paused and rechecked, WeChat gateway running. Workload sampled with Harness open. One isolated MiMo load stopped on the trial compression guard before generation. Runner exited. No retry or rollout. Overall FAIL. Process termination requires explicit consent.
@@ -26,8 +30,9 @@ Round 4 C rolled back before promotion. Completed 16K probes and unload comparis
 
 ## 1. 目标与职责｜Mission and roles
 
-PACS 迁移的是工作能力而非长提示词。DSH 为本地主工作环境，MiMo 为本地推理核心，OpenClaw/微信为远程入口。ChatGPT 负责架构、独立审查和可在云端验证的公开资产施工，Codex 负责本机施工和 main 的日常主写入，MiMo 承担适合的真实任务。  
-PACS transfers capabilities rather than giant prompts. DSH is the primary local harness, MiMo the inference core, OpenClaw/WeChat the remote entry. ChatGPT architects, independently reviews and implements verifiable public assets in the cloud; Codex implements locally and normally writes main; MiMo executes suitable tasks.
+PACS 的技能、工作流、授权和证据独立于推理模型。DSH 是唯一目标执行环境。MiMo 9B 为当前配置与历史基准，MiniCPM5-2B 为首验候选，15B-A2.5B 用于复杂任务对照。ChatGPT 负责独立审查，Codex 负责本机施工和 main 日常写入。
+
+Skills, workflows, authority and evidence are model-independent. DSH is the sole target runtime. MiMo 9B remains configured and serves as baseline. Test MiniCPM5-2B first, with 15B-A2.5B for complex tasks. ChatGPT reviews independently. Codex implements locally and writes main.
 
 质量优先，简单任务快速解决，复杂任务允许以时间换质量；确定性计算优先可靠程序；工具和推理档位按需选择。区分进展、等待和无进展；等待时释放推理资源，16 GiB 主机默认串行推理。重视真实观察、独立验收、短备忘及可信状态交接。  
 Prioritize quality, use deterministic tools for exact work, select tools and reasoning on demand. Distinguish progress from waiting/stalls, release inference while waiting, and default to serial inference on the 16 GiB host. Prefer observation, independent checks and concise verified handoffs.
@@ -62,6 +67,7 @@ Both interruptions were followed by a successful short probe. Flush warnings per
 
 The [ten owner-approved items](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) remain in scope. Post-R15 owner direction on modularity, prior design, adaptation, on-demand activation and coordinated concurrency is consolidated in the [Constitution v0.2.0](docs/01-CONSTITUTION.md), [architecture](docs/04-ARCHITECTURE.md) and [active engineering plan](docs/PACS-ENGINEERING-PLAN.md). The plan is the work-package and Codex entry point; it changes no runtime status or original acceptance gates.
 
+- **第八批 P0 / Round 8 P0** 同宿主身份、取消与结算优先，保留本机独立停止。模型 M0 后续与微信迁移独立审批。 / Prioritize same-host binding, cancellation and settlement. Preserve independent local control. Model work beyond M0 and WeChat migration require separate grants.
 - P0：中止后可用性、关闭警告；独立事实、交接、工具调整、停止与公共契约复验。 / Post-abort availability and flush warnings; independent evidence, handoff, tool adaptation, stopping and contract tests.
 - P1：Desktop GitHub MCP、原生自适应认知与任务恢复、真实工作流、完整一致性复验。独立准备可并行，不等待全部 P0 结案；涉及共享运行状态时协调。 / Desktop GitHub MCP, native adaptive effort and recovery, real workflows and full conformance. Independent preparation may overlap P0; coordinate shared runtime changes.
 - P2：生产恢复维护和微信高级能力，实际重启、切换、外发按原审批。 / Production recovery and advanced WeChat features; restarts, cutover and outbound actions retain separate approvals.
