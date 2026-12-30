@@ -1,6 +1,6 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-24 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2026-12-30 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
@@ -8,9 +8,9 @@
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
-[第七批 / Round 7](docs/PACS-ROUND7.md) · 1B、2C、3C 已选。先只读检查正常办公负载。结束任何进程须明确同意。云端隔离 145/145，本机结果、QQ 单通道暂停与模型实测待验。
+[第七批 / Round 7](docs/PACS-ROUND7.md) · 本机隔离 145/145，额外探针暴露写锁漏收、执行前竞态、提前终态和双存储回滚风险。QQ 单账户已暂停并跨日回读，微信网关保持运行。资源对照已完成，Harness 保留。真实模型未重试，未上线，整体 FAIL。结束进程仍须明确同意。[复核记录](docs/PACS-ENGINEERING-LOG.md)
 
-Read-only workload assessment first. Explicit consent before any process termination. Isolated 145/145. Mac results, QQ pause and model trials pending.
+Local isolated suites passed 145/145. Extra probes exposed lock contention, dispatch races, premature receipts and joint rollback. QQ paused and rechecked, WeChat gateway running. Workload sampled with Harness open. No model retry or rollout. Overall FAIL. Process termination requires explicit consent.
 
 [第六批 / Round 6](docs/PACS-ROUND6.md) · 2026-12-24 1C、2C 本机隔离复验 142/142。安装版微信入口与循环检测已接替身，三处中断及执行前终止通过。脱敏检查点已回读。独立 MiMo 加载触发内存保护，退出异常，未获得真实下一轮回答或实测余量。QQ 小时任务仍禁用，7 条待处理与 1,359 条失败未变，连接器仍重试。下一步调查实验服务退出及资源条件。生产未切换，整体 FAIL。[工程记录 / Results](docs/PACS-ENGINEERING-LOG.md)
 

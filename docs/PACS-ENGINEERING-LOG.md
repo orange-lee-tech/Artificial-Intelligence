@@ -628,3 +628,17 @@ The local report records pressure level 1 across four office samples, stable swa
 所有者已自行退出一款备用浏览器和同步客户端。保留正在使用的浏览器和施工应用。先保持 Harness 开启，同口径复测，区分用户操作与实测结果。仅本批允许本机 Codex 判断是否正常退出 DeepSeek Harness，前提是确认无任务、会话已保存、无依赖中断且有可靠重开路径。如退出，单独复测并正常重开，核对界面、会话可访问性和原配置。恢复未验证前不得宣称可用。其他退出权限不变，本文不构成未来执行凭证。
 
 The owner closed a secondary browser and a sync client. Preserve the active browser and work app. Repeat measurements with Harness open first. For this run only, local Codex may decide whether to quit DeepSeek Harness normally after confirming idle state, saved sessions, no dependent work and a reliable reopening path. If closed, measure separately, reopen and verify UI, session access and configuration. Do not infer restoration without checks. Other exit restrictions stand. This record is not a future authorization token.
+
+## 2026-12-30 第七批本机资源复测与隔离复核｜Round 7 local follow-up
+
+**资源。** 12 月 24 日原始四样本，按同版 Ollama 主机可用口径估算均值 3.54 GiB。所有者退出备用浏览器和同步工具后，三组各四次，均值分别 3.61、3.78、4.03 GiB，期间办公负载变化。12 月 30 日追加两组各四次，均未见原主力浏览器，均值 7.02、6.98 GiB，即时口径 2.47、2.29 GiB。各窗口压力 1，窗口内无新增换出。跨日样本不能归因于单个程序。未退出 Harness，未加载或卸载模型，未结束用户进程。第六批同版源码显示关闭路径清空加载引用，失败路径随后直接调用 Close，与历史堆栈吻合。未重现或证明唯一原因。
+
+**Resources.** Using the same host availability estimate, four original samples averaged 3.54 GiB. After the owner closed two apps, three four-sample windows averaged 3.61, 3.78 and 4.03 GiB with changing workload. Two later windows without the primary browser averaged 7.02 and 6.98 GiB, with immediate estimates of 2.47 and 2.29 GiB. Pressure stayed normal with no new swap-outs within windows. Different days preclude single-app attribution. Harness stayed open. No model load, unload or user process termination. Shutdown clearing the loading reference before error cleanup calls Close fits the previous stack. No live reproduction.
+
+**1B。** 12 月 24 日仅以现有原生账户接口暂停 QQ 运行任务。12 月 30 日无探测回读仍为已配置、未运行。网关进程及微信运行标志不变。小时任务禁用，7 条待处理和 1,359 条失败全行指纹不变。未补发、改鉴权或重启。网关重启后的暂停持续性未验。
+
+**1B.** Paused only the QQ account task through the existing native interface. A non-probing check six days later still showed configured and stopped. Gateway process and WeChat running flag were unchanged. Hourly job disabled, seven pending and 1,359 failed row fingerprints unchanged. No replay, authentication change or restart. Persistence across restart untested.
+
+**3C。** 本机四套 145/145。安装版入口及检测器配合替身，验证执行前拦截、执行中受理、部分回执拒绝、完整回执确认、相邻暂停升级及入口拒绝后兄弟分支执行。独立反例发现写锁及控制派发占锁会漏收终止，入口认领后仍有副作用窗口，提前终态与稍后成功可并存，两份存储同步回滚可重复派发。升级后重复终止被标为冲突。私有独立收件和执行记录对照阻止了指定样例的误派发，但需要显式重新判定，未解决所有存储同时回滚。仅隔离验证，未上线，真实模型交付未验，整体 FAIL。
+
+**3C.** Four suites passed 145/145. Installed components with stubs verified pre-entry blocking, in-flight intake, receipt scope, escalation and sibling isolation. Additional probes exposed lost stops under contention, a claim-to-effect gap, premature terminal receipts, duplicate execution after joint rollback and a duplicate escalation reported as conflict. A separate private intake and execution record blocked the tested effects with explicit reconciliation. Joint rollback of every store remains open. No rollout or live model delivery. Overall FAIL.
