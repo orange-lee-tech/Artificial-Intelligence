@@ -16,11 +16,6 @@
     "guard": "round7-office",
     "fallback": false
   },
-  "profiles": {
-    "desktop": ["text", "image"],
-    "headless": ["text"],
-    "pacs-full": ["text"]
-  },
   "models": {
     "mimo9": {
       "name": "MiMo V2.6 Distill Qwen 9B",
@@ -34,6 +29,11 @@
       "template": "backend-managed",
       "parser": "OpenAI tool_calls via Ollama",
       "thinking": "off",
+      "profiles": {
+        "desktop": ["text", "image"],
+        "headless": ["text"],
+        "pacs-full": ["text"]
+      },
       "efforts": {"off": "none", "high": "high"},
       "context": 65536, "output": 8192, "measuredPeakMiB": null,
       "passed": ["BH bounded read"],
@@ -42,7 +42,7 @@
     "mini2": {
       "name": "MiniCPM5-2B",
       "id": "openbmb/minicpm5-2b:q4_K_M",
-      "role": "first-M0",
+      "role": "first-candidate",
       "source": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
       "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
       "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
@@ -51,9 +51,11 @@
       "template": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/d51d4c66ed6602a87bb6db31e61f0517e04cac22/chat_template.jinja",
       "parser": "MiniCPM5 XML to typed tool_calls, unverified",
       "thinking": "off",
+      "efforts": null, "profiles": null,
       "context": 4096, "output": 192, "measuredPeakMiB": null,
       "passed": [],
-      "gaps": ["tag to GGUF identity", "non-string history", "backend tool framing", "DSH"]
+      "offlineEvidence": ["Round 9 fixed GGUF byte identity", "offline typed fixture history"],
+      "gaps": ["tag to GGUF identity", "M1 admission denied, zero attempts", "native history rendering", "backend tool framing", "DSH"]
     },
     "mini15": {
       "name": "MiniCPM5-15B-A2.5B",
@@ -67,6 +69,7 @@
       "template": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/060a32668a2363f99451509bac436c103e7c5268/chat_template.jinja",
       "parser": "MiniCPM5 XML to typed tool_calls, unverified",
       "thinking": "off",
+      "efforts": null, "profiles": null,
       "context": 4096, "output": 192, "measuredPeakMiB": null,
       "passed": [],
       "gaps": ["local alias unassigned", "memory admission", "backend tool framing", "DSH"]

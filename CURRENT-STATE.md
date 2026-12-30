@@ -1,12 +1,16 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-30 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2026-12-31 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
 本文件是当前工程状态与优先事项的统一入口，不是全局模型提示词。新会话先读本页、核对远端 main，再按需读取证据。旧 HOLD、模型选型和施工门槛仅是历史记录。R15 已复核本机服务、配置与离线候选。其他历史验收仍按原轮次标注。
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
+
+[第九批 B+ / Round 9](docs/PACS-ROUND9.md) · R1–R6 已复现并通过隔离回归。安装版 DSH 原生同一宿主完成双向合成任务和取消结算。真实入口与全工具门禁仍未验。2B 指定文件已校验，两组准入均失败，真实加载 0 次，实验已关闭。15B 仅研究。生产与保护不变。
+
+R1–R6 reproduced and covered in isolation. Native DSH shared-host test passed with synthetic routes and model. Live transport and full effect coverage unverified. Pinned 2B cached, both admission windows denied, zero load attempts. Batch closed. 15B research only. No production or guard changes.
 
 [第八批 / Round 8](docs/PACS-ROUND8.md) · 目标为 Desktop 所在 DSH Host 单独执行，微信仅收发。生产仍走 OpenClaw。独立持久收件、停止封锁、临时文件发布与回读、模型清单及 M0 评分器仅隔离通过。安装方法复现旧消息唤醒条件、提前报停和新绑定误取消。真实跨端、模型、切换均未验。第七批模型授权已用尽，保护不变。[工程日志 / Log](docs/PACS-ENGINEERING-LOG.md)
 
@@ -67,7 +71,7 @@ Both interruptions were followed by a successful short probe. Flush warnings per
 
 The [ten owner-approved items](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) remain in scope. Post-R15 owner direction on modularity, prior design, adaptation, on-demand activation and coordinated concurrency is consolidated in the [Constitution v0.2.0](docs/01-CONSTITUTION.md), [architecture](docs/04-ARCHITECTURE.md) and [active engineering plan](docs/PACS-ENGINEERING-PLAN.md). The plan is the work-package and Codex entry point; it changes no runtime status or original acceptance gates.
 
-- **第八批 P0 / Round 8 P0** 同宿主身份、取消与结算优先，保留本机独立停止。模型 M0 后续与微信迁移独立审批。 / Prioritize same-host binding, cancellation and settlement. Preserve independent local control. Model work beyond M0 and WeChat migration require separate grants.
+- **第九批后 P0 / After Round 9** 核对真实控制器绑定、跨代 inbox、子任务与工具旁路。保留独立本机停止。实机 M1 待新合规窗口，微信迁移及 15B 另批。 / Check controller binding, retained items, children and tool bypasses. Preserve local stop. M1 awaits a new admissible window. Separate approval for WeChat migration and 15B.
 - P0：中止后可用性、关闭警告；独立事实、交接、工具调整、停止与公共契约复验。 / Post-abort availability and flush warnings; independent evidence, handoff, tool adaptation, stopping and contract tests.
 - P1：Desktop GitHub MCP、原生自适应认知与任务恢复、真实工作流、完整一致性复验。独立准备可并行，不等待全部 P0 结案；涉及共享运行状态时协调。 / Desktop GitHub MCP, native adaptive effort and recovery, real workflows and full conformance. Independent preparation may overlap P0; coordinate shared runtime changes.
 - P2：生产恢复维护和微信高级能力，实际重启、切换、外发按原审批。 / Production recovery and advanced WeChat features; restarts, cutover and outbound actions retain separate approvals.

@@ -1,7 +1,13 @@
 # PACS 持续施工计划｜Active Engineering Plan
 
-版本 / Version: 1.1 · 2026-12-30
+版本 / Version: 1.2 · 2026-12-31
 基线 / Baseline: [R15 review addendum](https://github.com/orange-lee-tech/Artificial-Intelligence/commit/239f831cc4711fa977716d861a00d36e63c325e8). 状态以 [CURRENT-STATE](../CURRENT-STATE.md) 为准。 / Runtime status comes from CURRENT-STATE.
+
+## 第九批后执行顺序｜After Round 9
+
+[第九批 B+](PACS-ROUND9.md)取代下方历史顺序。同宿主原生循环与模拟入口已验，继续验证真实控制器、子任务、保留消息、工具执行路径及授权恢复。模型能力缺项不得切换。2B 仅缓存，原保护下两个窗口均拒绝，本次实验已关闭。后续单槽实机需合规窗口。真实通信、切换和 15B 独立审批。优先研究 Q3_gud LES 的工具适配与资源账。
+
+[Round 9 B+](PACS-ROUND9.md) supersedes the historical sequence. Continue native controller, child, inbox, tool-path and recovery checks. Block switches with missing capabilities. Both 2B windows denied under existing guards. This trial is closed. Require an admissible future window and separate live transport, cutover and 15B decisions. Review Q3 LES tool compatibility and memory costs first.
 
 ## 第八批执行顺序｜Round 8 precedence
 

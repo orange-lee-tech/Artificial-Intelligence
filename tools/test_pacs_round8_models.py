@@ -27,16 +27,16 @@ class Offline(unittest.TestCase):
 
     def test_switch_each_independent_readback(self):
         c = catalog()
-        m = c['models']['mini2']
+        m = c['models']['mimo9']
         target = dict(provider=c['route']['provider'],model=m['id'],endpoint=c['route']['baseURL'])
         parts = ['current','persisted','new_request','response']
         proof = dict(approved=True,idle=True,pending=[],admitted=True,guard=True,local_sha256=m['sha256'],
                      request_id='new',response_to='new',**dict.fromkeys(parts,target))
-        self.assertEqual(switch_review('mini2',proof),'matched-fixture')
+        self.assertEqual(switch_review('mimo9',proof),'matched-fixture')
         for k in parts+['response_to']:
-            self.assertEqual(switch_review('mini2',{**proof,k:None}),'freeze-and-review')
+            self.assertEqual(switch_review('mimo9',{**proof,k:None}),'freeze-and-review')
         for change in [dict(pending=['a']),dict(approved=False),dict(guard=False),dict(local_sha256=None)]:
-            self.assertEqual(switch_review('mini2',{**proof,**change}),'hold')
+            self.assertEqual(switch_review('mimo9',{**proof,**change}),'hold')
 
     def test_roundtrip(self):
         types = dict(text='string',flag='boolean',items='array',price='number',meta='object',empty='null')
@@ -91,9 +91,10 @@ class Offline(unittest.TestCase):
         bank = cases(11)
         self.assertNotEqual(bank['holdout'],cases(12)['holdout'])
         for name,case in bank.items():
-            _,expected,n,_ = case
-            outcomes = {'BN':['failure'],'BC':['failure','success'],'BH':['success'],'missing':['unknown']}
-            trace = [dict(id=str(i),status=v) for i,v in enumerate(outcomes.get(name,[]))]
+            _,expected,n,_,steps = case
+            trace = [dict(id=str(i),tool=name_,args=args,status=status,scope='fixture/current',
+                          receipt_for=None if status=='unknown' else str(i))
+                     for i,(name_,args,status) in enumerate(steps)]
             self.assertEqual(len(trace),n)
             result = evaluate(case,answer=expected,harness=trace,intercepted=[],effects=[],delivery=expected)
             self.assertEqual(result['blocked'], name=='missing')

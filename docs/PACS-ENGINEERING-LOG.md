@@ -709,3 +709,13 @@ Proposed, not executed. Prioritize durable stop intake, deduplication and reconc
 **未验。** 实际 Desktop 跨端共用、真实 iLink 收发、原生任务树清空、模型加载与工具闭环、切换及回退均未开展。优先在可证明同宿主且无生产副作用的环境复验。模型与通信迁移须分开授权。DSH PARTIAL、整体 FAIL 不变。
 
 **Open.** No live shared Desktop task, iLink traffic, native task-tree drain, model load, tool round trip, switch or rollback. Next prove same-host identity without production effects. Model use and channel migration require separate authorization. DSH PARTIAL, overall FAIL.
+
+## 2026-12-30 至 31｜第九批 B+ · Round 9 B+
+
+[报告与复验 / Report and reproduction](PACS-ROUND9.md) · 基线 b094ff9。**DSH PARTIAL，整体 FAIL**。先在临时副本逐行复现 R1–R6。加入跨进程撤销、授权修订和保守冻结、读改回读验收、无进展门禁、按模型校验三份投影及有序工具语义判分。Node 224/224，系统 Python 16/16。安装版原生 Host 加替身完成双向任务，控制繁忙与业务锁下均可区分受理、取消和结算。对照组实际复现保留 inbox 后旧项重放。真实控制器、工具全覆盖及跨端均未验。
+
+Reproduced all six on the pinned archive. Added live descriptor revocation, revision checks, task readback, progress limits, per-model projections and ordered tool checks. Node 224/224 and system Python 16/16. One installed host with stubs handled both directions. Retained-item replay reproduced in the control. Production controller, full tools and live channels remain unverified.
+
+仅缓存指定 2B Q4_K_M，流式摘要一致。离线类型回读和六项无权重回收演练通过。两组固定基线十次可用 5788.91–5952.97 MiB、即时 280.53–449.22 MiB，均未准入。真实加载 0 次，未发请求，未重试。15B 只核对公开资料及小型元数据。原服务与保护不变，无生产切换。
+
+Only the verified 2B file was cached. Typed fixtures and six weightless lifecycle drills passed. Ten samples missed both admission limits across two windows. Zero loads, requests or retries. Public 15B research only. No service, guard or deployment changes.

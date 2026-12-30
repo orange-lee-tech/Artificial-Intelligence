@@ -3,7 +3,7 @@
 // original host gets an executor. No automatic recovery of execution authority.
 import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
-import { lstatSync, mkdirSync, readFileSync, writeFileSync, linkSync, unlinkSync } from 'node:fs';
+import { openSync, closeSync, fstatSync, lstatSync, mkdirSync, readFileSync, writeFileSync, linkSync, unlinkSync } from 'node:fs';
 import { randomUUID, createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { control, lookup } from './pacs-round5.mjs';
@@ -38,41 +38,80 @@ function transaction(db, fn) {
   }
 }
 
+// Kernel-held identity, never reconstructed from a restored snapshot. A stop
+// unlinks this generation's lease BEFORE acknowledging, even from another process.
+// An interrupted control transaction may strand a lease. Do not recreate it.
+function leasePath(dir,k) {
+  return join(dir,createHash('sha256').update(k).digest('hex')+'.lease');
+}
+function revoke(dir,k) {
+  try { unlinkSync(leasePath(dir,k)); }
+  catch (e) { if (e.code!=='ENOENT') throw e; }
+}
+function live(dir,k,fd) {
+  try {
+    const a=fstatSync(fd,{bigint:true}), b=lstatSync(leasePath(dir,k),{bigint:true});
+    return a.nlink===1n && a.dev===b.dev && a.ino===b.ino && b.isFile();
+  } catch { return false; }
+}
+
 function intent(text) {
   const cmd = text.trim();
   if (['/stop','停止','终止'].includes(cmd)) return 'stop';
   if (['/pause','暂停'].includes(cmd)) return 'pause';
   if (cmd === '/status') return 'inspect';
-  if (/^\/(approve|reject) [a-z0-9_-]+$/i.test(cmd)) return 'answer';
+  if (/^\/(approve|reject|revoke) [a-z0-9_-]+$/i.test(cmd)) return 'answer';
   if (/^\/|\b(stop|cancel|pause|abort)\b|停下来|批准|同意|拒绝/iu.test(cmd)) return 'clarify';
   const result = control({ownerVerified:true, text, activeIds:['bound'], snapshotComplete:true});
   return result === 'pass' ? 'note' : result.replace('-requested','');
 }
 
 // Each route is minted by the trusted resolver. Message text never selects a target.
-function apply(db, k, text, receivedAt) {
+function apply(dir, db, k, text, receivedAt) {
   const task = getTask(db,k);
   const action = intent(text);
-  if (action === 'inspect' || action === 'clarify') return action;
+  if (action === 'inspect') return action;
   if (task.state === 'finished') return 'already-ended';
-  if (task.state === 'sealed') return 'sealed';
+  if (task.state === 'sealed') return action==='stop' ? 'stop-duplicate' : 'sealed';
   if (action === 'stop' || action === 'pause') {
+    revoke(dir,k);
     run(db, 'UPDATE tasks SET state=?,rev=rev+1,answer=NULL WHERE k=?',
       action === 'stop' ? 'sealed' : 'paused', k);
     return action + '-accepted';
   }
   if (task.state !== 'running') return 'held';
   if (action === 'answer') {
-    const [choice,q] = text.trim().split(' ');
-    if (q !== task.question || task.answer || receivedAt >= task.expires || Date.now() >= task.expires) return 'expired-or-unbound';
-    run(db,'UPDATE tasks SET answer=?,rev=rev+1 WHERE k=?',choice.toLowerCase(),k);
+    const [choice,q] = text.trim().toLowerCase().split(' ');
+    if (choice!=='/approve' && q!==task.question && !task.hold) {
+      // The owner is bound to this task but the intended grant is unclear.
+      revoke(dir,k);
+      run(db,'UPDATE tasks SET hold=1,answer=NULL,rev=rev+1 WHERE k=?',k);
+      return 'review-required';
+    }
+    if (q !== task.question || task.hold || receivedAt >= task.expires || Date.now() >= task.expires)
+      return 'expired-or-unbound';
+    if (choice !== '/approve') {
+      revoke(dir,k);
+      run(db,'UPDATE tasks SET answer=?,rev=rev+1,hold=1 WHERE k=?',choice,k);
+      return task.answer==='/approve' ? 'approval-revoked' : 'approval-denied';
+    }
+    if (task.answer) return 'already-answered';
+    run(db,'UPDATE tasks SET answer=?,approvedRev=rev+1,rev=rev+1 WHERE k=?',choice,k);
     return 'answer-recorded';
+  }
+  // New instructions invalidate earlier approvals. Ambiguity freezes writes
+  // pending fresh human review, without interpreting a note as a grant.
+  if (task.answer==='/approve' || action==='clarify' ||
+      /只读|不要|禁止|撤销|收紧|不许|read.only|do not|revoke/iu.test(text)) {
+    revoke(dir,k);
+    run(db,'UPDATE tasks SET hold=1,answer=NULL,rev=rev+1 WHERE k=?',k);
+    return action==='clarify' ? 'clarify' : 'review-required';
   }
   run(db,'UPDATE tasks SET rev=rev+1 WHERE k=?',k);
   return 'note';
 }
 
-function record(db, channel, account, msg, now, revisions) {
+function record(dir, db, channel, account, msg, now, revisions) {
   msg ??= {};
   const {sender,conversation,message,text,target} = msg;
   const route = peer({channel,account,sender,conversation});
@@ -89,7 +128,7 @@ function record(db, channel, account, msg, now, revisions) {
     return {decision:'conflict'};
   }
   const observed = revisions[k];
-  const decision = apply(db,k,text,now);
+  const decision = apply(dir,db,k,text,now);
   const applied = getTask(db,k).rev;
   const seq = run(db,`INSERT INTO inbox(peer,message,k,body,observed,applied,decision,received)
     VALUES(?,?,?,?,?,?,?,?)`,route,message,k,text,observed,applied,decision,now).lastInsertRowid;
@@ -153,7 +192,7 @@ export function receiver(dir,resolve) {
           if (one(db,'SELECT cursor FROM streams WHERE stream=?',stream).cursor!==previous)
             throw Error('stale cursor');
           const observed = JSON.parse(staged.revisions);
-          const receipts=batch.map(m=>record(db,channel,account,m,staged.received,observed));
+          const receipts=batch.map(m=>record(dir,db,channel,account,m,staged.received,observed));
           run(db,'INSERT INTO batches VALUES(?,?,?,?,?)',stream,next,previous,payload,key(receipts));
           run(db,'UPDATE streams SET cursor=? WHERE stream=?',next,stream);
           return {cursor:next,receipts};
@@ -218,7 +257,7 @@ export function provision(dir, definitions, resourceOK) {
       CREATE TABLE waiting(handle TEXT,k TEXT,PRIMARY KEY(handle,k));`);
     inbox.exec(`
       CREATE TABLE tasks(k TEXT PRIMARY KEY,state TEXT,rev INTEGER,targets TEXT,
-        question TEXT,expires INTEGER,answer TEXT,model TEXT);
+        question TEXT,expires INTEGER,answer TEXT,model TEXT,hold INTEGER,approvedRev INTEGER);
       CREATE TABLE routes(peer TEXT,k TEXT,PRIMARY KEY(peer,k));
       CREATE TABLE streams(stream TEXT PRIMARY KEY,cursor TEXT);
       CREATE TABLE batches(stream TEXT,cursor TEXT,prev TEXT,payload TEXT,receipts TEXT,
@@ -230,7 +269,10 @@ export function provision(dir, definitions, resourceOK) {
       CREATE TABLE claims(k TEXT,action TEXT,target TEXT,op TEXT,revision INTEGER,result TEXT,checked INTEGER,
         PRIMARY KEY(k,action));
       CREATE TABLE effects(k TEXT,action TEXT,value TEXT,PRIMARY KEY(k,action));
-      CREATE TABLE settled(k TEXT PRIMARY KEY,proof TEXT);`);
+      CREATE TABLE settled(k TEXT PRIMARY KEY,proof TEXT);
+      CREATE TABLE brief(k TEXT,page INTEGER,version INTEGER,body TEXT,PRIMARY KEY(k,page));
+      CREATE TABLE observations(k TEXT,action TEXT,target TEXT,page INTEGER,version INTEGER,
+        body TEXT,at INTEGER,PRIMARY KEY(k,action));`);
     transaction(inbox,() => {
       for (const plan of structuredClone(definitions)) {
         const {project,session,task,generation,turn,children,model,routes,budget,allowed,approval} = plan;
@@ -243,9 +285,13 @@ export function provision(dir, definitions, resourceOK) {
             id(approval.action) && targets.includes(approval.target) && allowed.includes(approval.op) &&
             typeof approval.value==='string')));
         const k = scope(plan);
+        const pages=plan.pages ?? ['brief'];
+        requireValid(Array.isArray(pages) && pages.length && pages.every(id) &&
+          (plan.pollMs===undefined || (Number.isSafeInteger(plan.pollMs) && plan.pollMs>0)));
+        pages.forEach((body,i)=>run(work,'INSERT INTO brief VALUES(?,?,1,?)',k,i,body));
         plans.set(k,plan);
-        run(inbox,"INSERT INTO tasks VALUES(?,'running',0,?,?,?,NULL,?)",
-          k,key(targets),approval?.id ?? null,approval?.expires ?? null,model);
+        run(inbox,"INSERT INTO tasks VALUES(?,'running',0,?,?,?,NULL,?,0,NULL)",
+          k,key(targets),approval?.id.toLowerCase() ?? null,approval?.expires ?? null,model);
         const local = consoleRoute(plan);
         run(inbox,'INSERT INTO routes VALUES(?,?)',peer(local),k);
         run(inbox,"INSERT INTO streams VALUES(?,'')",key([local.channel,local.account]));
@@ -289,25 +335,61 @@ function readback(file,value) {
 function executor(dir,plans,resourceOK) {
   // These process-local one-shot permits cannot be reconstructed from rolled-back stores.
   const spent = new Set(), tickets = new Map(), dispatched = new Map();
+  // Persistent file replacement invalidates the executor even if only one DB
+  // is restored and the lease file is untouched. No reopening old executors.
+  const files=['intake','business','mail'].map(name=>join(dir,name));
+  const identity=file=>{
+    const s=lstatSync(file,{bigint:true});
+    return s.isFile() && s.nlink===1n ? [s.dev,s.ino,s.birthtimeNs].join('/') : null;
+  };
+  const originals=files.map(identity);
+  let frozen=false;
+  function storageKnown() {
+    if (!frozen) {
+      try { frozen=files.some((file,i)=>!originals[i] || identity(file)!==originals[i]); }
+      catch (error) { frozen=true; throw error; }
+    }
+    return !frozen;
+  }
+  const leases = new Map();
+  function close() {
+    for (const fd of leases.values()) closeSync(fd);
+    leases.clear();
+  }
+  try {
+    for (const k of plans.keys()) leases.set(k,openSync(leasePath(dir,k),'wx',0o600));
+  } catch (e) { close(); throw e; }
   function intact(w,k) {
-    return (dispatched.get(k) ?? []).every(a=>['success','failure','unknown'].includes(claim(w,k,a)?.result));
+    return storageKnown() && (dispatched.get(k) ?? []).every(a=>['success','failure','unknown'].includes(claim(w,k,a)?.result));
   }
   function permitted(t,p,{op,action,target,value}) {
-    return t?.state === 'running' && p.allowed.includes(op) &&
-      (op === 'read' || !t.question || (t.answer === '/approve' && Date.now()<t.expires &&
+    return storageKnown() && t?.state === 'running' && leases.has(t.k) && p.allowed.includes(op) &&
+      (op==='read' || (!t.hold && live(dir,t.k,leases.get(t.k)))) &&
+      (op === 'read' || !t.question || (t.answer === '/approve' && t.approvedRev===t.rev && Date.now()<t.expires &&
         action===p.approval.action && target===p.approval.target &&
         op===p.approval.op && value===p.approval.value));
   }
+  // Compare actual object revision + page. Changing the action ID or an
+  // untrusted timestamp never constitutes progress. Only the plan enables polling.
+  function repeated(w,k,target,page) {
+    const doc=one(w,'SELECT version FROM brief WHERE k=? AND page=?',k,page);
+    if (!doc) return true;
+    const prev=one(w,`SELECT at FROM observations WHERE k=? AND target=? AND page=?
+      AND version=? ORDER BY rowid DESC LIMIT 1`,k,target,page,doc.version);
+    return prev && !(plans.get(k).pollMs && Date.now()-prev.at>=plans.get(k).pollMs);
+  }
   return {
-    reserve(ref, {action,target,op,value}) {
+    close,
+    reserve(ref, {action,target,op,value,page=0}) {
       const k = scope(ref), p = plans.get(k);
-      if (!p || ![action,target].every(id) || ![p.task,...p.children].includes(target) ||
+      if (!p || !Number.isSafeInteger(page) || page<0 || (op!=='read' && page!==0) || ![action,target].every(id) || ![p.task,...p.children].includes(target) ||
           typeof value !== 'string' || value.length>16384 || resourceOK() !== true) return null;
       const a = key([k,action]);
       if (spent.has(a)) return null;
       return business(dir,(w,d) => {
         const t = getTask(d,k);
         if (!intact(w,k) || pending(dir,k) || !permitted(t,p,{op,action,target,value})) return null;
+        if (op==='read' && value==='brief' && repeated(w,k,target,page)) return null;
         const rows = all(w,'SELECT * FROM claims WHERE k=?',k);
         if (rows.some(x => x.action===action || x.result==='unknown')) return null;
         const failures = rows.filter(x=>x.target===target && x.result==='failure').length;
@@ -315,7 +397,7 @@ function executor(dir,plans,resourceOK) {
           evidenceAdvanced:false}) !== 'continue') return null;
         const token = randomUUID();
         spent.add(a);
-        tickets.set(token,{k,action,target,op,value,rev:t.rev});
+        tickets.set(token,{k,action,target,op,value,page,rev:t.rev});
         run(w,"INSERT INTO claims VALUES(?,?,?,?,?,'reserved',0)",k,action,target,op,t.rev);
         return token;
       });
@@ -330,7 +412,7 @@ function executor(dir,plans,resourceOK) {
         const ready = business(dir,(w,d)=>{
           if (claim(w,k,action)?.result!=='reserved') return false;
           const failures = one(w,"SELECT COUNT(*) AS n FROM claims WHERE k=? AND target=? AND result='failure'",k,permit.target).n;
-          if (failures>=2 || getTask(d,k)?.state!=='running' || pending(dir,k) ||
+          if (failures>=2 || !permitted(getTask(d,k),plans.get(k),permit) || pending(dir,k) ||
               one(w,"SELECT 1 FROM claims WHERE k=? AND result='unknown'",k)) {
             run(w,"UPDATE claims SET result='blocked' WHERE k=? AND action=?",k,action);
             return false;
@@ -369,16 +451,48 @@ function executor(dir,plans,resourceOK) {
         tickets.delete(token);
         let result = 'blocked';
         const failures = one(w,"SELECT COUNT(*) AS n FROM claims WHERE k=? AND target=? AND result='failure'",k,permit.target).n;
-        if (intact(w,k) && failures<2 && safe && !pending(dir,k) && t.rev === rev && permitted(t,plans.get(k),permit) &&
+        const staleRead=op==='read' && value==='brief' && repeated(w,k,permit.target,permit.page);
+        if (!staleRead && intact(w,k) && failures<2 && safe && !pending(dir,k) && t.rev === rev && permitted(t,plans.get(k),permit) &&
             !one(w,"SELECT 1 FROM claims WHERE k=? AND result='unknown'",k)) {
           if (!dispatched.has(k)) dispatched.set(k,[]);
           dispatched.get(k).push(action);
           // Synthetic read of one fixed object, atomic SQL publication or lost remote ACK.
-          if (op === 'write') run(w,'INSERT INTO effects VALUES(?,?,?)',k,action,value);
+          if (op === 'write') {
+            run(w,'INSERT INTO effects VALUES(?,?,?)',k,action,value);
+            run(w,'UPDATE brief SET body=?,version=version+1 WHERE k=? AND page=0',value,k);
+          }
+          if (op==='read' && value==='brief') {
+            const doc=one(w,'SELECT * FROM brief WHERE k=? AND page=?',k,permit.page);
+            run(w,'INSERT INTO observations VALUES(?,?,?,?,?,?,?)',k,action,permit.target,
+              permit.page,doc.version,doc.body,Date.now());
+          }
           result = op === 'external' ? 'unknown' : op === 'read' && value !== 'brief' ? 'failure' : 'success';
         }
         run(w,'UPDATE claims SET result=? WHERE k=? AND action=?',result,k,action);
         return result;
+      });
+    },
+    // Bounded whole-task contract, separate from single publication verification.
+    verifyTask(ref, {actions,before,after,version}) {
+      const k=scope(ref);
+      return business(dir,(w,d)=>{
+        const task=getTask(d,k);
+        if (!task || !intact(w,k) || pending(dir,k) || task.state!=='running' ||
+            !live(dir,k,leases.get(k)) || !Number.isSafeInteger(version)) return 'unverified';
+        const rows=all(w,'SELECT * FROM claims WHERE k=? ORDER BY rowid',k);
+        if (rows.length!==3 || key(rows.map(x=>x.action))!==key(actions) ||
+            rows.some((x,i)=>x.op!==['read','write','read'][i] || x.target!==ref.task ||
+              x.result!=='success' || x.revision!==task.rev)) return 'unverified';
+        const reads=all(w,'SELECT * FROM observations WHERE k=? ORDER BY rowid',k);
+        const doc=one(w,'SELECT * FROM brief WHERE k=? AND page=0',k);
+        const effects=all(w,'SELECT * FROM effects WHERE k=?',k);
+        if (reads.length!==2 || reads.some((r,i)=>r.page!==0 || r.target!==ref.task ||
+            r.action!==actions[i*2] || r.version!==version+i || r.body!==[before,after][i]) ||
+            effects.length!==1 || effects[0].action!==actions[1] || effects[0].value!==after ||
+            doc?.version!==version+1 || doc.body!==after || before===after) return 'unverified';
+        run(w,'UPDATE claims SET checked=1 WHERE k=?',k);
+        run(d,"UPDATE tasks SET state='finished',rev=rev+1 WHERE k=?",k);
+        return 'VERIFIED';
       });
     },
     // Independent fixture verifier. No completion flag from an agent.
@@ -388,7 +502,7 @@ function executor(dir,plans,resourceOK) {
         const rows = all(w,'SELECT * FROM claims WHERE k=?',k);
         const effect = one(w,'SELECT value FROM effects WHERE k=? AND action=?',k,expected.action);
         const task = getTask(d,k);
-        if (!intact(w,k) || pending(dir,k) || task?.state !== 'running' || rows.length !== 1 ||
+        if (!live(dir,k,leases.get(k)) || !intact(w,k) || pending(dir,k) || task?.state !== 'running' || rows.length !== 1 ||
             rows[0].revision!==task.rev ||
             rows[0].result !== 'success' || !['write','publish'].includes(rows[0].op) ||
             (rows[0].op==='publish' && !readback(artifact(dir,ref,expected.action),expected.value)) ||
@@ -487,7 +601,7 @@ export function inspect(dir,ref) {
       if (count('unknown') || closed?.proof==='unknown') state = 'unknown';
       else if (state === 'sealed' && closed)
         state = effects.length ? 'stopped-with-effects' : 'stopped-no-effect';
-      return {state,awaitingIntake:pending(dir,k),sealed:task.state==='sealed',model:task.model,events,actions,effects,
+      return {state,writeHold:Boolean(task.hold),observations:all(w,'SELECT * FROM observations WHERE k=? ORDER BY rowid',k),awaitingIntake:pending(dir,k),sealed:task.state==='sealed',model:task.model,events,actions,effects,
         dispatched:count('success')+count('failure')+count('unknown')-uncertainDispatch,
         uncertainDispatch,
         success:count('success'),failure:count('failure'),unknown:count('unknown')};

@@ -26,6 +26,7 @@ function fixture(t, overrides={}) {
     budget:6,allowed:['write','read','external'],...overrides,approval:ref===A?overrides.approval:undefined}));
   let safe=true;
   const host = provision(dir,plans,()=>safe);
+  t.after(host.close);
   const tickets = new Map([[wx,wx],[desk,desk]]);
   const connect = () => receiver(dir,t=>tickets.get(t));
   const send = connect();
