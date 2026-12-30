@@ -662,3 +662,14 @@ Derived from the public summary at 51221d9, without private traces. Compressor g
 建议只读复核四次基线、88 个加载样本和退出后轨迹。核对公式、单位、时间戳、相邻采样间隔与首次越界前后值。找第四批已返回短答和第六批压力升级的历史窗口，先核对运行器、权重、口径及采样覆盖，再按原规则离线回放。缺字段列未知。先前短答的传输成功与答案正确性分开。无足够可比数据则保留未校准。另行追踪控制入口漏收及过早确认终态。一次性授权已用尽，不重跑、不改保护、不结束进程、不切换生产。
 
 Read-only proposal: verify four baselines, 88 loading samples and recovery timestamps, formulas, units, intervals and first crossing. Check comparable coverage, runner and weights before replaying the same rule on historical Round 4 answers and the Round 6 pressure event. Mark missing data unknown. Separate transport completion from answer quality. Leave calibration open if evidence is insufficient. Track missed controls and premature terminal receipts separately. Single-run authorization exhausted. No retry, guard change, process termination or rollout.
+
+## 2026-12-30 第七批本机原始轨迹复核｜Round 7 local trace review
+
+**复核完成，512 MiB 未校准，维持原保护。** 基于 6969a6c，核验三批历史清单，原始轨迹及失败注入仅在本机留存。本轮无模型加载、进程干预、真实消息或生产变更。
+
+- 第四、六、七批指向相同 MiMo V2.6 Distill Qwen 9B Q4_K_M 文本权重。第四批 0.40.23、mmap、投影已加载，16K 单槽实测 KV 512 MiB。正式 A/B 短答 HTTP 12/12，内容 11/12，完整代理另有错误且未最终交付。第六批 0.40.24、非 mmap、带投影参数，4K 加载期压力由 1 升至 2，退出路径出现调度器异常。第七批同第六批 runner 构建，直接 mmap、无投影、4K、缩小批量。后两批均未证实完成 KV 分配。第四批 642 点、第六批第二现场 117 点缺压缩器占用和换出累计值。可见压力与已用交换量可分项回放，无法判定旧成功请求是否会被 512 MiB 提前中止。
+- 第七批四次基线及启动前复核的压缩器占用均为 1,284.734375 MiB。以首点为准，物理占用页每页 16 KiB，增量严格大于 32,768 页触发。88 个加载点间隔 147.84–213.91 ms。第 87、88 点分别增加 499.25、636.33 MiB，相隔 151.32 ms，末段约 906 MiB/s。第 88 点首次观测越界，压力 1、交换用量和换入换出计数不变。无生成请求。退出后 9 点独立观察，首点 2,222.89 MiB，约 101 秒后 1,850.77 MiB。不外推继续加载。
+- 启动前至触发，即时可用估算从 1,470 降至 65 MiB，文件支持页增加 2,714 MiB，含文件页估算反升 1,309 MiB。另一次无实验加载的办公窗口压缩增长 556.44 MiB，该窗不满足准入。不能归因于单进程，也不能判定误报。离线候选保留全部准入与硬停条件。即时余量 ≤512 或压缩增量 ≥256 MiB 预警，≤256 或 ≥384 MiB 限制新增负载。本次回放分别提前 2.94、2.79 秒，均为待校准假设。
+- 隔离复现写锁漏收、认领后抢先停止仍执行、提前确认取消、账本与见证共同回退后重复动作。单任务 SQLite 候选 16 组、78 次状态断言，含反例。仅在模拟动作与检查同一事务中验证阻断。收件忙且未重送、全部存储共同回退仍可失效。须独立持久收件、执行端幂等和未决动作对账，未接入真实渠道。
+
+Historical memory coverage cannot establish false positives on successful Round 4 answers. Round 6 pressure rose during loading. Round 7 first exceeded the physical compressor guard at sample 88 as immediate headroom fell despite rising file-backed estimates. Nine recovery samples were excluded from replay. Earlier warnings are uncalibrated offline proposals. Synthetic control tests retain two counterexamples involving lost stop delivery and joint rollback. No model run, live action, process intervention, guard change or rollout.
