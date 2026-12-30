@@ -673,3 +673,13 @@ Read-only proposal: verify four baselines, 88 loading samples and recovery times
 - 隔离复现写锁漏收、认领后抢先停止仍执行、提前确认取消、账本与见证共同回退后重复动作。单任务 SQLite 候选 16 组、78 次状态断言，含反例。仅在模拟动作与检查同一事务中验证阻断。收件忙且未重送、全部存储共同回退仍可失效。须独立持久收件、执行端幂等和未决动作对账，未接入真实渠道。
 
 Historical memory coverage cannot establish false positives on successful Round 4 answers. Round 6 pressure rose during loading. Round 7 first exceeded the physical compressor guard at sample 88 as immediate headroom fell despite rising file-backed estimates. Nine recovery samples were excluded from replay. Earlier warnings are uncalibrated offline proposals. Synthetic control tests retain two counterexamples involving lost stop delivery and joint rollback. No model run, live action, process intervention, guard change or rollout.
+
+## 2026-12-30 专项复核后的验收建议｜Follow-up acceptance proposal
+
+基于 a61100b 及所有者提供的复核报告，未访问私有逐点轨迹。按 16 KiB 页复算，第 87、88 点较首基线增加 31,952、40,725 页，严格大于 32,768 页才触发。末段增速约 905.88 MiB/s。即时估算下降 1,405.00 MiB，文件支持页增长 2,714.08 MiB，两者合计回升 1,309.08 MiB。该合计无法独立证明模型仍有加载余量。
+
+From a61100b and the supplied report, without private raw traces: samples 87 and 88 grew by 31,952 and 40,725 physical 16 KiB pages. The strict boundary is above 32,768. Last interval growth was about 905.88 MiB/s. Immediate estimate fell 1,405.00 MiB while file-backed pages rose 2,714.08 MiB. The sum rose 1,309.08 MiB and cannot establish loading headroom alone.
+
+下一步建议，未执行。优先验证停止请求在收件忙、确认丢失、重复投递和执行结果迟到时的持久化、去重及对账。区分停止新派发、在途结清和既有效果。全部本地状态可能共同回滚时，若无独立记录或执行端幂等保证，不自动重放。仅观察正常办公期符合准入条件的无模型窗口，匹配监测方式和时长，按窗口记录各级首次命中、持续时间及恢复。仅估计背景触发，不能据此推断模型误停率。保留原保护，真实模型授权仍为零。
+
+Proposed, not executed. Prioritize durable stop intake, deduplication and reconciliation under contention, lost acknowledgments, duplicate delivery and delayed outcomes. Distinguish blocking new dispatches, settling in-flight actions and existing effects. Avoid automatic replay after possible joint rollback without an independent record or executor idempotency. In eligible model-free office windows match monitoring and duration, measuring first crossings, persistence and recovery per window. Background crossings cannot establish model false-stop rates. Keep guards unchanged. No live model authorization.
