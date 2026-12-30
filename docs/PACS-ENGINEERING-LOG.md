@@ -652,3 +652,13 @@ The owner closed a secondary browser and a sync client. Preserve the active brow
 为保护办公，本次另设压缩器占用较基线增加超过 512 MiB 即中止。加载 14.32 秒后，从 1,284.73 升至 1,921.06 MiB，触发时即时可用估算仅 65.28 MiB。88 个加载期样本中压力始终为 1，交换使用 419.75 MiB，换入换出均无增量。仅向直接创建的子进程发送一次 SIGINT，0.50 秒后回收，返回值 −2。退出后首样压缩占用 2,222.89 MiB，约 48 秒后为 1,968.34 MiB。实验进程与监听消失，原生产进程、监听和 OpenClaw 配置指纹一致。一次加载，零生成请求，零回答，无实测输入、输出或余量。未再次加载。映射文件可能计入可回收页，后续应结合即时余量及压缩增速判断，不能仅凭调度器预算放行。
 
 An additional office protection limit stopped loading after 14.32 seconds when compressor growth exceeded 512 MiB (1,284.73 to 1,921.06 MiB). Immediate headroom was about 65 MiB. All 88 loading samples showed normal OS pressure with unchanged swap usage and counters. One SIGINT to the verified child, reaped in 0.50 seconds (−2). Compression reached 2,222.89 MiB at first post-exit sampling and was 1,968.34 MiB about 48 seconds later. No trial listener or process remained. Production identity, listener and OpenClaw config digest matched. One load, zero generation requests or answers, no measured token counts or retry. Check immediate headroom and compression rate alongside reclaimable file pages.
+
+## 2026-12-30 第七批资源保护复核｜Round 7 guard review
+
+基于 51221d9 的公开汇总复算，未读本机原始轨迹。触发样本压缩器较基线增加 636.33 MiB，超过附加界限 124.33 MiB。退出后首样较基线增加 938.16 MiB，较触发样本又高 301.83 MiB。约 48 秒时仍高于基线 683.61 MiB。均为系统读数，不能归为模型独占或泄漏。512 MiB 是本轮办公保护选择，尚未校准。停止后的样本不能代表继续加载的结果。
+
+Derived from the public summary at 51221d9, without private traces. Compressor growth was 636.33 MiB at intervention, 124.33 above the additional limit. The first post-exit sample was 938.16 above baseline, another 301.83 above intervention. About 48 seconds later growth was still 683.61 MiB. System readings do not establish model ownership or a leak. The 512 MiB office guard remains uncalibrated. Post-intervention readings cannot predict uninterrupted loading.
+
+建议只读复核四次基线、88 个加载样本和退出后轨迹。核对公式、单位、时间戳、相邻采样间隔与首次越界前后值。找第四批已返回短答和第六批压力升级的历史窗口，先核对运行器、权重、口径及采样覆盖，再按原规则离线回放。缺字段列未知。先前短答的传输成功与答案正确性分开。无足够可比数据则保留未校准。另行追踪控制入口漏收及过早确认终态。一次性授权已用尽，不重跑、不改保护、不结束进程、不切换生产。
+
+Read-only proposal: verify four baselines, 88 loading samples and recovery timestamps, formulas, units, intervals and first crossing. Check comparable coverage, runner and weights before replaying the same rule on historical Round 4 answers and the Round 6 pressure event. Mark missing data unknown. Separate transport completion from answer quality. Leave calibration open if evidence is insufficient. Track missed controls and premature terminal receipts separately. Single-run authorization exhausted. No retry, guard change, process termination or rollout.
