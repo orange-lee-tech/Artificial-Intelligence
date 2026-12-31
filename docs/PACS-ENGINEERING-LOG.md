@@ -719,3 +719,13 @@ Reproduced all six on the pinned archive. Added live descriptor revocation, revi
 仅缓存指定 2B Q4_K_M，流式摘要一致。离线类型回读和六项无权重回收演练通过。两组固定基线十次可用 5788.91–5952.97 MiB、即时 280.53–449.22 MiB，均未准入。真实加载 0 次，未发请求，未重试。15B 只核对公开资料及小型元数据。原服务与保护不变，无生产切换。
 
 Only the verified 2B file was cached. Typed fixtures and six weightless lifecycle drills passed. Ten samples missed both admission limits across two windows. Zero loads, requests or retries. Public 15B research only. No service, guard or deployment changes.
+
+## 2026-12-31｜第十批 B+ · Round 10 B+
+
+[工程报告与复验 / Report and reproduction](PACS-ROUND10.md) · 基线 a1de659。**DSH PARTIAL，整体 FAIL**。附录 11 条旧记录全部匹配。加入分类前封闭、可信绑定、窄许可恢复、提交复核与矛盾留证。同一隔离 DSH 原生循环与两个真实受限工具在双向模拟入口完成读写、更正、停止和恢复。各保留两版，无第三版。另测未知结果、守护异常退出和监听消失。Node 260/260、Python 19/19，120 次本地停止无漏收。生产入口与全局权限仍未验。
+
+All eleven historical observations reproduced. Added early fencing, scoped recovery, commit checks and durable conflict review. One isolated native host ran two tools with both synthetic route orders. Exactly two versions survived each task. Lost acknowledgements and supervisor faults tested. Node 260/260 and Python 19/19. No misses in 120 local stops. Production channels and global enforcement remain open.
+
+30 分钟 45 窗，原策略及离线预算均未通过。两段约 95 秒高频共 1031 点。指定缓存校验一致，正式两组均因余量不足拒绝。加载 0 次，无推理，无运行硬停，无自动重试，窗口关闭。生产应用、通信与保护不变。未实施专用账户或常驻服务。
+
+No admissions in 45 windows under either policy. Two high-rate controls recorded 1,031 points. Cache identity verified. Both formal windows lacked headroom. Zero loads, inference requests, runtime stops or retries. Batch closed. No changes to production, accounts, services or protections.

@@ -1,4 +1,6 @@
-"""Explicit local reproduction only. Private macOS CLI host with no native tools or providers."""
+"""Explicit local reproduction only. Private macOS CLI host with no providers. Round 10 opts into two fixture tools."""
+import time
+import os
 import json
 from pathlib import Path
 import plistlib
@@ -37,7 +39,7 @@ def require(ok):
         raise RuntimeError('Isolation or host proof missing')
 
 
-def run(root):
+def run(root, lab=None, stop=None, idle=False):
     require(sys.platform=='darwin' and
             plistlib.loads((APP/'Info.plist').read_bytes())['CFBundleShortVersionString']=='0.2.2-rc.5')
     home=root/'private'
@@ -48,21 +50,38 @@ def run(root):
              PATH='/usr/bin:/bin:/usr/sbin:/sbin',LANG='en_US.UTF-8',USER='fixture',LOGNAME='fixture',
              XDG_CONFIG_HOME=str(home/'config'),XDG_CACHE_HOME=str(home/'cache'),
              CFFIXED_USER_HOME=str(home),ELECTRON_RUN_AS_NODE='1',DSH_TELEMETRY='0',PACS_ISOLATED_LAB='9')
+    if lab:
+        env.update(PACS_ISOLATED_LAB='10',PACS_IDLE=str(int(idle)))
     cli=[str(APP/'Resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js'),
          '--profile','pacs-lab']
     command=['/usr/bin/sandbox-exec','-D','ROOT='+str(root),'-D','HOME='+str(home),'-p',POLICY,
              str(APP/'MacOS/DeepSeek Harness'),'--expose-internals']
 
     def trial(args):
+        require(not stop or not stop.exists())
         with subprocess.Popen(command+args,cwd=home/'work',env=env,stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,text=True) as child:
-            try:
-                out=child.communicate(timeout=15)[0]
-            except subprocess.TimeoutExpired:
-                # Direct, unreaped test child only.
-                child.terminate()
-                child.communicate(timeout=8)
-                raise
+            def identity():
+                return subprocess.run(['ps','-p',str(child.pid),'-o','ppid=,lstart='],
+                                      capture_output=True,text=True).stdout.strip()
+            key=identity()
+            deadline=time.monotonic()+(45 if idle else 15)
+            while True:
+                try:
+                    out=child.communicate(timeout=.25)[0]
+                    break
+                except subprocess.TimeoutExpired:
+                    if time.monotonic()<deadline and not (stop and stop.exists()):
+                        continue
+                    sockets=subprocess.run(['lsof','-a','-nP','-p',str(child.pid),'-iTCP','-sTCP:LISTEN'],
+                                           capture_output=True)
+                    if (child.poll() is None and key and key.split()[0]==str(os.getpid()) and
+                            key==identity() and sockets.returncode==1 and not sockets.stderr):
+                        child.terminate()
+                    out=child.communicate(timeout=8)[0]
+                    raise RuntimeError('cancelled or timed out '+out[-1200:])
+            if lab:
+                print(out,flush=True)
             require(child.returncode==0 and 'did not activate' not in out)
             return child.pid,out
 
@@ -77,14 +96,16 @@ def run(root):
     rows[-1]['config']=dict(agents=[])
     rows.append(dict(id='lab',name='./lab.mjs'))
     (profile/'cordis.patch.yml').write_text(json.dumps([dict(insert=rows)]))
-    for name in ['pacs-round9-host.mjs','pacs-round8.mjs','pacs-round5.mjs']:
-        shutil.copyfile(Path(__file__).with_name(name),profile/('lab.mjs' if name== 'pacs-round9-host.mjs' else name))
+    for name in (lab or ['pacs-round9-host.mjs','pacs-round8.mjs','pacs-round5.mjs']):
+        shutil.copyfile(Path(__file__).with_name(name),profile/('lab.mjs' if name.endswith('-host.mjs') else name))
     dump=trial(cli+['--dump-config'])[1]
     require(re.findall(r'^- id: (.+)$',dump,re.M)==names+['lab'])
     require(re.findall(r"^  name: '([^']+)'$",dump,re.M)==[row['name'] for row in rows[:-1]])
     require((profile/'lab.mjs').as_uri() in dump)
     pid,out=trial(cli)
     results=[json.loads(line) for line in out.splitlines() if line.startswith('{"host":')]
+    if lab:
+        return pid,results,out
     require([r['host'] for r in results]==[pid,pid] and 'PASS native shared host' in out)
     require([r['state'] for r in results]==['stopped-no-effect','stopped-with-effects'])
     print(out)

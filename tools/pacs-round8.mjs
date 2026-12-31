@@ -58,7 +58,7 @@ function live(dir,k,fd) {
 function intent(text) {
   const cmd = text.trim();
   if (['/stop','停止','终止'].includes(cmd)) return 'stop';
-  if (['/pause','暂停'].includes(cmd)) return 'pause';
+  if (['/pause','暂停','先停一下'].includes(cmd)) return 'pause';
   if (cmd === '/status') return 'inspect';
   if (/^\/(approve|reject|revoke) [a-z0-9_-]+$/i.test(cmd)) return 'answer';
   if (/^\/|\b(stop|cancel|pause|abort)\b|停下来|批准|同意|拒绝/iu.test(cmd)) return 'clarify';
@@ -106,6 +106,12 @@ function apply(dir, db, k, text, receivedAt) {
     revoke(dir,k);
     run(db,'UPDATE tasks SET hold=1,answer=NULL,rev=rev+1 WHERE k=?',k);
     return action==='clarify' ? 'clarify' : 'review-required';
+  }
+  // Only fixture work and pending clarification have known non-control semantics.
+  if (!['work','supplement'].includes(text) && !(task.question && /^第[1-9]\d*页$/u.test(text))) {
+    revoke(dir,k);
+    run(db,'UPDATE tasks SET hold=1,answer=NULL,rev=rev+1 WHERE k=?',k);
+    return /^第[1-9]\d*页改成第[1-9]\d*页$/u.test(text) ? 'note' : 'review-required';
   }
   run(db,'UPDATE tasks SET rev=rev+1 WHERE k=?',k);
   return 'note';
@@ -571,7 +577,12 @@ export function settle(dir,ref,inventory) {
     const actual = all(w,"SELECT action,result FROM claims WHERE k=? AND result IN ('success','failure') ORDER BY rowid",k)
       .map(row=>[row.action,row.result]);
     if (inventory?.scope !== k || inventory.terminal !== true || inventory.inboxEmpty !== true ||
-        key(inventory.targets)!==t.targets) return 'stopping';
+        key(inventory.targets)!==t.targets) {
+      if (!one(w,'SELECT 1 FROM settled WHERE k=?',k)) return 'stopping';
+      run(w,"UPDATE settled SET proof='unknown' WHERE k=?",k);
+      return 'unknown';
+    }
+    if (one(w,"SELECT 1 FROM settled WHERE k=? AND proof='unknown'",k)) return 'unknown';
     // The independent executor journal, not a copy of our two local databases.
     if (key(inventory.dispatched)!==key(actual)) {
       run(w,"INSERT OR REPLACE INTO settled VALUES(?,'unknown')",k);

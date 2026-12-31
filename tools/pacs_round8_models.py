@@ -21,7 +21,13 @@ def capability_gaps(model, profile):
     require(profile in PROFILES, 'unknown profile')
     gaps = []
     efforts = model.get('efforts')
-    if not isinstance(efforts,dict) or not efforts.get(model.get('thinking')):
+    selected = model.get('thinking')
+    levels = {'off','minimal','low','medium','high','xhigh','max'}
+    valid = (efforts is False and selected=='off') or (
+        isinstance(efforts,dict) and selected in efforts and set(efforts)<=levels and
+        bool(set(efforts)-{'off'}) and all((k=='off' and v is None) or
+        (isinstance(v,str) and v.strip()) for k,v in efforts.items()))
+    if not valid:
         gaps.append('unverified:efforts')
     profiles = model.get('profiles')
     inputs = profiles.get(profile) if isinstance(profiles,dict) else None
@@ -77,7 +83,7 @@ def profile_drift(profile, entries):
     model = p['models'][0]
     fields = dict(id=m['id'], contextWindow=m['context'], maxTokens=m['output'],
                   input=m['profiles'][profile], reasoningEfforts=m['efforts'],
-                  compat=dict(supportsReasoningEffort=True, supportsUsageInStreaming=True,
+                  compat=dict(supportsReasoningEffort=m['efforts'] is not False, supportsUsageInStreaming=True,
                               maxTokensField='max_tokens'))
     expected.update({k:(model.get(k),v) for k,v in fields.items()})
     return [k for k,(got,want) in expected.items() if got != want]

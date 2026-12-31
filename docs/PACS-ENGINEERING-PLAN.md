@@ -1,7 +1,13 @@
 # PACS 持续施工计划｜Active Engineering Plan
 
-版本 / Version: 1.2 · 2026-12-31
+版本 / Version: 1.3 · 2026-12-31
 基线 / Baseline: [R15 review addendum](https://github.com/orange-lee-tech/Artificial-Intelligence/commit/239f831cc4711fa977716d861a00d36e63c325e8). 状态以 [CURRENT-STATE](../CURRENT-STATE.md) 为准。 / Runtime status comes from CURRENT-STATE.
+
+## 第十批后执行顺序｜After Round 10
+
+[第十批 B+](PACS-ROUND10.md)优先于下方历史顺序。维持 DSH 唯一执行宿主和 PACS 独立控制。先验证自动子任务与所有副作用路径的共同门禁、直接监督者消失后的真实回收、单消费者在附件与合批之前封闭许可。仅在另行批准后测专用低权限环境。原有实机保护不变，第十批已关闭。真实微信、锁屏常驻、模型加载、独立告警及多日试运行需另行决定。
+
+[Round 10 B+](PACS-ROUND10.md) supersedes earlier sequences. Keep DSH as the sole agent host and controls independent. Prioritize automatic descendants, enforcement across effects, loss of supervision and control before batching. Dedicated login measurements require approval. Keep existing safeguards. The closed batch grants no further loads. Live transport, persistence, alerts and endurance need separate decisions.
 
 ## 第九批后执行顺序｜After Round 9
 

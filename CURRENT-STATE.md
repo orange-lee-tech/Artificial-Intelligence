@@ -8,6 +8,10 @@
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
 
+[第十批 B+ / Round 10](docs/PACS-ROUND10.md) · Mac mini 目标为微信调度的个人 AI 主机，保留本机接管。PACS 无模型控制与同一隔离 DSH 原生工具双向任务通过，实际保存 v1、v2，停止后无 v3。模型、微信和 Desktop 入口用替身。全局工具门禁、真实通信和长期运行未验。30 分钟原判据与离线情景均为 0/45。2B 两组正式准入均拒绝，加载 0 次，窗口已关闭。保护与生产保持原状。
+
+The target is a personal AI host with WeChat dispatch and local takeover. Model-free controls and two native tools passed in isolation with synthetic entries and model. Only v1 and v2 survived. Global tool coverage, live channels and endurance remain open. Neither policy admitted a window out of 45. Both formal 2B windows denied. Zero loads, batch closed, no production or guard changes.
+
 [第九批 B+ / Round 9](docs/PACS-ROUND9.md) · R1–R6 已复现并通过隔离回归。安装版 DSH 原生同一宿主完成双向合成任务和取消结算。真实入口与全工具门禁仍未验。2B 指定文件已校验，两组准入均失败，真实加载 0 次，实验已关闭。15B 仅研究。生产与保护不变。
 
 R1–R6 reproduced and covered in isolation. Native DSH shared-host test passed with synthetic routes and model. Live transport and full effect coverage unverified. Pinned 2B cached, both admission windows denied, zero load attempts. Batch closed. 15B research only. No production or guard changes.

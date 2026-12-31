@@ -137,8 +137,9 @@ try {
   const exec=provision(dir,[{...ref,routes,budget:2,allowed:['write'],children:[],model:'fixture'}],()=>true);
   const receive=receiver(dir,t=>routes[t]);
   const post=(t,text)=>receive(t,'','cursor',[{...routes[t],target:ref,message:'1',text}]);
-  post(0,'prepare');
+  post(0,'work');
   const permit=exec.reserve(ref,{target:'t',action:'x',op:'write',value:'v'});
+  assert.ok(permit);
   post(1,'/stop');
   const live={ref,exclusive:true,agent};
   assert.equal(requestCancel(dir,ref,boundHost(()=>live,attached=>{
