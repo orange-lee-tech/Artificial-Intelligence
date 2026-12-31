@@ -1,7 +1,13 @@
 # PACS 持续施工计划｜Active Engineering Plan
 
-版本 / Version: 1.3 · 2026-12-31
+版本 / Version: 1.4 · 2026-12-31
 基线 / Baseline: [R15 review addendum](https://github.com/orange-lee-tech/Artificial-Intelligence/commit/239f831cc4711fa977716d861a00d36e63c325e8). 状态以 [CURRENT-STATE](../CURRENT-STATE.md) 为准。 / Runtime status comes from CURRENT-STATE.
+
+## 第十一批后 | After Round 11
+
+以[当前状态](../CURRENT-STATE.md)为唯一入口。[第十一批](PACS-ROUND11.md)完成隔离自然对话、通知对账和一次性采样器。先做同账户成对观测，保留现有生产单消费者。仅在核实更多授权后考虑真实试验。以下各批顺序与包内指令用于追溯，不能作为重新开窗、发布或生产操作的依据。
+
+Use [current state](../CURRENT-STATE.md) as the single entry. [Round 11](PACS-ROUND11.md) covers the isolated dialogue, delivery reconciliation and one-shot sampler. Next obtain a paired observation on the existing account. Preserve the single consumer. Historical steps do not authorize new trials, publication or production changes.
 
 ## 第十批后执行顺序｜After Round 10
 

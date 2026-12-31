@@ -1,12 +1,28 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2026-12-31 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2027-01-01 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
 本文件是当前工程状态与优先事项的统一入口，不是全局模型提示词。新会话先读本页、核对远端 main，再按需读取证据。旧 HOLD、模型选型和施工门槛仅是历史记录。R15 已复核本机服务、配置与离线候选。其他历史验收仍按原轮次标注。
 
 Start here and check main, then load only relevant evidence. This is not a global prompt. Old holds, model choices and installation gates are historical. R15 checked local services, configuration and offline candidates. Other historical tests retain their original scope.
+
+## 本轮事实与唯一入口 | Active entry
+
+**工程版本管理授权（2027-01-01）** 所有者持续授权 Codex 在本仓库内按[协作约定](docs/REPOSITORY-WORKING-AGREEMENT.md)提交并推送 PACS 工程成果。每次须先审查代码、测试、脱敏、核对远端基线并通过工作区守卫，再按预期父提交更新 main，随后逐文件回读远端，核验正式与备用副本一致。禁止强推、覆盖他人修改、删除历史或上传私有数据、模型权重、凭据及原始敏感轨迹。授权仅限工程版本管理，不含生产部署和系统权限变更。
+
+**Version control authority (2027-01-01)** The owner grants Codex continuing permission to commit and push PACS work in this repository under the [working agreement](docs/REPOSITORY-WORKING-AGREEMENT.md). Review code, run tests, redact private material, check remote main and pass the workspace guard first. Pin the expected parent, reread each changed file remotely and verify both local copies. Never force-push, overwrite others’ work, delete history or upload private data, weights, credentials or raw sensitive traces. Production deployment and system permission changes are excluded.
+
+[第十一批工程记录 / Round 11](docs/PACS-ROUND11.md) · 仅隔离验证。沿用[原控制器](tools/pacs-round10.mjs)和一套 DSH 原生循环。[唯一推荐的隔离演示入口](tools/pacs_round10_host.py)运行纯文本收件、版本更正、禁发、临时计算、两次恢复和终止。两版真实临时草稿已回读，未写 v3。重复和过时证明不再使已领取通知重新排队。真实微信、真实模型语义、任意插件和无人值守仍未通过。
+
+Use the [isolated launcher](tools/pacs_round10_host.py) with the [existing controller](tools/pacs-round10.mjs) and one DSH host. Plain-text controls, two verified versions, arithmetic, resumption and termination were exercised. No v3. Duplicate or older proof cannot requeue a claimed notice. Live channels, model semantics, arbitrary plugins and unattended service are unverified.
+
+[独立采样器](tools/pacs_round11_sample.py)仅完成短演练和虚拟时间验证。两段真实同账户对照均未测。不得根据旧样本或进程足迹推算退出收益。原生产微信仍由 OpenClaw 单独消费，QQ 按既有安排暂停。本批未查询线上收件、投递或登录状态。第九、十批模型窗口均关闭。
+
+The [standalone sampler](tools/pacs_round11_sample.py) passed short and virtual-clock drills only. Both real arms remain unmeasured. Do not infer the benefit of exiting from historical observations. Keep OpenClaw as the sole production consumer and QQ paused. No live messaging, delivery or login status checks. Both earlier model windows remain closed.
+
+## 历史摘要，按各批当时现场理解 | Historical results only
 
 [第十批 B+ / Round 10](docs/PACS-ROUND10.md) · Mac mini 目标为微信调度的个人 AI 主机，保留本机接管。PACS 无模型控制与同一隔离 DSH 原生工具双向任务通过，实际保存 v1、v2，停止后无 v3。模型、微信和 Desktop 入口用替身。全局工具门禁、真实通信和长期运行未验。30 分钟原判据与离线情景均为 0/45。2B 两组正式准入均拒绝，加载 0 次，窗口已关闭。保护与生产保持原状。
 
@@ -75,7 +91,8 @@ Both interruptions were followed by a successful short probe. Flush warnings per
 
 The [ten owner-approved items](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) remain in scope. Post-R15 owner direction on modularity, prior design, adaptation, on-demand activation and coordinated concurrency is consolidated in the [Constitution v0.2.0](docs/01-CONSTITUTION.md), [architecture](docs/04-ARCHITECTURE.md) and [active engineering plan](docs/PACS-ENGINEERING-PLAN.md). The plan is the work-package and Codex entry point; it changes no runtime status or original acceptance gates.
 
-- **第九批后 P0 / After Round 9** 核对真实控制器绑定、跨代 inbox、子任务与工具旁路。保留独立本机停止。实机 M1 待新合规窗口，微信迁移及 15B 另批。 / Check controller binding, retained items, children and tool bypasses. Preserve local stop. M1 awaits a new admissible window. Separate approval for WeChat migration and 15B.
+- **第十一批后 / After Round 11** 先取得同机同账户可比样本，另核对实际单消费者在合批与附件前收件、真实绑定、插件旁路及独立监督。样本不能自动触发加载。 / Obtain comparable same-account samples. Separately verify pre-batch intake, live bindings, plugin bypasses and independent supervision. Samples never initiate a load.
+- **历史代码 / Historical code** 第五、六、八批的控制入口与第九批宿主仅用于复现或回归，不串联授权。第十批预算与租约仅供离线比较和无权重演练。旧启动、安装、切换及模型窗口脚本均不作为本轮入口。 / Prior controllers and the Round 9 host remain regression fixtures. Budget and lease tools are offline only. Historical startup, installation, cutover and load scripts are inactive.
 - P0：中止后可用性、关闭警告；独立事实、交接、工具调整、停止与公共契约复验。 / Post-abort availability and flush warnings; independent evidence, handoff, tool adaptation, stopping and contract tests.
 - P1：Desktop GitHub MCP、原生自适应认知与任务恢复、真实工作流、完整一致性复验。独立准备可并行，不等待全部 P0 结案；涉及共享运行状态时协调。 / Desktop GitHub MCP, native adaptive effort and recovery, real workflows and full conformance. Independent preparation may overlap P0; coordinate shared runtime changes.
 - P2：生产恢复维护和微信高级能力，实际重启、切换、外发按原审批。 / Production recovery and advanced WeChat features; restarts, cutover and outbound actions retain separate approvals.

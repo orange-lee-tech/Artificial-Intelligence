@@ -729,3 +729,27 @@ All eleven historical observations reproduced. Added early fencing, scoped recov
 30 分钟 45 窗，原策略及离线预算均未通过。两段约 95 秒高频共 1031 点。指定缓存校验一致，正式两组均因余量不足拒绝。加载 0 次，无推理，无运行硬停，无自动重试，窗口关闭。生产应用、通信与保护不变。未实施专用账户或常驻服务。
 
 No admissions in 45 windows under either policy. Two high-rate controls recorded 1,031 points. Cache identity verified. Both formal windows lacked headroom. Zero loads, inference requests, runtime stops or retries. Batch closed. No changes to production, accounts, services or protections.
+
+## 2026-12-31｜第十一批 · Round 11
+
+[工程记录与复验 / Evidence and reproduction](PACS-ROUND11.md) · 基线 b9c5ec2，正式与备用副本、GitHub main 一致，开工守卫通过。**DSH PARTIAL，整体 FAIL。** 合成收件经单一原生宿主完成 10 轮普通文本交互。只生成并回读 v1 和 v2。暂停、恢复、禁发、更正、临时计算、原生子任务与后台结算均有现场证据。控制和替身验证不代表模型、真实微信或整机旁路验收。
+
+The original copies and main matched at entry. Ten synthetic plain-text turns on one native host produced two verified versions. Controls, arithmetic, resumption and native settlement are scoped results. No live messaging, model or whole-system acceptance.
+
+固定基线复现重复领取、错误建单、查询撤权及消息键冲突后仍可写。任务保存与投递分离，旧确认不跨内容版本。丢回执和进程退出均未盲重发。固定 30 句初测 21，修订后 30。另修正短否定与改口。Node 292/292，Python 31/31，失败及跳过 0。历史源码探针仍复现未接通路径的问题。
+
+Reproduced duplicate claims, wrong topic binding, query fencing and writes after key collisions. Separate notification versions and attempts now preserve older acknowledgements. No blind retries after simulated loss. The frozen set improved from 21 to 30 of 30. Node 292 and Python 31 passed with zero skips. Historical bypasses still reproduce.
+
+短演练 17 点在启动者退出后持续采集，重复启动被拒，人工停止和异常后可回读。Codex 退出对照未测，模型加载 0，窗口保持关闭。未改生产，未取得本批可核实的持续远端写入许可，保留本地差异和提交说明。
+
+The short drill recorded 17 detached points and rejected a duplicate start. Stop and fault records verified. No Codex-off comparison or model load. Prior windows stay closed. No production change. Changes remain local pending verified publication authority.
+
+## 2027-01-01｜第十一批提交前复核 · Round 11 pre-commit review
+
+所有者随后授予本仓库 PACS 工程持续提交与推送权限，范围及逐次核验要求已记入[当前状态](../CURRENT-STATE.md)。此授权解除上条记录中的远端写入限制。生产部署、系统权限、真实通信和模型试验边界保持不变。
+
+The owner subsequently granted continuing authority to commit and push PACS engineering work in this repository. [Current state](../CURRENT-STATE.md) records the scope and checks required for each update. This resolves the publication restriction above. Production, system permissions, live communications and model trials retain their existing boundaries.
+
+审查新增四条失败断言。原实现等待选定任务时会漏掉新的明确限制，同一句分别限制两项工作时还可能把两条限制都绑定到同一任务。现将限制写入待澄清任务的检查点，分别处理有明确对象的限制分句。修正后 Node 296/296、Python 31/31、固定语言集 30/30、隔离 DSH 复验通过，模型与真实通信仍未测。
+
+Four additional checks initially failed. Targeted restrictions now update the held checkpoint during clarification. Distinct named restrictions in one message bind separately. Node 296/296, Python 31/31, the frozen set 30/30 and the isolated DSH replay passed. No model or live channel was tested.

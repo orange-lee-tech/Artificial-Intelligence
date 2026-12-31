@@ -39,7 +39,7 @@ def require(ok):
         raise RuntimeError('Isolation or host proof missing')
 
 
-def run(root, lab=None, stop=None, idle=False):
+def run(root, lab=None, stop=None, idle=False, *, tree=False):
     require(sys.platform=='darwin' and
             plistlib.loads((APP/'Info.plist').read_bytes())['CFBundleShortVersionString']=='0.2.2-rc.5')
     home=root/'private'
@@ -91,9 +91,16 @@ def run(root, lab=None, stop=None, idle=False):
     package=dict(name='pacs-lab',version='1.0.0',private=True,type='module',dsh=dict(profile=dict(bundles=[])))
     (profile/'package.json').write_text(json.dumps(package))
     names=['session-projection','llm','session','system-prompt','tools','tool-executor-native','agent','agent-loop']
+    if tree:
+        # Registry services only. No shell, filesystem tools, job tools or model-facing delegation.
+        require(lab and not idle)
+        names.extend(['sandbox-policy','fs-sandbox','working-directory','subagent',
+                      'subagent-spawn-in-process','jobs-local'])
     rows=[dict(id=k,name='@deepseek-ai/dsh-'+k) for k in names]
     rows[3]['config']=dict(includeRuntimeContext=False,includeHarnessIdentity=False,personaPrefix='Fixture only.')
-    rows[-1]['config']=dict(agents=[])
+    rows[names.index('agent-loop')]['config']=dict(agents=[])
+    if tree:
+        rows[names.index('sandbox-policy')]['config']=dict(mode='read-only')
     rows.append(dict(id='lab',name='./lab.mjs'))
     (profile/'cordis.patch.yml').write_text(json.dumps([dict(insert=rows)]))
     for name in (lab or ['pacs-round9-host.mjs','pacs-round8.mjs','pacs-round5.mjs']):
