@@ -1,7 +1,13 @@
 # PACS 持续施工计划｜Active Engineering Plan
 
-版本 / Version: 1.4 · 2026-12-31
+版本 / Version: 1.5 · 2027-01-02
 基线 / Baseline: [R15 review addendum](https://github.com/orange-lee-tech/Artificial-Intelligence/commit/239f831cc4711fa977716d861a00d36e63c325e8). 状态以 [CURRENT-STATE](../CURRENT-STATE.md) 为准。 / Runtime status comes from CURRENT-STATE.
+
+## 第十二批 | Round 12
+
+以[当前状态](../CURRENT-STATE.md)与[本批记录](PACS-ROUND12.md)为入口。慢任务与固定周报已做隔离验证。先核对同账户独立观测和本批加载标记。条件满足时只用单槽、原保护和一次机会，语义提取排在协议对照之前。没有准入就保留资源结论。下方历史计划不授权重跑、放宽保护或生产部署。
+
+Start from [current state](../CURRENT-STATE.md) and [this round](PACS-ROUND12.md). Slow work and the weekly report passed in isolation. Check independent observation and the attempt marker first. A qualifying window permits one original-guard single-slot attempt, semantic extraction first. Without admission report resources only. Historical plans grant no retries, guard changes or production access.
 
 ## 第十一批后 | After Round 11
 

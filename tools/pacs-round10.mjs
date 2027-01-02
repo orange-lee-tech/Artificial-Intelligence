@@ -18,17 +18,24 @@ function create(file,data) {
   const fd=openSync(file,'wx',0o600);
   try { writeFileSync(fd,data); fsyncSync(fd); } finally { closeSync(fd); }
 }
-function fence(t) { t.rev++; t.grant=null; t.hold=true; }
+function fence(t) {
+  t.rev++; t.grant=null; t.hold=true;
+  if (t.execution) {
+    // A checkpoint can be resumed, an old execution or proposal cannot.
+    t.phase=t.execution.from;
+    delete t.execution;
+  }
+}
 function state(t) {
   if (t.conflict || t.uncertain || t.intent) return 'review';
   if (t.stop) return !t.done?'stopping':t.saved.length?'stopped-with-effects':'stopped-no-effect';
-  return t.pending?'classifying':t.phase;
+  return t.pending?'classifying':t.lost?'disconnected':t.phase;
 }
 function receipt(t) {
   const status=state(t);
   return {id:t.id,number:t.number,generation:t.generation,rev:t.rev,state:status,
     saved:t.saved,previewed:t.previewed,change:t.change,noSend:t.noSend,noWrite:t.noWrite,answer:describe(t,status),
-    unresolved:!!(status==='review'||t.pending||(t.stop&&!t.done))};
+    unresolved:!!(status==='review'||t.lost&&!t.done||t.pending||(t.stop&&!t.done))};
 }
 function owned(t,r) { return !!(r&&t&&t.owner===r.owner&&t.thread===r.thread); }
 function open(file) {
@@ -78,7 +85,7 @@ export function intake(dir,routes) {
     close:()=>db.close()};
 }
 
-export function controller(dir,routes,{fresh=false,draft=null}={}) {
+export function controller(dir,routes,{fresh=false,draft=null,clock=Date.now}={}) {
   const path=name=>join(dir,name);
   // A deployment with more than one principal needs an explicit policy owner.
   // A single-principal fixture can infer it from the authenticated routes.
@@ -99,7 +106,7 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
       "INSERT INTO anchor VALUES('',0,0)");
     db.exec('CREATE TABLE jobs(id PRIMARY KEY,data); CREATE TABLE log(seq PRIMARY KEY,response);'+
       "CREATE TABLE runtime(epoch,serial); INSERT INTO runtime VALUES('',0);"+
-      'CREATE TABLE notices(nid PRIMARY KEY,task,version INTEGER,payload,delivery,attempt,UNIQUE(task,version))');
+      'CREATE TABLE notices(nid PRIMARY KEY,task,version INTEGER,payload,delivery,attempt,ackAt,UNIQUE(task,version))');
   }
   const stamp=()=>files.map(f=>{const s=lstatSync(path(f)); return [s.dev,s.ino];});
   const identity=stamp();
@@ -131,19 +138,36 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
   // A projection of user-visible facts is versioned independently of grants,
   // revisions, proofs and transport attempts. Older receipts remain addressable.
   const unpack=row=>row&&({...JSON.parse(row.payload),notificationId:row.nid,
-    version:row.version,delivery:row.delivery,attempt:row.attempt});
+    version:row.version,delivery:row.delivery,attempt:row.attempt,ackAt:row.ackAt});
   const latest=id=>unpack(db.prepare('SELECT * FROM notices WHERE task=? ORDER BY version DESC LIMIT 1').get(id));
-  function announce(t) {
-    save(t);
+  function announce(t,remind=false) {
     const {rev,...facts}=receipt(t);
     const payload=JSON.stringify({...facts,owner:t.owner,thread:t.thread,peer:t.peer,kind:'control'});
     const old=db.prepare('SELECT * FROM notices WHERE task=? ORDER BY version DESC LIMIT 1').get(t.id);
-    if (old?.payload===payload) return;
+    const changed=old?.payload!==payload;
+    const now=clock();
+    if (changed) {
+      t.updated=now;
+      t.remindAt=now+30000;
+    } else if (remind) t.remindAt=now+120000;
+    save(t);
+    // Never retry a lost acknowledgement as a reminder.
+    if (!changed&&(!remind||old.delivery!=='confirmed')) return;
     if (old) db.prepare("UPDATE notices SET delivery=CASE delivery WHEN 'queued' THEN 'superseded' "+
       "WHEN 'sending' THEN 'check' ELSE delivery END WHERE nid=?").run(old.nid);
-    db.prepare("INSERT INTO notices VALUES(?,?,?,?,'queued',NULL)").run(uuid(),t.id,(old?.version??0)+1,payload);
+    db.prepare("INSERT INTO notices VALUES(?,?,?,?,'queued',NULL,NULL)").run(uuid(),t.id,(old?.version??0)+1,payload);
+  }
+  function expire(t,now) {
+    if (!t||t.stop||t.uncertain||t.conflict||t.pending||t.selection) return;
+    const run=t.execution;
+    if (run&&t.phase!=='proposed'&&(now<run.beat||now-run.beat>=1000)) {
+      fence(t); t.phase='disconnected'; t.lost=true; announce(t);
+    } else if (t.phase==='waiting-model'&&now>=t.due) {
+      fence(t); t.phase='timeout'; announce(t);
+    }
   }
   function checked(t) {
+    expire(t,clock());
     if (t?.intent) announce(t); // An orphaned commit has no verified result yet.
     if (t&&!t.uncertain&&!t.intent&&!verify(t)) {
       fence(t); t.uncertain=true; announce(t);
@@ -197,7 +221,7 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
   function start(m,seq,op) {
     const t={owner:m.owner,thread:m.thread,peer:m.peer,id:uuid(),number:'T'+seq,
       generation:seq,reply:m.key,references:[],rev:0,request:m.text,subject:op.subject||'任务',
-      phase:'waiting-model',due:Date.now()+60000,hold:true,instance,saved:[],proofs:[],pending:null,
+      phase:'waiting-model',due:clock()+60000,hold:true,instance,saved:[],proofs:[],pending:null,
       noSend:!!op.noSend,noWrite:false,edits:{},notes:[],previewed:[],change:0,focusSeq:seq};
     announce(t); return receipt(t);
   }
@@ -291,7 +315,8 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
     // Explicit references take precedence. A bare control never uses a
     // transport's "new topic" guess as permission to ignore existing work.
     const named=op.subject&&op.subject!=='草稿';
-    const candidates=named?matches.filter(t=>t.subject===op.subject):matches;
+    const candidates=op.subjects?matches.filter(t=>op.subjects.includes(t.subject)):
+      named?matches.filter(t=>t.subject===op.subject):matches;
     const live=candidates.filter(t=>!t.stop);
     if (!bound&&((op.kind==='create'&&(op.again||!live.length))||
         (m.newTopic&&op.kind==='unknown'&&(!active.length||/^[a-z -]+$/iu.test(text))))) {
@@ -305,7 +330,11 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
     }
     if (!bound&&op.kind==='calculate') targets=recent&&!recent.stop?[recent]:[];
     if (op.kind==='query') {
-      const items=targets.map(t=>receipt(checked(t)));
+      const items=targets.map(t=>{
+        const item=receipt(checked(t));
+        const at=t.execution?.beat??t.updated;
+        return {...item,updated:at,answer:item.answer+'最近证据时间为 '+new Date(at).toLocaleString('zh-CN',{hour12:false})+'。'};
+      });
       return {state:'query',id:items.length===1?items[0].id:undefined,items,
         answer:items.map((x,i)=>targets.length===1?x.answer:targets[i].subject+'，'+x.answer).join('\n')||'当前没有对应的任务。'};
     }
@@ -366,14 +395,14 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
   function receive(token,mid,text,opts={}) {
     const depositResult=deposit(inbox,routes,check,token,mid,text,opts);
     if (!depositResult.seq) return depositResult;
-    const {seq}=depositResult;
+    const {seq}=depositResult, depositedAt=Date.now();
     try {
       const response=gate(()=>JSON.parse(db.prepare('SELECT response FROM log WHERE seq=?').get(seq).response));
-      return {...response,seq};
+      return {...response,seq,depositedAt,answeredAt:Date.now()};
     } catch(e) { if(e.errcode===5) return depositResult; throw e; }
   }
-  const valid=(t,g)=>g&&!t.stop&&!t.uncertain&&!t.pending&&!t.conflict&&g.rev===t.rev&&
-    g.generation===t.generation&&g.version===t.saved.length+1&&g.expires>Date.now()&&
+  const valid=(t,g)=>g&&!t.lost&&!t.stop&&!t.uncertain&&!t.pending&&!t.conflict&&g.rev===t.rev&&
+    g.generation===t.generation&&g.version===t.saved.length+1&&g.expires>clock()&&
     g.instance===instance&&t.instance===instance&&!t.hold&&(!g.draft||!t.noWrite);
   function reserve(t,body) {
     const g=t?.grant;
@@ -382,11 +411,11 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
   }
   function reserveDraft(id,rev,body,source) {
     const t=checked(get(id));
-    if (!draft||!owned(t,policyOwner)||t.subject!=='周报'||t.noWrite||t.rev!==rev||t.instance!==instance||
+    if (!draft||!owned(t,policyOwner)||t.lost||t.subject!=='周报'||t.noWrite||t.rev!==rev||t.instance!==instance||
         t.grant||t.intent||t.pending||t.stop||t.conflict||t.uncertain||t.notes.length||t.selection||
         !['waiting-model','revising'].includes(t.phase)||typeof source!=='string'||
         digest(source)!==draft.sha||typeof body!=='string'||body.length>4096||
-        !Number.isSafeInteger(draft.expires)||draft.expires<=Date.now()) return null;
+        !Number.isSafeInteger(draft.expires)||draft.expires<=clock()) return null;
     const lines=source.split('\n');
     for (const [key,value] of Object.entries(t.edits)) {
       const i=Number(key)-1;
@@ -408,24 +437,46 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
     }),
     reconcile:(token,id,rev)=>gate(()=>{
       const r=routes.get(token), t=checked(get(id));
-      if (!owned(t,r)||t.rev!==rev||t.stop||t.uncertain||t.intent||t.pending||t.conflict) return false;
+      if (!owned(t,r)||t.rev!==rev||t.stop||t.uncertain||t.intent||t.pending||t.conflict||t.lost) return false;
       fence(t); t.instance=instance; t.phase='read-only'; announce(t); return true;
     }),
     recover:()=>{
       const pending=gate(()=>all().filter(t=>t.pending).map(t=>[t.id,t.pending.seq]));
       return pending.map(([id,seq])=>classify(id,seq));
     },
-    tick:(now=Date.now())=>gate(()=>{
-      for (const t of all()) if (!t.stop&&t.phase==='waiting-model'&&t.due<=now) {
-        fence(t); t.phase='timeout'; announce(t);
+    // Only the trusted host observes execution. A user query or notification
+    // cannot renew this liveness signal or create a write grant.
+    progress:(id,scope,step,sha)=>gate(()=>{
+      const t=checked(get(id)), now=clock();
+      if (!t||t.lost||t.instance!==instance||scope.instance!==instance||scope.rev!==t.rev||
+          scope.generation!==t.generation||t.stop||t.conflict||t.pending||t.uncertain||
+          t.selection||t.grant||t.intent) return false;
+      if (step==='connected'&&['waiting-model','revising'].includes(t.phase))
+        t.execution={from:t.phase,beat:now};
+      else if (!t.execution) return false;
+      else if (step==='heartbeat'&&['connected','working'].includes(t.phase)) {
+        t.execution.beat=now; save(t); return true;
+      } else if (step==='proposed'&&t.phase==='working'&&typeof sha==='string'&&/^[a-f0-9]{64}$/u.test(sha))
+        t.execution.sha=sha;
+      else if (step!=='working'||t.phase!=='connected') return false;
+      t.execution.beat=now; t.phase=step; announce(t); return true;
+    }),
+    tick:(now=clock())=>gate(()=>{
+      for (const t of all()) {
+        expire(t,now);
+        if (['waiting-model','connected','working'].includes(state(t))&&now>=t.remindAt)
+          announce(checked(t),true);
       }
     }),
     confirm:(token,id,scope)=>gate(()=>{
       const t=checked(get(id)), r=routes.get(token);
       if (!owned(t,r)||t.stop||t.pending||t.uncertain||t.intent||t.conflict||t.selection||
+          t.lost||['connected','working','disconnected','timeout','clarify'].includes(t.phase)||
+          ((t.noWrite||['paused','interrupted'].includes(t.phase))&&scope.override!==t.phase)||
+          (t.phase==='proposed'&&(t.noWrite||typeof scope.body!=='string'||digest(scope.body)!==t.execution.sha))||
           t.instance!==instance||scope.rev!==t.rev||scope.generation!==t.generation||
           scope.version!==t.saved.length+1||!Number.isSafeInteger(scope.expires)||
-          scope.expires<=Date.now()||scope.expires>Date.now()+60000||
+          scope.expires<=clock()||scope.expires>clock()+60000||
           typeof scope.body!=='string'||!scope.body||scope.body.length>4096) return false;
       fence(t); t.hold=false; t.phase='approved';
       t.grant={body:scope.body,version:scope.version,generation:t.generation,
@@ -437,10 +488,10 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
     // or automatic approval. The version journal is the entire simulated sink.
     simulatePreview:(token,id,scope)=>gate(()=>{
       const t=checked(get(id)), r=routes.get(token), latest=t?.saved.at(-1);
-      if (!owned(t,r)||!latest||state(t)!=='saved'||t.selection||t.noSend||t.instance!==instance||
+      if (!owned(t,r)||t.lost||!latest||state(t)!=='saved'||t.selection||t.noSend||t.instance!==instance||
           scope.peer!==r.peer||scope.generation!==t.generation||scope.rev!==t.rev||
           scope.version!==latest.version||scope.sha!==latest.sha||t.previewed.includes(scope.version)||
-          !Number.isSafeInteger(scope.expires)||scope.expires<=Date.now()||scope.expires>Date.now()+60000)
+          !Number.isSafeInteger(scope.expires)||scope.expires<=clock()||scope.expires>clock()+60000)
         return false;
       t.previewed.push(scope.version); announce(t); return true;
     }),
@@ -495,7 +546,7 @@ export function controller(dir,routes,{fresh=false,draft=null}={}) {
       const n=unpack(db.prepare('SELECT * FROM notices WHERE nid=?').get(nid));
       if (!n||!attempt||n.attempt!==attempt||n.peer!==peer||!['sending','check','confirmed'].includes(n.delivery))
         return false;
-      db.prepare("UPDATE notices SET delivery='confirmed' WHERE nid=?").run(nid); return true;
+      db.prepare("UPDATE notices SET delivery='confirmed',ackAt=coalesce(ackAt,?) WHERE nid=?").run(clock(),nid); return true;
     }),
     close(){ tickets.clear(); db.close(); inbox.close(); }};
 }

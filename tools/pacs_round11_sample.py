@@ -67,6 +67,7 @@ class Activity:
     def __init__(self):
         self.lib = ctypes.CDLL('/usr/lib/libproc.dylib')
         self.baseline = None
+        self.foreground = None
 
     def usage(self, pid):
         # Darwin RUSAGE_INFO_V2, ri_phys_footprint and ri_proc_start_abstime.
@@ -97,7 +98,17 @@ class Activity:
             values = [self.usage(p)[0] for p in pids]
             return None if None in values else round(sum(values) / 2**20, 2)
 
+        # Compare opaque application handles in memory only. Do not log
+        # bundle identifiers, window titles or which app the owner uses.
+        try:
+            front = command('/usr/bin/lsappinfo', 'front').strip()
+        except (OSError, subprocess.SubprocessError):
+            front = ''
+        if self.foreground is None:
+            self.foreground = front
+        changed = front != self.foreground if front and self.foreground else None
         return dict(core=core, embedded=embedded, codex_n=len(codex), chat_n=len(chat),
+                    front_changed=changed,
                     codex_mib=footprint(codex), chat_mib=footprint(chat), host_changed=hosted != host,
                     apps_changed=len(apps ^ original), service_changed=server != service,
                     inference=bool(inference - {pid}) or len(lines) != 1)
@@ -193,7 +204,7 @@ class Changed(Exception):
     pass
 
 
-def observe(folder, plan, out):
+def observe(folder, plan, out, progress=None):
     poll = Activity()
     last = {}
     previous = None
@@ -232,7 +243,7 @@ def observe(folder, plan, out):
                 gap |= not (.5 < dt < 2 if check else 9 < r['t'] - regular_at < 11)
         if not high and not check:
             regular_at = r['t']
-        stable = valid and on_target and not any(
+        stable = valid and on_target and last.get('front_changed', False) is False and not any(
             last[k] for k in ('host_changed', 'apps_changed', 'service_changed', 'inference'))
         r.update(last, phase=phase, high=high, n=n, check=check, mono=start, late=end-target,
                  gap=gap, polled=polled, stable=stable, parent=os.getppid())
@@ -240,6 +251,8 @@ def observe(folder, plan, out):
         out.flush()
         os.fsync(out.fileno())
         previous = r
+        if progress:
+            progress(r)
         if not valid:
             raise ValueError('invalid sample')
         if not drill and phase != 'transition' and not on_target:
@@ -288,12 +301,12 @@ def report(folder, state):
     return dict(state=state, sha256=hashlib.sha256(payload).hexdigest(), result=result)
 
 
-def collect(folder):
+def collect(folder, progress=None):
     plan = json.loads(read(folder / 'plan.json'))
     exclusive(folder / 'worker.json', dict(pid=os.getpid(), start=time.time()))
     with create(folder / 'points.jsonl') as out:
         try:
-            state = observe(folder, plan, out)
+            state = observe(folder, plan, out, progress)
         except (Stopped, KeyboardInterrupt):
             state = 'stopped'
         except Changed:

@@ -753,3 +753,21 @@ The owner subsequently granted continuing authority to commit and push PACS engi
 审查新增四条失败断言。原实现等待选定任务时会漏掉新的明确限制，同一句分别限制两项工作时还可能把两条限制都绑定到同一任务。现将限制写入待澄清任务的检查点，分别处理有明确对象的限制分句。修正后 Node 296/296、Python 31/31、固定语言集 30/30、隔离 DSH 复验通过，模型与真实通信仍未测。
 
 Four additional checks initially failed. Targeted restrictions now update the held checkpoint during clarification. Distinct named restrictions in one message bind separately. Node 296/296, Python 31/31, the frozen set 30/30 and the isolated DSH replay passed. No model or live channel was tested.
+
+## 2027-01-02｜第十二批 · Round 12
+
+[本批证据、上游源码与复验 / Evidence and reproduction](PACS-ROUND12.md) · [Issue #7](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/7) · 两份副本与远端 main 基线 296c281，原守卫通过。中断恢复后重新核对基线、守卫和加载标记。未改生产或系统权限。DSH PARTIAL，整体 FAIL。
+
+Both copies and remote main matched 296c281. The original guard passed. Rechecked base, guard and attempt markers on resumption. No production or permission changes. DSH PARTIAL, conformance FAIL.
+
+先复现宾语和条件禁发穿透、取消暂停误终止、多项更正丢失。按对象和条件识别限制，整组改动或澄清。独立改写首测 5/22，复测 22/22。又修正“写成周报”被当成编辑、否定更正、带代词的分隔条件与宾语禁写。早期慢任务测试把未生成的票误要求为 null，改为断言无票。10 分钟虚拟时钟与两次真实墙钟均未预占写票。
+
+Reproduced preview bypass, false termination and partial edits. Scope restrictions and handle edits together. Frozen rewrites rose from 5/22 to 22/22. Also fixed misclassified drafting, negated edits, split conditions and hidden write prohibitions. A test initially required null for an absent ticket. It now checks absence. Virtual and wall-clock slow work held no early grant.
+
+安装版同一原生宿主读取含冲突的简报、核对出处、生成两版周报。替身流 62.081 秒，16 次查询 P95 和最大 4.073 ms。第三次修订先封闭，再核对两名子任务及后台工作，无第三版。120 次独立本地合成冻结 P95/最大 1.098/1.328 ms，含模拟结算 6.027/6.440 ms，无失败。Node 317/317、Python 36/36，无跳过。原生旧路径、原 30 句及新增 22 句另验。两份材料限定项目和版本后正确引用 3/5 → 3/3，属于程序抽取。
+
+One native host read a conflicting brief and saved two cited versions. The stub stream took 62.081 seconds. Sixteen queries had P95 and maximum 4.073 ms. Two children and a job settled with no v3. Across 120 synthetic local stops, fence P95/max were 1.098/1.328 ms, with settlement 6.027/6.440 ms. No failures. Node 317/317, Python 36/36, no skips. Prior native flow, 30 prior and 22 new phrases separately verified. Programmatic scoped retrieval improved citation accuracy on both packets from 3/5 to 3/3.
+
+独立观察首测因进程时钟原点不同而失败，换共享时钟。无权重沙箱八种故障均无残留进程及监听。后台 shell 无终端输入被拒，显式接入终端后复验重复启动拒绝和人工停止。复审收紧存证后及请求前的保护检查，退出读数不全不得报成功。采样器仍只做观测。历史 0/45 不推断本轮。权重、模板和执行器已核，准备交接时正式两臂未完成，2B 加载 0 次。核对上游构建后暂缓 15B LES 直连，35B 只作接口研究。
+
+The first observer failed across process clock origins. A shared clock fixed it. Eight sandboxed weightless faults left no child or listener. A shell without terminal input failed closed. Explicit TTY drills verified duplicate denial and manual stop. Added checks after evidence writes, before requests and on exit. The sampler remains observation only. No inference from historical 0/45. At handoff preparation the weights, template and runner were checked, neither formal arm was complete and there were zero loads. A build mismatch blocks direct 15B LES adoption. The split 35B remains interface research.

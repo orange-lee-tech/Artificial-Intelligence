@@ -39,7 +39,7 @@ def require(ok):
         raise RuntimeError('Isolation or host proof missing')
 
 
-def run(root, lab=None, stop=None, idle=False, *, tree=False):
+def run(root, lab=None, stop=None, idle=False, *, tree=False, weekly=False):
     require(sys.platform=='darwin' and
             plistlib.loads((APP/'Info.plist').read_bytes())['CFBundleShortVersionString']=='0.2.2-rc.5')
     home=root/'private'
@@ -50,6 +50,9 @@ def run(root, lab=None, stop=None, idle=False, *, tree=False):
              PATH='/usr/bin:/bin:/usr/sbin:/sbin',LANG='en_US.UTF-8',USER='fixture',LOGNAME='fixture',
              XDG_CONFIG_HOME=str(home/'config'),XDG_CACHE_HOME=str(home/'cache'),
              CFFIXED_USER_HOME=str(home),ELECTRON_RUN_AS_NODE='1',DSH_TELEMETRY='0',PACS_ISOLATED_LAB='9')
+    if weekly:
+        require(tree and lab and not idle)
+        env['PACS_WEEKLY']='1'
     if lab:
         env.update(PACS_ISOLATED_LAB='10',PACS_IDLE=str(int(idle)))
     cli=[str(APP/'Resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js'),
@@ -65,7 +68,7 @@ def run(root, lab=None, stop=None, idle=False, *, tree=False):
                 return subprocess.run(['ps','-p',str(child.pid),'-o','ppid=,lstart='],
                                       capture_output=True,text=True).stdout.strip()
             key=identity()
-            deadline=time.monotonic()+(45 if idle else 15)
+            deadline=time.monotonic()+(85 if weekly and args==cli else 45 if idle else 15)
             while True:
                 try:
                     out=child.communicate(timeout=.25)[0]

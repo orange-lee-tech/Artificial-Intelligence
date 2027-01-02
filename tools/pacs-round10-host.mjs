@@ -180,6 +180,11 @@ export async function apply(ctx) {
       }
     };
   }
+  if (process.env.PACS_WEEKLY==='1') {
+    const {weekly}=await import('./pacs-weekly-lab.mjs');
+    await weekly({make,plans,active,startChecks,end,message,slot:()=>({busy,streams})});
+    return;
+  }
   const request='读取项目简报，整理一份进度草稿';
   const correction='第 2 项改为待核对，先别写文件';
   for (const start of [0,1]) {
@@ -215,7 +220,9 @@ export async function apply(ctx) {
       trace.push(['effect',ok]); return ok?'saved':'blocked';
     });
     const grant=(body,version)=>{
-      const scope={generation,rev:c.inspect(id).rev,body,version,expires:Date.now()+30000};
+      const current=c.inspect(id);
+      const scope={generation,rev:current.rev,body,version,expires:Date.now()+30000};
+      if (current.noWrite) scope.override=current.phase; // explicit per-version fixture consent
       assert.ok(c.confirm(peers[1-start][0],id,scope));
       trace.push(['permit',version,scope.rev,digest(body)]);
       return c.reserve(id,body);

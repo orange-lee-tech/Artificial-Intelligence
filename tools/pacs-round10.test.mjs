@@ -35,7 +35,9 @@ for (const text of ['先停一下','先别写文件，改成查看。','只读�
     assert.equal(y.state,text==='先停一下'?'paused':text.startsWith('/')?'revoked':'read-only');
     assert.equal(c.confirm(a,r.id,scope(r)),false);
     assert.equal(c.confirm(a,r.id,{...scope(y),expires:1}),false);
-    assert.ok(c.publish(ticket(y),'v')); assert.equal(c.publish(k,'v'),false);
+    assert.equal(c.confirm(a,r.id,scope(y)),false);
+    assert.ok(c.confirm(a,r.id,{...scope(y),override:y.state}));
+    assert.ok(c.publish(c.reserve(r.id,'v'),'v')); assert.equal(c.publish(k,'v'),false);
   });
 }
 test('reply, ambiguity, late generation, unrelated and untrusted input',t=>{
@@ -625,3 +627,92 @@ for (const [text,paused] of [['周报不发，月报先别写。',false],['周�
     assert.equal(other.noSend,false);
   });
 }
+
+test('ten-minute active wait, real milestones, one receipt per reminder, late consent only',t=>{
+  let now=100000;
+  const {c,send,a}=lab(t,{clock:()=>now});
+  const {id}=send('请整理周报，先别发。'), s=c.inspect(id);
+  const approve=body=>c.confirm(a,id,{...s,body,version:1,expires:now+1000});
+  const ack=()=>{
+    const n=c.claim(id);
+    assert.ok(c.ack(n.notificationId,n.attempt,n.peer));
+    assert.equal(c.inspect(id).outbox.ackAt,now);
+  };
+  ack();
+  assert.ok(c.progress(id,s,'connected')); ack();
+  assert.ok(!c.progress(id,{...s,instance:'other'},'working'));
+  assert.ok(c.progress(id,s,'working')); ack();
+  assert.ok(!approve('unauthorized'));
+  const times=[];
+  for (let second=1;second<=600;second++) {
+    for (let j=0;j<2;j++) {
+      now+=500;
+      assert.ok(c.progress(id,s,'heartbeat'));
+    }
+    c.tick();
+    if (second%30===0) {
+      const q=send('进度？').items[0];
+      assert.equal(q.updated,now); assert.equal(q.rev,s.rev);
+      assert.match(q.answer,/正在处理|仍在处理/);
+    }
+    if (c.inspect(id).outbox.delivery==='queued') { times.push(second); ack(); }
+  }
+  assert.deepEqual(times,[30,150,270,390,510]);
+  assert.ok(c.progress(id,s,'proposed',digest('合成草稿')));
+  const p=c.inspect(id);
+  assert.ok(!p.grant);
+  assert.ok(!approve('changed'));
+  assert.ok(!c.confirm(a,id,{...s,body:'合成草稿',version:1,expires:now+60001}));
+  assert.ok(approve('合成草稿'));
+  const k=c.reserve(id,'合成草稿');
+  now+=1000;
+  assert.ok(!c.publish(k,'合成草稿'));
+  assert.equal(c.inspect(id).saved.length,0);
+});
+test('lost host signal freezes even without tick, ack does not renew, stale completion rejected',t=>{
+  let now=1000;
+  const {c,send,a,scope}=lab(t,{clock:()=>now});
+  const {id}=send('请整理周报'), s=c.inspect(id);
+  assert.ok(c.progress(id,s,'connected'));
+  const old=c.claim(id);
+  now+=999;
+  assert.equal(send('怎么样了？').items[0].state,'connected');
+  assert.ok(c.ack(old.notificationId,old.attempt,old.peer));
+  now++;
+  assert.equal(send('进度？').items[0].state,'disconnected');
+  assert.ok(!c.progress(id,s,'working'));
+  const edit=send('第一项改成待审。');
+  assert.ok(!c.confirm(a,id,{...scope(edit),expires:now+10}));
+  assert.ok(!c.progress(id,c.inspect(id),'connected'));
+  assert.equal(c.inspect(id).outbox.delivery,'queued');
+});
+test('correction and pause discard stale proposals, unconfirmed reminders never auto-retry',t=>{
+  let now=1000;
+  const {c,send,routes,base}=lab(t,{clock:()=>now});
+  const {id}=send('请整理周报'), s=c.inspect(id);
+  const lost=c.claim(id);
+  now+=31000; c.tick();
+  assert.ok(!c.claim(id));
+  assert.ok(c.progress(id,s,'connected'));
+  assert.ok(c.progress(id,s,'working'));
+  send('第一项改成待审。');
+  assert.ok(!c.progress(id,s,'proposed',digest('late')));
+  const edit=c.inspect(id);
+  assert.ok(c.progress(id,edit,'connected'));
+  assert.equal(send('先暂停').state,'paused');
+  assert.ok(!c.progress(id,edit,'working'));
+  assert.equal(send('接着做周报吧。').state,'revising');
+  const resumed=c.inspect(id);
+  assert.ok(c.progress(id,resumed,'connected'));
+  const last=c.claim(id);
+  c.close();
+  const d=controller(base,routes,{clock:()=>now});
+  try {
+    assert.equal(d.inspect(id).outbox.delivery,'check');
+    assert.ok(!d.claim(id));
+    assert.ok(!d.progress(id,resumed,'working'));
+    assert.ok(d.ack(lost.notificationId,lost.attempt,lost.peer));
+    assert.equal(d.inspect(id).outbox.notificationId,last.notificationId);
+    assert.equal(d.inspect(id).outbox.delivery,'check');
+  } finally {d.close();}
+});

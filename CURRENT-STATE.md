@@ -1,6 +1,6 @@
 # PACS 当前状态与新会话交接｜Current state and handoff
 
-**更新 / Updated:** 2027-01-01 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
+**更新 / Updated:** 2027-01-02 · [WP-20261215 与 R15 实测索引 / Results and evidence](adapters/platforms/deepseek-harness/test-results.md)
 
 **状态 / Status:** 基础部署完成；DSH 接入 PARTIAL；整体一致性 FAIL。 / Base deployment complete; DSH integration PARTIAL; conformance FAIL.
 
@@ -14,6 +14,16 @@ Start here and check main, then load only relevant evidence. This is not a globa
 
 **Version control authority (2027-01-01)** The owner grants Codex continuing permission to commit and push PACS work in this repository under the [working agreement](docs/REPOSITORY-WORKING-AGREEMENT.md). Review code, run tests, redact private material, check remote main and pass the workspace guard first. Pin the expected parent, reread each changed file remotely and verify both local copies. Never force-push, overwrite others’ work, delete history or upload private data, weights, credentials or raw sensitive traces. Production deployment and system permission changes are excluded.
 
+[第十二批 / Round 12](docs/PACS-ROUND12.md) · [Issue #7](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/7) 三类控制错误已在隔离环境修复。单一 DSH 宿主完成两次约 62 秒无权重周报任务，保留两版及出处。执行心跳、查询、限制和临写审批分开。真实通信、模型语义和生产级停机仍未验收。
+
+The isolated single host ran two 62-second weightless weekly tasks with citations and two verified drafts. Execution liveness, status, restrictions and per-effect consent are separate. The three control failures in Issue #7 are covered. No live delivery, model semantics or production shutdown acceptance.
+
+现有账户的正式对照与原保护下至多一次指定 2B 尝试已获本批授权。本次提交前两臂未完成，加载为零。恢复时先查本机第十二批记录、独立终端、封存状态及加载标记。不可重复启动或从采样直接推导准入。维持 OpenClaw 单消费者、QQ 暂停及本机接管。
+
+Round 12 authorizes same-account observation and at most one specified guarded 2B attempt. At this commit neither arm is complete and no load occurred. Check local recovery records, terminal, seals and attempt markers first. No duplicate launch or inference from samples alone. Preserve the single OpenClaw consumer, paused QQ and local control.
+
+## 历史摘要，按各批当时现场理解 | Historical results only
+
 [第十一批工程记录 / Round 11](docs/PACS-ROUND11.md) · 仅隔离验证。沿用[原控制器](tools/pacs-round10.mjs)和一套 DSH 原生循环。[唯一推荐的隔离演示入口](tools/pacs_round10_host.py)运行纯文本收件、版本更正、禁发、临时计算、两次恢复和终止。两版真实临时草稿已回读，未写 v3。重复和过时证明不再使已领取通知重新排队。真实微信、真实模型语义、任意插件和无人值守仍未通过。
 
 Use the [isolated launcher](tools/pacs_round10_host.py) with the [existing controller](tools/pacs-round10.mjs) and one DSH host. Plain-text controls, two verified versions, arithmetic, resumption and termination were exercised. No v3. Duplicate or older proof cannot requeue a claimed notice. Live channels, model semantics, arbitrary plugins and unattended service are unverified.
@@ -21,8 +31,6 @@ Use the [isolated launcher](tools/pacs_round10_host.py) with the [existing contr
 [独立采样器](tools/pacs_round11_sample.py)仅完成短演练和虚拟时间验证。两段真实同账户对照均未测。不得根据旧样本或进程足迹推算退出收益。原生产微信仍由 OpenClaw 单独消费，QQ 按既有安排暂停。本批未查询线上收件、投递或登录状态。第九、十批模型窗口均关闭。
 
 The [standalone sampler](tools/pacs_round11_sample.py) passed short and virtual-clock drills only. Both real arms remain unmeasured. Do not infer the benefit of exiting from historical observations. Keep OpenClaw as the sole production consumer and QQ paused. No live messaging, delivery or login status checks. Both earlier model windows remain closed.
-
-## 历史摘要，按各批当时现场理解 | Historical results only
 
 [第十批 B+ / Round 10](docs/PACS-ROUND10.md) · Mac mini 目标为微信调度的个人 AI 主机，保留本机接管。PACS 无模型控制与同一隔离 DSH 原生工具双向任务通过，实际保存 v1、v2，停止后无 v3。模型、微信和 Desktop 入口用替身。全局工具门禁、真实通信和长期运行未验。30 分钟原判据与离线情景均为 0/45。2B 两组正式准入均拒绝，加载 0 次，窗口已关闭。保护与生产保持原状。
 
@@ -91,7 +99,7 @@ Both interruptions were followed by a successful short probe. Flush warnings per
 
 The [ten owner-approved items](https://github.com/orange-lee-tech/Artificial-Intelligence/issues/6#issuecomment-7700954416) remain in scope. Post-R15 owner direction on modularity, prior design, adaptation, on-demand activation and coordinated concurrency is consolidated in the [Constitution v0.2.0](docs/01-CONSTITUTION.md), [architecture](docs/04-ARCHITECTURE.md) and [active engineering plan](docs/PACS-ENGINEERING-PLAN.md). The plan is the work-package and Codex entry point; it changes no runtime status or original acceptance gates.
 
-- **第十一批后 / After Round 11** 先取得同机同账户可比样本，另核对实际单消费者在合批与附件前收件、真实绑定、插件旁路及独立监督。样本不能自动触发加载。 / Obtain comparable same-account samples. Separately verify pre-batch intake, live bindings, plugin bypasses and independent supervision. Samples never initiate a load.
+- **第十二批 / Round 12** 先读本批独立监督和资源结果。只有新的合规准入才能验证真实语义。另核对单消费者合批前收件、授权与插件旁路。 / Read the independent run evidence before continuing. Only a fresh valid admission permits the semantic trial. Verify pre-batch intake and plugin enforcement separately.
 - **历史代码 / Historical code** 第五、六、八批的控制入口与第九批宿主仅用于复现或回归，不串联授权。第十批预算与租约仅供离线比较和无权重演练。旧启动、安装、切换及模型窗口脚本均不作为本轮入口。 / Prior controllers and the Round 9 host remain regression fixtures. Budget and lease tools are offline only. Historical startup, installation, cutover and load scripts are inactive.
 - P0：中止后可用性、关闭警告；独立事实、交接、工具调整、停止与公共契约复验。 / Post-abort availability and flush warnings; independent evidence, handoff, tool adaptation, stopping and contract tests.
 - P1：Desktop GitHub MCP、原生自适应认知与任务恢复、真实工作流、完整一致性复验。独立准备可并行，不等待全部 P0 结案；涉及共享运行状态时协调。 / Desktop GitHub MCP, native adaptive effort and recovery, real workflows and full conformance. Independent preparation may overlap P0; coordinate shared runtime changes.

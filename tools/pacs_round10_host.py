@@ -29,12 +29,38 @@ def verify_dialogue(record):
     print('PASS plain text, native checkpoint, delegation, concurrent tools, job and direct denial')
 
 
-def lab(root, stop, idle):
+def lab(root, stop, idle, weekly=False):
+    extra=['pacs-weekly-lab.mjs','pacs-weekly.mjs','pacs-weekly.json'] if weekly else []
     pid, records, out = run(root, ['pacs-round10-host.mjs','pacs-round10.mjs','pacs-dialogue.mjs',
-                                   'pacs-dialogue-lab.mjs'],
-                            stop, idle, tree=not idle)
+                                   'pacs-dialogue-lab.mjs',*extra],
+                            stop, idle, tree=not idle, weekly=weekly)
     if idle:
         require('idle ready' in out and 'idle end' in out)
+        return
+    if weekly:
+        r,=records
+        require(r['host']==pid and r['source']=='weekly')
+        base=Path(r['dir']).resolve()/'store'
+        require(base.parent.parent==root/'private/work')
+        require([e['result'] for e in r['timeline'] if e['event']=='proof']==
+                ['stopping']*3+['stopped-with-effects'])
+        for step in range(2):
+            files=sorted((base/'versions').iterdir())
+            require(len(files)==len(r['files'])==2)
+            for i,f in enumerate(files,1):
+                require(f.name==r['id']+'-v'+str(i) and f.is_file() and not f.is_symlink())
+                require(hashlib.sha256(f.read_bytes()).hexdigest()==r['files'][i-1]['sha'])
+                lines=f.read_text().splitlines()
+                require(len(lines)==4 and lines[0]=='周报' and
+                        lines[1]=='1. 变化｜周一，核对耗时由18分钟缩至7分钟。 [A7]' and
+                        lines[2]==['2. 变化｜周四，订单导出仅对试用组开放。 [A8]',
+                                   '2. 本人更正｜订单导出待复审（原记录 [A8]）'][i-1] and
+                        lines[3]=='3. 待核实｜周五，历史订单能否补导仍待仓库答复。 [A1]')
+            if not step:
+                require(not stop.exists())
+                subprocess.run(['node',Path(__file__).with_name('pacs-round10-recover.mjs'),
+                                base,r['id'],'confirmed'],check=True,timeout=5)
+        print('PASS weekly external readback before and after restart')
         return
     require('PASS native versions' in out and [r['source'] for r in records]==['wx','desktop','conversation'])
     for r in records:
@@ -65,6 +91,6 @@ def lab(root, stop, idle):
 
 
 if __name__=='__main__':
-    require(len(sys.argv)==3 and sys.argv[1] in ['--isolated','--idle'])
+    require(len(sys.argv)==3 and sys.argv[1] in ['--isolated','--idle','--weekly'])
     with tempfile.TemporaryDirectory(prefix='pacs-host-') as folder:
-        lab(Path(folder).resolve(),Path(sys.argv[2]).absolute(),sys.argv[1]=='--idle')
+        lab(Path(folder).resolve(),Path(sys.argv[2]).absolute(),sys.argv[1]=='--idle',sys.argv[1]=='--weekly')
