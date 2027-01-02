@@ -771,3 +771,17 @@ One native host read a conflicting brief and saved two cited versions. The stub 
 独立观察首测因进程时钟原点不同而失败，换共享时钟。无权重沙箱八种故障均无残留进程及监听。后台 shell 无终端输入被拒，显式接入终端后复验重复启动拒绝和人工停止。复审收紧存证后及请求前的保护检查，退出读数不全不得报成功。采样器仍只做观测。历史 0/45 不推断本轮。权重、模板和执行器已核，准备交接时正式两臂未完成，2B 加载 0 次。核对上游构建后暂缓 15B LES 直连，35B 只作接口研究。
 
 The first observer failed across process clock origins. A shared clock fixed it. Eight sandboxed weightless faults left no child or listener. A shell without terminal input failed closed. Explicit TTY drills verified duplicate denial and manual stop. Added checks after evidence writes, before requests and on exit. The sampler remains observation only. No inference from historical 0/45. At handoff preparation the weights, template and runner were checked, neither formal arm was complete and there were zero loads. A build mismatch blocks direct 15B LES adoption. The split 35B remains interface research.
+
+## 2027-01-02 · 第十二批补充实测准备 | Exit-only follow-up
+
+基线 ceb1693。复核旧封存、27 项绑定、关闭状态和两份副本。原结果 no-transition，退出段未测，0/45 在场窗，0 次实载。原路径只检查 Codex 消失且允许在场回退，无法证明 ChatGPT 完全退出。增加[独立退出段](PACS-ROUND12.md)与重新判读，旧入口及标记保持原状。跨会话只评可行性。独立终端保留查询、缩小范围、暂停与终止。观测暂停后须显式继续，保留原段并重新稳定，不拼窗。准入及加载中的暂停按终止收尾。
+
+Base ceb1693. Verified the old seal, 27 pinned files, closure and two copies. No transition, no exit data, 0/45 while present and zero loads. Checking only Codex and allowing an on-arm fallback cannot establish full app exit. Added a separate exit observation and diagnostics, keeping historic records intact. No causal claim. The standalone terminal supports status, narrowing scope, pause and stop. Explicit resume preserves an interrupted observation and begins fresh settling. During admission or inference, pause ends the trial.
+
+同版 9B 历史第 1 至 88 加载点，A 增 1315.53 MiB，I 降 1398.50，压缩增量 636.33，压力仍为 1。保留压缩制动，但这不是 2B 校准。旧在场 181 常规点文件页占 A 比例中位 91.97%。另验 2B 文件摘要、GGUF、模板、单槽与后端参数。峰值分阶段记录 RSS、计费足迹、累计足迹高水位、整机压缩与余量，各项不相加。仍须实测。
+
+Across samples 1 to 88 of a historical 9B load using this runner, A rose 1315.53 MiB, I fell 1398.50 and compression grew 636.33 at pressure level 1. Retain compression protection. This does not calibrate 2B. Median file-backed share of A was 91.97% in the 181 regular samples. Checked weight hash, metadata, template and arguments. Separate sampled RSS, charged footprint, cumulative footprint peak and host measures. Actual 2B peaks remain unknown.
+
+Node 317/317、Python 40/40，两条隔离原生回读通过。独立监督八类故障均无子进程或监听残留，控制器另测七类路径。真实终端完成无权重停止、重开拒绝和封存回读。HTTP 替身首次因测试函数引用自身递归失败，改为保留原引用，复测通过请求、回包及回收。替身结果不计真实额度。本文截止正式交接准备，新增窗口尚无实载证据。以本机独立封存及尝试标记核准后续结论。无生产变更。
+
+Node 317/317 and Python 40/40 passed with two native isolated readbacks. Eight observer faults left no child or listener. Seven additional controller paths checked. A real terminal exercised stop, duplicate rejection and seal verification without weights. The initial HTTP fixture recursed into its own wrapper. Preserving the original reference fixed it. Requests, responses and cleanup passed on the fixture only. At preparation there is no new live model evidence. Verify private seals and markers before reporting outcomes. No production change.

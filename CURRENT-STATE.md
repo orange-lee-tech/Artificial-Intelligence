@@ -18,9 +18,9 @@ Start here and check main, then load only relevant evidence. This is not a globa
 
 The isolated single host ran two 62-second weightless weekly tasks with citations and two verified drafts. Execution liveness, status, restrictions and per-effect consent are separate. The three control failures in Issue #7 are covered. No live delivery, model semantics or production shutdown acceptance.
 
-现有账户的正式对照与原保护下至多一次指定 2B 尝试已获本批授权。本次提交前两臂未完成，加载为零。恢复时先查本机第十二批记录、独立终端、封存状态及加载标记。不可重复启动或从采样直接推导准入。维持 OpenClaw 单消费者、QQ 暂停及本机接管。
+[第十二批补充实测](docs/PACS-ROUND12.md)　原封存 no-transition，在场 0/45，退出未测，零加载。新增独立退出可行性窗口，不能成对归因。交接准备时新窗口尚未加载。先查本机补充窗口恢复记录、终态、尝试及回收，不复用旧入口或重开已登记窗口。原保护下指定 2B 最多一次，首测带来源的中文事实提取。若拒绝，分解实际缺口，停止同条件重复。生产状态不变。
 
-Round 12 authorizes same-account observation and at most one specified guarded 2B attempt. At this commit neither arm is complete and no load occurred. Check local recovery records, terminal, seals and attempt markers first. No duplicate launch or inference from samples alone. Preserve the single OpenClaw consumer, paused QQ and local control.
+[Round 12 supplement](docs/PACS-ROUND12.md) · Original seal showed no transition, 0/45 while present, no exit data and no load. A separate exit-only feasibility window has no paired attribution. Zero new loads at preparation. Inspect local recovery, closure, attempt and cleanup first. No reuse or restart. At most one original-guard 2B attempt, beginning with Chinese extraction and citations. Diagnose denial before any further proposal. Production unchanged.
 
 ## 历史摘要，按各批当时现场理解 | Historical results only
 

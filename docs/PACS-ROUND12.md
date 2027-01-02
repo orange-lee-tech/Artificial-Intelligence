@@ -100,3 +100,25 @@ Use an absent stop file under a fresh private directory on the verified macOS ho
 **验证边界**　参考 [ACL 2024](https://aclanthology.org/2024.acl-long.678/) 的复用与连续读思路，后续只在另获授权的真实任务中分开记[逻辑读量](https://github.com/ShinMegamiBoson/lookatmyquant/blob/6d20b8939557bb0fba8fbeffd49f2e03d78d960b/runtime_cuda/qwen4/unified_lru.py#L291-L316)、实际设备读量、缓存命中、冷暖首个可用结果、读等待 P95/最大值、最长无解释等待、冻结至停止和槽位可重用时延。读取放大须在同一时段按物理读量与有效逻辑载荷计算，另标系统背景和缓存。当前这些值均未知。禁止由文件大小或外机成绩放宽保护。
 
 **Verification boundary** Compare useful payload and physical reads over the same interval, accounting for caching and background activity. Track cold and warm first useful output, read stalls and their tail, unexplained waits, fencing, settlement and slot reuse on authorized tasks. These local measurements remain open. Existing guards stay unchanged.
+
+## 补充实测 · 独立退出状态 | Independent exit observation
+
+**原观测已封存。** 复算客户端在场 181 个常规点、45 个复核点、两组 95 秒高频段。45 个完整窗通过 0 个。转换段 181 次轮询均检测到核心进程，退出臂缺失，未开实载，不能推算退出收益。应用已重新启动，新旧观测不符合严格配对条件。
+
+**Original run sealed.** Replayed 181 regular readings, 45 checks and two 95-second bursts. No complete window out of 45 passed. All 181 transition polls still saw the core process. There was no exit arm and no load. The restart between sessions rules out a paired effect estimate.
+
+[采样器](../tools/pacs_round11_sample.py)增加独立退出模式。[退出判读](../tools/pacs_round12_exit.py)要求 ChatGPT、辅助进程与 Codex 计数均为零。约每 2 秒轮询一次，双时钟连续满 60 秒。残留、缺口、时钟跳变重计。退出后按原时序采集，核对低频序列、两段高频、服务身份及推理迹象。返回、缺段或超时均不能回退到在场数据。工具只观测和分析，无执行模型权限。[无权重测试](../tools/test_pacs_round12_exit.py)使用虚拟时钟。
+
+The [sampler](../tools/pacs_round11_sample.py) now supports an independent exit protocol. The [diagnostic](../tools/pacs_round12_exit.py) requires zero ChatGPT, helper and Codex processes for 60 seconds on both clocks, polling about every two seconds. Interruptions restart settling. Validate the original cadence, both bursts, service identity and inference indicators. No fallback to on-arm data on return, gaps or timeout. These tools only observe and analyze. [Tests](../tools/test_pacs_round12_exit.py) use a virtual clock.
+
+只有本机单次监督器可在取得完整候选后另做固定基准准入。原 A ≥ 6400、I > 512 MiB、压力 1、无新增换出、交换增量 ≤ 16、压缩器增量 ≤ 512 MiB、活动、身份、心跳和回收保护全部保留。隔离单槽，4096 上下文，输出上限 192，首请求输入上限 2000，总限 95 秒。先封存尝试再执行，一旦失败、停止或超时不重载。仅对指定 2B 权重进行一次以内尝试。先处理含过期和跨项目干扰的白鹭周报，原答、逐字评分、来源、协议替身与业务验收各自留证。提案没有外发许可。
+
+Only the private supervisor may open a separate fixed-baseline preflight following a complete eligible observation. Preserve A ≥ 6400, I > 512 MiB, pressure 1, unchanged swap-outs, swap growth ≤ 16 and compressor growth ≤ 512 MiB, activity, identity, heartbeat and cleanup checks. One isolated slot, 4096 context, output cap 192, first input cap 2000 and 95 seconds total. Record the single specified 2B attempt before execution. No reload. Start with the conflicting weekly packet. Keep raw evidence, scoring, citations, simulated tool receipts and business acceptance separate. No sending.
+
+**模型预算。** [系统命令](https://github.com/apple-oss-distributions/system_cmds/blob/system_cmds-1039/vm_stat/vm_stat.c#L131-L151)显示的空闲页已扣预读页。I 为该空闲量加可清除页，A 再含文件支持页。文件页可回收性有成本。[Apple 压力说明](https://support.apple.com/zh-cn/guide/activity-monitor/actmntr1004/mac)与 [Metal 工作集](https://developer.apple.com/documentation/metal/mtldevice/recommendedmaxworkingsetsize)都没有给出这两个门槛。[对应构建](https://github.com/ollama/ollama/blob/v0.40.24/LLAMA_CPP_VERSION)的[映射路径](https://github.com/ggml-org/llama.cpp/blob/3ea58b123c87a5a9f414fd9cd7476092655e6b8f/src/llama-model.cpp#L2049-L2123)会考虑预取，Metal 包裹映射时可能钉页。[设备余量](https://github.com/ggml-org/llama.cpp/blob/3ea58b123c87a5a9f414fd9cd7476092655e6b8f/ggml/src/ggml-metal/ggml-metal-device.m#L1517-L1524)不能替代宿主保护。计 1489 文件、168 KV，沿用 1536 系统及 512 回收假设，A 为 6400 时其余预算 2695 MiB，A 为 5632 时仅余 1927。图、临时量、额外副本和文件回收折损的联合上界未知。
+
+**Model budget.** The pinned macOS command already excludes speculative pages from free. I adds purgeable memory and A further includes file-backed pages. Reclamation can cost time. Neither OS pressure nor the Metal working-set recommendation prescribes these thresholds. The corresponding runtime can prefetch and pin mapped ranges. Its device estimate cannot replace host protection. Assuming 1489 for the file, 168 for KV, 1536 for the system and 512 for recovery leaves 2695 MiB at 6400 and 1927 at 5632. Graphs, temporary storage, copies and delayed file reclamation still have no validated joint upper bound.
+
+旧在场 44 窗同时缺 A、I，1 窗仅缺 A。单独取消 A 也只通过前 30 窗的 1 个，后 15 窗为 0。放宽压缩保护无收益。高频段内 1 秒 I 最大观测下降 163.91 MiB，超过 384 与运行限制 256 的距离。若再被拒绝，按同一窗的 A、I 最低值反算，另查固定基准准入与活动，停止同条件重复。所有修订仅离线，保持原门槛直到另获批准。
+
+Forty-four historical windows missed both floors, one missed only A. Removing A alone yields 1/30 then 0/15. Easing compression would not help. The observed one-second I decline reached 163.91 MiB, exceeding the distance from 384 to the runtime limit of 256. If denied, examine simultaneous window minima, fixed preflight and activity separately. Stop identical repetitions. All proposed revisions remain offline pending further approval.

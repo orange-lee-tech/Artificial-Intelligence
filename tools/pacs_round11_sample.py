@@ -56,7 +56,7 @@ def groups(processes):
             codex.add(pid)
         elif any(k in path for k in ('/codex-cli/', '/Codex.app/', '/.codex/', '/Application Support/Codex/')):
             codex.add(pid)
-        elif '/ChatGPT.app/' in path:
+        elif name == 'chatgpt' or '/ChatGPT.app/' in path:
             chat.add(pid)
         elif '/Applications/' in path and '.app/' in path:
             apps.add(path.split('.app/')[0])
@@ -204,17 +204,30 @@ class Changed(Exception):
     pass
 
 
-def observe(folder, plan, out, progress=None):
+def observe(folder, plan, out, progress=None, tick=None):
+    independent = plan.get('protocol') == 'independent-exit'
+    if independent:
+        from pacs_round12_exit import absent, quiet_seconds, snapshot
     poll = Activity()
     last = {}
     previous = None
     regular_at = None
     drill = plan['drill']
 
+    off_started = False
+    last_check = 0
+
     def wait(target):
+        nonlocal last_check
         while True:
             if (folder / 'STOP').exists():
                 raise Stopped
+            if tick:
+                tick()
+            if off_started and time.monotonic() - last_check >= 1:
+                last_check = time.monotonic()
+                if not absent(snapshot()):
+                    raise Changed
             delay = target - time.monotonic()
             if delay <= 0:
                 return
@@ -230,6 +243,8 @@ def observe(folder, plan, out, progress=None):
             last = poll()
         end = time.monotonic()
         on_target = last['core'] if phase == 'on' else not last['codex_n']
+        if independent and phase == 'off':
+            on_target = absent(last)
         gap = end - target > 1
         valid = strict(r, r) != 'unknown'
         if previous:
@@ -272,6 +287,23 @@ def observe(folder, plan, out, progress=None):
                 n += 1
                 wait(time.monotonic() + .14)
 
+    if independent:
+        # No fallback to an on-arm, no pairing across sessions. Restart the
+        # 60 s interval after every residual process, missed poll or clock gap.
+        if drill:
+            raise ValueError('exit observations cannot be drills')
+        transition = []
+        started = time.monotonic()
+        for n in range(1801):
+            r = sample('transition', 0, n, started + n*2)
+            transition.append(r)
+            if quiet_seconds(transition[-33:]) >= 60:
+                off_started = True
+                poll = Activity()
+                segment('off')
+                return 'exit-complete'
+        return 'no-exit'
+
     segment('on')
     if drill:
         return 'drill'
@@ -301,16 +333,17 @@ def report(folder, state):
     return dict(state=state, sha256=hashlib.sha256(payload).hexdigest(), result=result)
 
 
-def collect(folder, progress=None):
+def collect(folder, progress=None, tick=None):
     plan = json.loads(read(folder / 'plan.json'))
     exclusive(folder / 'worker.json', dict(pid=os.getpid(), start=time.time()))
     with create(folder / 'points.jsonl') as out:
         try:
-            state = observe(folder, plan, out, progress)
+            state = observe(folder, plan, out, progress, tick)
         except (Stopped, KeyboardInterrupt):
             state = 'stopped'
         except Changed:
-            state = 'codex-condition-changed'
+            state = ('client-returned' if plan.get('protocol') == 'independent-exit'
+                     else 'codex-condition-changed')
         except Exception as error:
             state = 'error-' + type(error).__name__
     exclusive(folder / 'result.json', report(folder, state))
